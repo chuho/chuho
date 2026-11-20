@@ -1,0 +1,2356 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>你问我答 - 在线随机练习系统</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .topbar-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 18px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-light);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+      flex: 1;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-stats strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      min-height: 380px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-type {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-orig {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .q-stem {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 24px;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+      margin-top: 1px;
+    }
+
+    .option-item:hover .option-key {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .option-item.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-text {
+      font-size: 16px;
+      color: var(--text-main);
+      line-height: 1.55;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-item.selected .option-text {
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    /* Question Footer Controls */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .auto-next-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auto-next-label input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Side Answer Sheet Card */
+    .sheet-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 20px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .sheet-cell {
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .sheet-cell:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sheet-cell.answered {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .sheet-cell.current {
+      border: 2px solid var(--primary);
+      font-weight: 700;
+      transform: scale(1.04);
+    }
+
+    .sheet-submit-btn {
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+    }
+
+    .kb-hint {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Results View */
+    .hidden {
+      display: none !important;
+    }
+
+    .result-hero {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 4px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .score-num {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-unit {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .result-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Review List */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-left: 5px solid var(--border);
+    }
+
+    .review-card.is-correct {
+      border-left-color: var(--success);
+    }
+
+    .review-card.is-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pill.correct {
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-pill.wrong {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .review-stem {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .review-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .review-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .review-opt.opt-correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .review-opt.opt-user-wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .review-opt-tag {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-ans-bar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .explanation-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #78350f;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">问</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="brand-title">你问我答 · 试题练习</span>
+            <span class="brand-subtitle" id="modeBadge">随机乱序模式</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="timer-badge" title="本次练习用时">
+          <span>⏱</span>
+          <span id="timerText">00:00</span>
+        </div>
+        <button class="btn btn-danger-outline" onclick="clearCacheAndRestart()" title="清理本地缓存并重新随机打乱题干顺序">
+          🧹 清理缓存并重抽
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- QUIZ VIEW -->
+    <section id="quizView">
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <div class="progress-stats">
+            当前第 <strong id="currIndexText">1</strong> / <span id="totalCountText">40</span> 题
+          </div>
+          <div>
+            已作答 <strong id="answeredCountText" style="color:var(--primary)">0</strong> 题 ·
+            剩余 <span id="unansweredCountText">40</span> 题
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Single Question Card -->
+        <div class="question-card">
+          <div class="q-meta">
+            <div class="q-badges">
+              <span class="badge badge-num" id="qNumBadge">第 1 题</span>
+              <span class="badge badge-type" id="qTypeBadge">单选题</span>
+            </div>
+            <span class="badge badge-orig" id="qOrigBadge">题库原序号 #1</span>
+          </div>
+
+          <div class="q-stem" id="qStem">加载中...</div>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="q-footer">
+            <label class="auto-next-label">
+              <input type="checkbox" id="autoNextToggle" checked />
+              选择答案后自动跳到下一题
+            </label>
+            <div class="nav-btns">
+              <button class="btn btn-outline" id="prevBtn" onclick="goQuestion(currentIndex - 1)">
+                ⬅ 上一题
+              </button>
+              <button class="btn btn-primary" id="nextBtn" onclick="goQuestion(currentIndex + 1)">
+                下一题 ➡
+              </button>
+              <button class="btn btn-success hidden" id="finishInlineBtn" onclick="confirmSubmit()">
+                ✅ 提交试卷
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Answer Sheet Navigation -->
+        <aside class="sheet-card">
+          <div class="sheet-title">
+            <span>📋 答题卡</span>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:500;">点击题号跳转</span>
+          </div>
+          <div class="sheet-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:var(--primary-light);border:1px solid var(--primary);"></span>已答
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#f8fafc;border:1px solid var(--border);"></span>未答
+            </div>
+          </div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+          <button class="btn btn-success sheet-submit-btn" onclick="confirmSubmit()">
+            ✅ 交卷并查看解析
+          </button>
+          <div class="kb-hint">
+            快捷键：A/B/C/D 或 1-4 选择，← → 切题
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT & EXPLANATION VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="result-hero">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-num" id="scoreValue">0</div>
+          <div class="score-unit">总分 (满分100)</div>
+        </div>
+        <h2 class="result-title" id="resultTitle">练习完成！</h2>
+        <p class="result-subtitle" id="resultSubtitle">以下是本次作答的成绩统计与每道题的详细答案解析</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--primary)" id="statAccuracy">0%</div>
+            <div class="stat-label">正确率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--success)" id="statCorrect">0</div>
+            <div class="stat-label">答对题数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--danger)" id="statWrong">0</div>
+            <div class="stat-label">答错 / 未答</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--text-main)" id="statTime">00:00</div>
+            <div class="stat-label">答题用时</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="clearCacheAndRestart()">
+            🔄 清理缓存并重新随机练习（全部题目）
+          </button>
+          <button class="btn btn-outline" id="retryWrongBtn" onclick="retryWrongQuestions()">
+            🎯 仅针对本次错题/未答题重练
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" onclick="setReviewFilter('all', this)">
+            全部题目 (<span id="countAll">0</span>)
+          </button>
+          <button class="filter-tab" data-filter="wrong" onclick="setReviewFilter('wrong', this)">
+            ❌ 仅看错题与未答 (<span id="countWrong">0</span>)
+          </button>
+          <button class="filter-tab" data-filter="correct" onclick="setReviewFilter('correct', this)">
+            ✅ 仅看答对 (<span id="countCorrect">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Question Review List -->
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 题库数据（来自 你问我答.xlsx）
+    const QUESTION_BANK = [
+  {
+    "id": 1,
+    "type": "判断题",
+    "question": "EAST5.0中，对于当日开户当日销户的对公客户，仍需报送《对公客户信息表》，但开户日期和销户日期可为同一日。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（原表未提供详细文字解析）"
+  },
+  {
+    "id": 2,
+    "type": "单选题",
+    "question": "数据修正部门或单家一级分行申请修正金额导致报表数据变动较修正前超过（）或数据修正金额大于（），且修正金额占全行比例超过30%（含30%）的。",
+    "options": [
+      {
+        "key": "A",
+        "text": "10%（含10%）、10亿元（含10亿元）"
+      },
+      {
+        "key": "B",
+        "text": "35%（含35%）、10亿元（含10亿元）"
+      },
+      {
+        "key": "C",
+        "text": "35%（含35%）、5亿元（含5亿元）"
+      },
+      {
+        "key": "D",
+        "text": "35%（含35%）、15亿元（含15亿元）"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（原表未提供详细文字解析）"
+  },
+  {
+    "id": 3,
+    "type": "单选题",
+    "question": "根据《关于做好中邮保险〈人身保险投保单〉修订换版工作的通知》，自2026年11月15日起各销售网点启用新版单证，旧版单证通过系统控制停止使用并作废；各市州中邮保险机构应于（     ）日前将旧版单证上缴至中邮保险湖北分公司运营管理部。",
+    "options": [
+      {
+        "key": "A",
+        "text": "2026年12月10日"
+      },
+      {
+        "key": "B",
+        "text": "2026年12月15日"
+      },
+      {
+        "key": "C",
+        "text": "2026年12月20日"
+      },
+      {
+        "key": "D",
+        "text": "2026年12月31日"
+      }
+    ],
+    "answer": "B",
+    "explanation": "通知明确三个时间节点：一是新版单证实物及系统数据于2026年11月15日前下发至各销售网点；二是2026年11月15日起启用新版单证，旧版单证通过系统控制不再使用；三是2026年11月15日至12月14日开展旧版单证回收清理，各市州中邮保险机构于12月15日前上缴至中邮保险湖北分公司运营管理部。题干表述与文件要求一致。"
+  },
+  {
+    "id": 4,
+    "type": "单选题",
+    "question": "根据《关于调整中邮保险市县代管机构考核指标的通知》，中邮保险市县代管机构考核指标由原来的21项调整为（　　）项。",
+    "options": [
+      {
+        "key": "A",
+        "text": "24项"
+      },
+      {
+        "key": "B",
+        "text": "26项"
+      },
+      {
+        "key": "C",
+        "text": "28项"
+      },
+      {
+        "key": "D",
+        "text": "30项"
+      }
+    ],
+    "answer": "C",
+    "explanation": "考核指标由原来的21项变为28项，删除“功能型保障类产品新单保费年度目标达成率”等10项指标，新增“业务发展目标制定与分解”等17项指标，并增加了加分指标和扣分指标；同时《关于印发全省中邮保险代管机构和人员考核指导意见的通知》（鄂邮函〔2024〕156号）中关于中邮保险代管机构考核指标相关内容废止。"
+  },
+  {
+    "id": 5,
+    "type": "单选题",
+    "question": "某代理营业机构销售人员持有理财经理初级岗位资格证书，已通过AFP考试，累计从事销售工作满1年；但9个月前曾有一次不合规销售记录，此后未再发生。现拟销售集团公司准入的保险产品，下列处理正确的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "可销售全部已准入保险产品"
+      },
+      {
+        "key": "B",
+        "text": "只能销售普通型人身保险和财产保险"
+      },
+      {
+        "key": "C",
+        "text": "可销售普通型、分红型、万能型、专属商业养老保险、商业养老金及财产保险，但不得销售实行全部产品授权的保险产品"
+      },
+      {
+        "key": "D",
+        "text": "因一年内存在不合规记录，暂不得授权销售任何保险产品"
+      }
+    ],
+    "answer": "C",
+    "explanation": "其已满足初级岗位资格证书及半年内无不合规记录的条件，可授权销售普通型、分红型、万能型人身保险、专属商业养老保险、商业养老金和财产保险；但其一年内仍有不合规记录，不满足“一年内未有不合规销售记录”的全部产品授权条件。"
+  },
+  {
+    "id": 6,
+    "type": "判断题",
+    "question": "客户因填写困难且确实无法书面授权时，销售人员可以在未同步录音录像的情况下取得口头授权并代填投保单；填写后可由销售人员代客户签字确认。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "无法书面授权的，只有在录音录像的情况下取得符合要求的口头授权，销售人员才可代填投保单；填写后应由投保人本人确认并签字或盖章，销售人员不得代客户签字确认。"
+  },
+  {
+    "id": 7,
+    "type": "单选题",
+    "question": "关于EAST5.0采集模式，以下选项中全部属于全量表的是（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "项目贷款信息表、内部分户账明细记录表"
+      },
+      {
+        "key": "B",
+        "text": "票据贴现表、信用卡分期业务表"
+      },
+      {
+        "key": "C",
+        "text": "对公客户财务信息表、汇率信息表"
+      },
+      {
+        "key": "D",
+        "text": "票据转贴现表、对公信贷业务借据表"
+      }
+    ],
+    "answer": "D",
+    "explanation": "凡表名含“明细记录”“交易明细”及财务信息、汇率等按笔/按日新增的数据表均为增量表：\n内部分户账明细记录（NBFHZMX）、信用卡分期业务（XYKFQYWB）、对公客户财务信息（DGKHCWXXB）、汇率信息（HLXXB）均为增量表，故A、B、C三组都不是答案。\nD组票据转贴现表、对公信贷业务借据表截至采集日有效数据，属全量表。易错点：同一业务“分户账”为全量、其“明细记录”为增量，不能混同。"
+  },
+  {
+    "id": 8,
+    "type": "单选题",
+    "question": "以下说法中错误的是（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "人行大集中A1411报表中，金融机构开展的股票回购增持贷款业务，金融工具类别按照“经营贷款”填报"
+      },
+      {
+        "key": "B",
+        "text": "根据机构部门的统计分类，上海华信国际集团财务有限责任公司、华融金融租赁股份有限公司、海南天算私募基金管理有限公司、招商局金融控股有限公司等都属于金融机构交易对手"
+      },
+      {
+        "key": "C",
+        "text": "投资公司申请并购贷款用于收购已经取得二星级绿色建筑标识的存量已建成写字楼，该笔贷款不可认定为绿色贷款"
+      },
+      {
+        "key": "D",
+        "text": "A3321表中棚户区改造项目中的廉租住房、公共租赁住房、经济适用住房、限价商品住房贷款在“棚户区改造贷款”指标中统计，不包含在“廉租住房贷款”“公共租赁住房贷款”“经济适用住房开发贷款”“限价商品住房开发贷款”指标中"
+      }
+    ],
+    "answer": "B",
+    "explanation": "A、《金融机构资产负债项目统计制度》\nB、海南天算私募基金管理有限公司属于企业，因此该项错误\nC、并购一般属于资本运作活动，并购贷款并非直接用于绿色领域，不能将标的物作为认定依据\nD、《保障性安居工程贷款专项统计制度》"
+  },
+  {
+    "id": 9,
+    "type": "单选题",
+    "question": "根据产品适当性管理办法，分红型人身保险属于哪一类保险产品？",
+    "options": [
+      {
+        "key": "A",
+        "text": "P1"
+      },
+      {
+        "key": "B",
+        "text": "P2"
+      },
+      {
+        "key": "C",
+        "text": "P3"
+      },
+      {
+        "key": "D",
+        "text": "P4"
+      }
+    ],
+    "answer": "C",
+    "explanation": "P3包括分红型人身保险、万能型人身保险、专\n属商业养老保险、保本型商业养老金及\n其他符合本级特征描述的人身保险产品，包括人寿保险、年金保险等"
+  },
+  {
+    "id": 10,
+    "type": "判断题",
+    "question": "将保险销售人员资质分级与保险产品分类分级管理制度相衔接，区分销售资质实行差别授权，其中能力等级四级，授权销售P1、P2、P3、P4类保险产品",
+    "options": [
+      {
+        "key": "A",
+        "text": "对"
+      },
+      {
+        "key": "B",
+        "text": "错"
+      }
+    ],
+    "answer": "B",
+    "explanation": "能力等级四级，授权销售P1、P2类保险产品"
+  },
+  {
+    "id": 11,
+    "type": "单选题",
+    "question": "根据普惠型涉农贷款相关指标定义，下列表述正确的是（　　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "普惠型涉农贷款 = 普惠型农户经营性贷款（单户授信500万元以下）+ 普惠型涉农小微企业法人贷款（单户授信1000万元以下）"
+      },
+      {
+        "key": "B",
+        "text": "普惠型农户经营性贷款仅包括家庭农场贷款和普惠型农户个体工商户贷款两类子项"
+      },
+      {
+        "key": "C",
+        "text": "普惠型农户个体工商户和农户小微企业主贷款中，发放对象可以是农户中的个体工商户和小微企业主，也可以是农村集体经济组织"
+      },
+      {
+        "key": "D",
+        "text": "普惠型农户经营性贷款的单户授信上限为1000万元（含），与普惠型涉农小微企业法人贷款一致"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（原表未提供详细文字解析）"
+  },
+  {
+    "id": 12,
+    "type": "单选题",
+    "question": "（）首次明确了防范和惩治统计造假、弄虚作假党政同责。",
+    "options": [
+      {
+        "key": "A",
+        "text": "《关于更加有效发挥统计监督职能作用的意见》"
+      },
+      {
+        "key": "B",
+        "text": "《关于深化统计管理体制改革提高统计数据真实性的意见》"
+      },
+      {
+        "key": "C",
+        "text": "《银行业金融机构数据治理指引》"
+      },
+      {
+        "key": "D",
+        "text": "《统计违纪违法责任人处分处理建议办法》"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（原表未提供详细文字解析）"
+  },
+  {
+    "id": 13,
+    "type": "单选题",
+    "question": "根据《统计源头数据质量核查办法（试行）》，源头数据质量核查中，专业负责人对本专业统计源头数据质量负什么责任？",
+    "options": [
+      {
+        "key": "A",
+        "text": "直接责任"
+      },
+      {
+        "key": "B",
+        "text": "主要责任"
+      },
+      {
+        "key": "C",
+        "text": "主体责任"
+      },
+      {
+        "key": "D",
+        "text": "第一责任"
+      }
+    ],
+    "answer": "B",
+    "explanation": "根据《统计源头数据质量核查办法（试行）》，源头数据质量核查中，专业负责人对本专业统计源头数据质量负主要责任。"
+  },
+  {
+    "id": 14,
+    "type": "单选题",
+    "question": "集团公司与单一保险公司开展代销业务合作额度（本年度新单保费）原则上不超过该保险公司上年度保险业务收入（保险公司偿付能力报告或年报为准）的40%，上年度在邮政代理保险业务渠道的新单保费占上述合作额度不足 (  ) 的保险公司，合作额度压降( )；上一年度在邮政代理保险业务渠道中，监管转办投诉率（保险公司投诉件数/该公司新单件数）低于全国平均水平、且件数大于10件的保险公司，监管转办投诉每件扣减年度合作额度( )万元。",
+    "options": [
+      {
+        "key": "A",
+        "text": "20%,60%,1000"
+      },
+      {
+        "key": "B",
+        "text": "5%,40%,800"
+      },
+      {
+        "key": "C",
+        "text": "5%,50%,500"
+      },
+      {
+        "key": "D",
+        "text": "10%,50%,500"
+      }
+    ],
+    "answer": "D",
+    "explanation": "根据《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则（2026年版）》，上年度在邮政代理保险业务渠道的新单保费占上述合作额度不足10%的保险公司，合作额度压降50%；上一年度在邮政代理保险业务渠道中，监管转办投诉率（保险公司投诉件数/该公司新单件数）低于全国平均水平、且件数大于10件的保险公司，监管转办投诉每件扣减年度合作额度500万元；监管转办投诉率高于全国平均水平的保险公司，监管转办投诉每件扣减年度合作额度1,000万元。"
+  },
+  {
+    "id": 15,
+    "type": "单选题",
+    "question": "各银行机构在行内存储的EAST数据至少应保留几年的历史数据？",
+    "options": [
+      {
+        "key": "A",
+        "text": "2年"
+      },
+      {
+        "key": "B",
+        "text": "3年"
+      },
+      {
+        "key": "C",
+        "text": "5年"
+      },
+      {
+        "key": "D",
+        "text": "10年"
+      }
+    ],
+    "answer": "B",
+    "explanation": "根据《中国银保监会办公厅关于印发银行业金融机构监管数据标准化规范（2021版）的通知》，各银行机构及理财公司应在本机构建立专用监管数据存储平台，用于保留至少近3年的历史数据（TXT文本格式存储），并保证随时可恢复使用，以满足监管随时调用的需要。"
+  },
+  {
+    "id": 16,
+    "type": "单选题",
+    "question": "对当年在邮政代理保险业务渠道满期金额超过合作额度的保险公司，合作额度比例可适当放宽至该保险公司上年度保险业务收入的（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "45%"
+      },
+      {
+        "key": "B",
+        "text": "50%"
+      },
+      {
+        "key": "C",
+        "text": "55%"
+      },
+      {
+        "key": "D",
+        "text": "60%"
+      }
+    ],
+    "answer": "A",
+    "explanation": "根据《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则（2026年版）》，对当年在邮政代理保险业务渠道满期金额超过合作额度的保险公司，合作额度比例可适当放宽至该保险公司上年度保险业务收入的45%。"
+  },
+  {
+    "id": 17,
+    "type": "单选题",
+    "question": "代理营业机构若出现下列哪种情况，会被给予限期整改并暂停代理保险业务4至6个月的处理？",
+    "options": [
+      {
+        "key": "A",
+        "text": "违规收取外部机构任何形式的补贴、奖励或佣金的"
+      },
+      {
+        "key": "B",
+        "text": "违规代客户办理业务的"
+      },
+      {
+        "key": "C",
+        "text": "违规收取客户费用的"
+      },
+      {
+        "key": "D",
+        "text": "伪造、擅自印制或套用重要单据的"
+      }
+    ],
+    "answer": "B",
+    "explanation": "《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》第一百二十六条 经营代理保险业务的代理营业机构出现包括但不限于下列情况之一的，给予限期整改并暂停保险业务4至6个月的处理：\n（一）欺骗保险公司、投保人、被保险人或者受益人的；\n（二）利用行政权力、职务或者职业便利以及其他不正当手段强迫、引诱或者限制投保人订立保险合同的；\n（三）通过挪用、截留、侵占等非法手段套取客户保费或保险金的；\n（四）与未获准入的保险公司开展合作或销售未准入的保险产品的；\n（五）应通过但未通过系统销售保险产品、计算手续费的；\n（六）伪造、擅自变更保险合同，擅自印制或套用重要单据，或者为保险合同当事人提供虚假证明材料的；\n（七）违规代客户办理业务的；\n（八）以任何方式向保险公司等外部机构及其人员收取、索要协议约定以外的任何利益的；\n（九）唆使投保人终止有效保险合同、转投新的保险产品的；\n（十）在保险销售过程中存在违规行为，引发客户重大上访及群体性事件、监管处罚或媒体负面报道等严重社会不良影响的；\n（十一）利用业务便利为其他机构或者个人牟取不正当利益的；\n（十二）串通投保人、被保险人或者受益人，骗取保险金的；\n（十三）泄露在业务活动中知悉的保险人、投保人、被保险人的商业秘密的。"
+  },
+  {
+    "id": 18,
+    "type": "单选题",
+    "question": "以下关于采集规范定义中的数据类型说明正确的是",
+    "options": [
+      {
+        "key": "A",
+        "text": "Cn表示最多为 n 个字节的可变长度，相应的字符长度由字符编码集确定。"
+      },
+      {
+        "key": "B",
+        "text": "I表示最多为 n 位的整数可计算形式"
+      },
+      {
+        "key": "C",
+        "text": "Dw.d表示二进制小数可计算形式，w表示小数点前最多字符位数，d表示小数点后的固定字符位数。"
+      },
+      {
+        "key": "D",
+        "text": "F表示任意长度浮点数"
+      }
+    ],
+    "answer": "D",
+    "explanation": "采集规范定义中的数据类型说明如下：\n符号 说明\nCn 表示 n 个字节的固定长度，相应的字符长度由字符编码集确定。\nC..n 表示最多为 n 个字节的可变长度，相应的字符长度由字符编码集确定。\nI I 表示整数可计算形式。\nI..n 表示最多为 n 位的整数可计算形式。\nDw.d 表示十进制小数可计算形式，w 表示小数点前最多字符位数，d 表示小\n数点后的固定字符位数。\nF 表示任意长度浮点数。"
+  },
+  {
+    "id": 19,
+    "type": "判断题",
+    "question": "某报警系统联网服务有限公司，其主营业务为通过物联网、大数据技术为客户提供全天后安全监控服务，属于数字技术深度应用的专业服务领域。贷款用途为采购智能监控终端、数据存储服务器及安防管理系统软件，升级现有安全监控网络的智能化处理能力，属于企业主营业务的生产设备投入。报数机构将该笔贷款统计在数字化效率提升行业贷款项下“050606-数字化商务服务”。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "根据企业贷款实际用途，属于“数字经济核心产业贷款”下“040702-安全系统监控服务”，应将该笔贷款纳入数字经济核心产业贷款项下，而非数字化效率提升业贷款。"
+  },
+  {
+    "id": 20,
+    "type": "单选题",
+    "question": "保险人因投保人未如实告知享有的合同解除权，下列表述正确的是（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "自知道解除事由之日起超过 60 日不行使，解除权消灭"
+      },
+      {
+        "key": "B",
+        "text": "合同成立超过 2 年，发生保险事故，保险人一律不承担责任"
+      },
+      {
+        "key": "C",
+        "text": "保险人订立合同时明知投保人未如实告知，后续不得以此解除合同"
+      },
+      {
+        "key": "D",
+        "text": "投保人重大过失未告知，保险人一律拒赔且不退保费"
+      }
+    ],
+    "answer": "C",
+    "explanation": "第十六条 订立保险合同，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。投保人故意或者因重大过失未履行前款规定的如实告知义务，足以影响保险人决定是否同意承保或者提高保险费率的，保险人有权解除合同。前款规定的合同解除权，自保险人知道有解除事由之日起，超过三十日不行使而消灭。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任。投保人故意不履行如实告知义务的，保险人对于合同解除前发生的保险事故，不承担赔偿或者给付保险金的责任，并不退还保险费。投保人因重大过失未履行如实告知义务，对保险事故的发生有严重影响的，保险人对于合同解除前发生的保险事故，不承担赔偿或者给付保险金的责任，但应当退还保险费。保险人在合同订立时已经知道投保人未如实告知的情况的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任。保险事故是指保险合同约定的保险责任范围内的事故"
+  },
+  {
+    "id": 21,
+    "type": "单选题",
+    "question": "金融机构虚报、瞒报金融统计资料等一般违规行为，由人民银行地（市）级以上机构给予警告并处（）罚款。",
+    "options": [
+      {
+        "key": "A",
+        "text": "1万元以下"
+      },
+      {
+        "key": "B",
+        "text": "3万元以下"
+      },
+      {
+        "key": "C",
+        "text": "5万元以下"
+      },
+      {
+        "key": "D",
+        "text": "10万元以下"
+      }
+    ],
+    "answer": "B",
+    "explanation": "依据《金融统计管理规定》（中国人民银行令〔2002〕第 9 号）第三十八条，金融机构存在虚报、瞒报金融统计资料等一般违规行为，由中国人民银行地（市）级（含地、市）以上机构给予警告并处3万元以下罚款；若属于情节严重情形，则适用《金融违法行为处罚办法》，处罚为10万元以上50万元以下罚款。因此本题选 B。"
+  },
+  {
+    "id": 22,
+    "type": "判断题",
+    "question": "销售人员在销售保险过程中，须将产品风险等级和投保人风险承受能力匹配情况告知消费者，可以向客户销售等于或低于其风险承受能力的保险产品。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "第二十条 销售人员确认投保人风险承受能力，进行适当性匹配。销售人员须将产品风险等级和投保人风险承受能力匹配情况告知消费者，并只能向客户销售等于或低于其风险承受能力的保险产品。"
+  },
+  {
+    "id": 23,
+    "type": "单选题",
+    "question": "《银行业金融机构数据治理指引》的文号是（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "银监发〔2007〕54号"
+      },
+      {
+        "key": "B",
+        "text": "银监发〔2011〕63号"
+      },
+      {
+        "key": "C",
+        "text": "银保监发〔2018〕22号"
+      },
+      {
+        "key": "D",
+        "text": "银保监会令2022年第10号"
+      }
+    ],
+    "answer": "C",
+    "explanation": "银行业金融机构数据治理指引》由原中国银保监会印发，文号为银保监发〔2018〕22 号，2018 年 5 月 21 日发布，因此本题选C。"
+  },
+  {
+    "id": 24,
+    "type": "判断题",
+    "question": "录音录像资料保存期限一律不得低于与客户合同关系终止后五年。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "依据《保险销售行为可回溯管理暂行办法》，保险销售录音录像（双录）资料保管期限自保险合同终止之日起计算：保险期间 1 年以下的不少于 5 年，保险期间超过 1 年的不少于 10 年，并不是一律不得低于合同终止后 5 年。题干中 “一律” 表述错误，因此该说法错误。"
+  },
+  {
+    "id": 25,
+    "type": "单选题",
+    "question": "以下不属于EAST对公客户信息表中数据项的是",
+    "options": [
+      {
+        "key": "A",
+        "text": "客户类型"
+      },
+      {
+        "key": "B",
+        "text": "所属行业"
+      },
+      {
+        "key": "C",
+        "text": "控股类型"
+      },
+      {
+        "key": "D",
+        "text": "企业分类"
+      }
+    ],
+    "answer": "C",
+    "explanation": "不含控股类型"
+  },
+  {
+    "id": 26,
+    "type": "单选题",
+    "question": "以下说法中正确的是",
+    "options": [
+      {
+        "key": "A",
+        "text": "金融“五篇大文章”统计中贷款投向的判定一般不执行穿透原则，并购贷款、股票回购增持贷款，均不能纳入“五篇大文章”相关产业贷款。"
+      },
+      {
+        "key": "B",
+        "text": "自2022年起，A3326“带动服务原建档立卡贫困人口的人数”相关指标的发生额应为0"
+      },
+      {
+        "key": "C",
+        "text": "用于购买特许经营权的贷款不执行穿透原则，不能认定为绿色贷款"
+      },
+      {
+        "key": "D",
+        "text": "A3327绿色贷款专项统计表中的绿色产业，共分为7个大类、30个中类、220个小类。"
+      }
+    ],
+    "answer": "B",
+    "explanation": "A、《金融“五篇大文章”统计报送问答(第二批)》第1问，科技相关产业贷款，对于被并购主体属于科技型企业的，可以认定为科技相关产业贷款。 因此A选项错误\nB、2022年制度修订内容，2022年起，主报及附报1-2，9.1及其子项各指标原则上不应填报发生额，如填报需同时提交说明。 因此B选项正确。\nC、对于符合《目录》“7.5.3绿色技术交易”中“知识产权服务”等要求的购买特许经营权的活动，方可认定为绿色贷款\nD、7个大类、30个中类、230个小类。"
+  },
+  {
+    "id": 27,
+    "type": "单选题",
+    "question": "以下说法正确的是",
+    "options": [
+      {
+        "key": "A",
+        "text": "自保险合同成立之日起超过二年，即使投保人故意未如实告知，发生保险事故，保险人仍应当承担赔付责任"
+      },
+      {
+        "key": "B",
+        "text": "在人身保险中，如果受益人与被保险人在同一事件死亡，无法确定死亡先后顺序的，推定被保险人死亡在先。"
+      },
+      {
+        "key": "C",
+        "text": "保险经纪人是接受保险人委托，收取佣金，代为办理保险业务的机构"
+      },
+      {
+        "key": "D",
+        "text": "人寿保险的被保险人或者受益人向保险人请求给付保险金的诉讼时效期间为二年"
+      }
+    ],
+    "answer": "A",
+    "explanation": "A.第十六条  订立保险合同，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任\nB.第四十二条 受益人与被保险人在同一事件中死亡，且不能确定死亡先后顺序的，推定受益人死亡在先。\nC.第一百一十八条 保险经纪人是基于投保人的利益，为投保人与保险人订立保险合同提供中介服务，并依法收取佣金的机构。\nD.第二十六条 人寿保险的被保险人或者受益人向保险人请求给付保险金的诉讼时效期间为五年，自其知道或者应当知道保险事故发生之日起计算。"
+  },
+  {
+    "id": 28,
+    "type": "单选题",
+    "question": "关于人身保险合同，以下说法正错误的是",
+    "options": [
+      {
+        "key": "A",
+        "text": "自合同效力中止之日起满二年双方未达成协议的，保险人有权解除合同"
+      },
+      {
+        "key": "B",
+        "text": "受益人先于被保人死亡，保险金直接归投保人"
+      },
+      {
+        "key": "C",
+        "text": "被保险人可以单独变更受益人，通知保险公司即可"
+      },
+      {
+        "key": "D",
+        "text": "投保时投保人对被保险人具有保险利益"
+      }
+    ],
+    "answer": "B",
+    "explanation": "A.第三十七条  自合同效力中止之日起满二年双方未达成协议的，保险人有权解除合同。\nB.第四十二条　被保险人死亡后，有下列情形之一的，保险金作为被保险人的遗产，由保险人依照《中华人民共和国继承法》的规定履行给付保险金的义务。\nC.第四十一条　被保险人或者投保人可以变更受益人并书面通知保险人。\nD.第十二条　人身保险的投保人在保险合同订立时，对被保险人应当具有保险利益。"
+  },
+  {
+    "id": 29,
+    "type": "单选题",
+    "question": "下一届世界统计日哪一年举办？",
+    "options": [
+      {
+        "key": "A",
+        "text": "2027年"
+      },
+      {
+        "key": "B",
+        "text": "2028年"
+      },
+      {
+        "key": "C",
+        "text": "2029年"
+      },
+      {
+        "key": "D",
+        "text": "2030年"
+      }
+    ],
+    "answer": "D",
+    "explanation": "联合国大会决议，世界统计日每5年举办一次，固定日期为10月20日，下一届世界统计日为2030年10月20日。"
+  },
+  {
+    "id": 30,
+    "type": "判断题",
+    "question": "业务撤销、冲正，需要按照EAST5.0规范报送撤销、冲正记录。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "冲正，补账，抹账交易统一填报“冲补抹”，被撤销的交易无需在本表报送。"
+  },
+  {
+    "id": 31,
+    "type": "单选题",
+    "question": "保险责任开始后，当事人不得解除的合同是（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "交强险"
+      },
+      {
+        "key": "B",
+        "text": "安全生产责任险"
+      },
+      {
+        "key": "C",
+        "text": "货物运输保险合同"
+      },
+      {
+        "key": "D",
+        "text": "机动车商业险"
+      }
+    ],
+    "answer": "C",
+    "explanation": "只有货物运输险、运输工具航程险在责任开始后当事人不得解除；交强险等并非绝对不可解除"
+  },
+  {
+    "id": 32,
+    "type": "单选题",
+    "question": "甲投保人寿保险，合同成立1年7个月时甲自杀身亡。保险公司应（　）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "承担给付责任"
+      },
+      {
+        "key": "B",
+        "text": "不承担责任，不退保费"
+      },
+      {
+        "key": "C",
+        "text": "不承担责任，按合同退还现金价值"
+      },
+      {
+        "key": "D",
+        "text": "解除合同，退还保费"
+      }
+    ],
+    "answer": "C",
+    "explanation": "2年内自杀免责，但退现金价值而非保费；且不是“解除合同”，是直接按自杀规则处理。"
+  },
+  {
+    "id": 33,
+    "type": "单选题",
+    "question": "下面关于保险公司存续期管理处置场景，正确的是（   ）。\n①合作保险公司未通过年检，集团公司暂停准入新合作产品，各省分公司原存量代销协议，最迟于下一个自然年度结束后，不得新增代销业务合作，直至年检通过。\n②综合偿付能力充足率低于100%或核心偿付能力充足率低于50%，原则上暂停扩大合作范围。\n③违反法律法规及双方业务合作协议的，集团公司及各省分公司金融业务部应与保险公司及时沟通，必要时采取暂停或停止代销业务合作等措施。\n④消费者权益保护相关工作存在较为严重的侵害消费者权益行为，且情况持续得不到改善的，应根据风险严重程度，采取调整合作业务产品、限制合作规模增加或暂缓新产品准入等管理措施。\n⑤风险综合评级在C类及以下，原则上暂停扩大合作范围。",
+    "options": [
+      {
+        "key": "A",
+        "text": "①②⑤"
+      },
+      {
+        "key": "B",
+        "text": "①③④"
+      },
+      {
+        "key": "C",
+        "text": "②④⑤"
+      },
+      {
+        "key": "D",
+        "text": "②③⑤"
+      }
+    ],
+    "answer": "B",
+    "explanation": "②⑤属于保险公司合作范围管理；①③④属于保险公司存续期管理。"
+  },
+  {
+    "id": 34,
+    "type": "单选题",
+    "question": "中国邮政储蓄银行现行有效最新的互联网保险业务操作规程是哪一版？",
+    "options": [
+      {
+        "key": "A",
+        "text": "2017年修订版"
+      },
+      {
+        "key": "B",
+        "text": "2021年版"
+      },
+      {
+        "key": "C",
+        "text": "2024年版"
+      },
+      {
+        "key": "D",
+        "text": "2025年修订版"
+      }
+    ],
+    "answer": "B",
+    "explanation": "中国邮政储蓄银行互联网保险业务操作规程（2021年版）是《中国邮政储蓄银行互联网保险业务操作规程（2017年修订版）》的补充规程。"
+  },
+  {
+    "id": 35,
+    "type": "单选题",
+    "question": "根据行内有关文件内容，下面说法错误的有：",
+    "options": [
+      {
+        "key": "A",
+        "text": "根据《中国邮政储蓄银行数据质量规则管理实施细则》，数据质量规则是对数据质量衡量标准的业务描述，主要用于数据的事前输入控制、事中审核调整、事后质量检核，反映数据质量现状、发现数据质量问题及督促数据质量提升。"
+      },
+      {
+        "key": "B",
+        "text": "《中国邮政储蓄银行大数据平台数据质量管理操作规程》规定，根据数据质量问题引起的综合影响程度将数据质量问题分为四级。"
+      },
+      {
+        "key": "C",
+        "text": "《中国邮政储蓄银行统计事项报备管理办法》要求，系统业务需求部门须在业务需求提出当日至系统计划变动前15个工作日间向管理信息部报备。"
+      },
+      {
+        "key": "D",
+        "text": "《中国邮政储蓄银行监管综合统计数据修正操作规程》适用于中国邮政储蓄银行总行各部门（含各直属单位，下同）、各一级分行、控股子公司。"
+      }
+    ],
+    "answer": "A",
+    "explanation": "《中国邮政储蓄银行数据质量规则管理实施细则》，第三条所称数据质量规则是对数据质量衡量标准的业务描述，主要用于数据的事前输入控制与事后质量检核，反映数据质量现状、发现数据质量问题及督促数据质量提升。"
+  },
+  {
+    "id": 36,
+    "type": "单选题",
+    "question": "根据《金融统计管理规定》文件要求，下面说法正确的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "金融统计实行统一领导、分级管理的管理体制"
+      },
+      {
+        "key": "B",
+        "text": "各金融机构总行(总公司、总局)设立专职统计部门，管理本系统的统计工作；各金融机构分支机构的统计部门设置，由其总行(总公司、总局)自行决定"
+      },
+      {
+        "key": "C",
+        "text": "统计相关岗位均应设立A、B角，人员数量、专业能力和激励机制应满足监管统计工作需要。"
+      },
+      {
+        "key": "D",
+        "text": "以上说法均正确"
+      }
+    ],
+    "answer": "B",
+    "explanation": "A.金融统计实行统一领导、分级负责的管理体制；C的要求来自《银行保险监管统计管理办法》"
+  },
+  {
+    "id": 37,
+    "type": "判断题",
+    "question": "借款客户 XX 门窗科技有限公司，主营业务为节能门窗加工制造。该笔贷款为流动资金贷款，资金用途为采购铝型材、密封胶等生产原材料。企业生产断桥节能门窗，属于轻质节能建材范畴。该笔贷款归类统计至 “1.1.18 绿色建筑材料制造” 绿色贷款。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "该企业生产的断桥节能门窗仅满足常规节能指标，未能提供符合 GB/T 35608 标准的绿色产品认证、检测报告等佐证材料，无法证实产品达到绿色建材评价标准。按照绿色贷款统计审慎原则，该笔贷款不得纳入绿色贷款统计。"
+  },
+  {
+    "id": 38,
+    "type": "判断题",
+    "question": "涉农对公贷款口径为：剔除表外业务、委托贷款、理财投资、专项融资后的，客户注册地址为农村，或为支农贷款，或贷款投向农林牧渔业。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "剔除表外业务、委托贷款、理财投资、专项融资、债券投资。此题没有剔除债券投资。"
+  },
+  {
+    "id": 39,
+    "type": "单选题",
+    "question": "对客户和代销保险产品的匹配方式正确的是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "保守型投资者可对应低风险、中低风险等级产品；"
+      },
+      {
+        "key": "B",
+        "text": "稳健型投资者可对应中低风险、中等风险等级产品；"
+      },
+      {
+        "key": "C",
+        "text": "谨慎型投资者可对应低风险、中低风险、中等风险等级产品；"
+      },
+      {
+        "key": "D",
+        "text": "进取型投资者可对应低风险、中低风险、中等风险、中高风险等级产品"
+      }
+    ],
+    "answer": "D",
+    "explanation": "1.保守型投资者可对应低风险等级产品；\n2.谨慎型投资者可对应低风险、中低风险等级产品；\n3.稳健型投资者可对应低风险、中低风险、中等风险等级产品；\n4.进取型投资者可对应低风险、中低风险、中等风险、中高风险等级产品；\n5.激进型投资者可对应低风险、中低风险、中等风险、中高风险、高风险等级产品。"
+  },
+  {
+    "id": 40,
+    "type": "判断题",
+    "question": "集团公司统一建立在售及存续期内代理保险产品信息查询平台，并与各省分公司负责平台的信息录入及管理工作。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "集团公司统一建立产品信息查询平台，并负责平台的信息录入及管理工作"
+  }
+];
+
+    // 状态变量
+    let quizQuestions = [];
+    let userAnswers = {}; // { index: 'A' | 'B' | 'C' | 'D' }
+    let currentIndex = 0;
+    let isSubmitted = false;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let currentReviewFilter = 'all';
+    let autoNextTimer = null;
+
+    // Fisher-Yates 洗牌算法，确保每次打开题干顺序彻底随机
+    function shuffleArray(arr) {
+      const copy = arr.map(item => ({
+        ...item,
+        options: item.options.map(o => ({ ...o }))
+      }));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // 启动计时器
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timerText').textContent = formatTime(elapsedSeconds);
+    }
+
+    // 初始化或重新开始练习（每次调用均随机打乱题干顺序）
+    function initQuiz(customPool = null, isRetryWrong = false) {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+      const sourcePool = customPool || QUESTION_BANK;
+      quizQuestions = shuffleArray(sourcePool);
+      userAnswers = {};
+      currentIndex = 0;
+      isSubmitted = false;
+
+      document.getElementById('modeBadge').textContent = isRetryWrong
+        ? `错题重练 (${quizQuestions.length}题·随机顺序)`
+        : `随机乱序模式 (共${quizQuestions.length}题)`;
+
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+
+      startTimer();
+      renderQuestion();
+      renderSheet();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 清理缓存并重新随机开始
+    function clearCacheAndRestart() {
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+      } catch (e) {}
+      initQuiz(null, false);
+      showToast('已清理缓存并重新随机打乱题干顺序！');
+    }
+
+    // 仅重练错题/未答题
+    function retryWrongQuestions() {
+      const wrongPool = quizQuestions.filter((q, idx) => userAnswers[idx] !== q.answer);
+      if (wrongPool.length === 0) {
+        showToast('太棒了，没有错题需要重练！');
+        return;
+      }
+      initQuiz(wrongPool, true);
+      showToast(`已为您随机排列 ${wrongPool.length} 道错题/未答题！`);
+    }
+
+    // 渲染当前题目
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+
+      document.getElementById('qNumBadge').textContent = `第 ${currentIndex + 1} 题`;
+      document.getElementById('qTypeBadge').textContent = q.type;
+      document.getElementById('qOrigBadge').textContent = `题库原序号 #${q.id}`;
+      document.getElementById('qStem').textContent = q.question;
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      const selectedKey = userAnswers[currentIndex];
+
+      q.options.forEach(opt => {
+        const item = document.createElement('div');
+        item.className = 'option-item' + (selectedKey === opt.key ? ' selected' : '');
+        item.onclick = () => selectOption(opt.key);
+
+        const keyBox = document.createElement('div');
+        keyBox.className = 'option-key';
+        keyBox.textContent = opt.key;
+
+        const textBox = document.createElement('div');
+        textBox.className = 'option-text';
+        textBox.textContent = opt.text;
+
+        item.appendChild(keyBox);
+        item.appendChild(textBox);
+        optionsList.appendChild(item);
+      });
+
+      // 按钮状态
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const finishInlineBtn = document.getElementById('finishInlineBtn');
+
+      if (currentIndex === total - 1) {
+        nextBtn.classList.add('hidden');
+        finishInlineBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishInlineBtn.classList.add('hidden');
+      }
+    }
+
+    // 选择某个选项
+    function selectOption(key) {
+      if (isSubmitted) return;
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+
+      userAnswers[currentIndex] = key;
+      renderQuestion();
+      renderSheet();
+      updateProgress();
+
+      const autoNext = document.getElementById('autoNextToggle').checked;
+      if (autoNext && currentIndex < quizQuestions.length - 1) {
+        autoNextTimer = setTimeout(() => {
+          goQuestion(currentIndex + 1);
+        }, 240);
+      }
+    }
+
+    // 切换题目
+    function goQuestion(index) {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+      if (index < 0 || index >= quizQuestions.length) return;
+      currentIndex = index;
+      renderQuestion();
+      renderSheet();
+      updateProgress();
+    }
+
+    // 更新顶部进度条
+    function updateProgress() {
+      const total = quizQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('currIndexText').textContent = currentIndex + 1;
+      document.getElementById('totalCountText').textContent = total;
+      document.getElementById('answeredCountText').textContent = answered;
+      document.getElementById('unansweredCountText').textContent = unanswered;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    // 渲染右侧答题卡
+    function renderSheet() {
+      const grid = document.getElementById('sheetGrid');
+      grid.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const cell = document.createElement('div');
+        let cls = 'sheet-cell';
+        if (userAnswers[idx]) cls += ' answered';
+        if (idx === currentIndex) cls += ' current';
+        cell.className = cls;
+        cell.textContent = idx + 1;
+        cell.title = userAnswers[idx] ? `第 ${idx + 1} 题：已选 ${userAnswers[idx]}` : `第 ${idx + 1} 题：未作答`;
+        cell.onclick = () => goQuestion(idx);
+        grid.appendChild(cell);
+      });
+    }
+
+    // 确认交卷
+    function confirmSubmit() {
+      const total = quizQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+
+      if (unanswered > 0) {
+        const firstUnanswered = quizQuestions.findIndex((_, idx) => !userAnswers[idx]);
+        const ok = confirm(`您还有 ${unanswered} 道题未作答（例如第 ${firstUnanswered + 1} 题）。\n确定现在直接交卷吗？`);
+        if (!ok) {
+          goQuestion(firstUnanswered);
+          return;
+        }
+      }
+      submitQuiz();
+    }
+
+    // 交卷计算成绩并展示解析
+    function submitQuiz() {
+      isSubmitted = true;
+      stopTimer();
+
+      const total = quizQuestions.length;
+      let correctCount = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const score = total > 0 ? Math.round((correctCount / total) * 1000) / 10 : 0;
+      const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('scoreValue').textContent = score;
+      document.getElementById('statAccuracy').textContent = `${accuracyPct}%`;
+      document.getElementById('statCorrect').textContent = `${correctCount} 题`;
+      document.getElementById('statWrong').textContent = `${wrongCount} 题`;
+      document.getElementById('statTime').textContent = formatTime(elapsedSeconds);
+
+      let titleText = '练习完成！';
+      if (accuracyPct === 100) titleText = '🏆 满分通关！全部回答正确！';
+      else if (accuracyPct >= 85) titleText = '🎉 成绩优秀！继续保持！';
+      else if (accuracyPct >= 60) titleText = '👍 已及格，查看解析巩固一下错题吧！';
+      else titleText = '💪 继续加油，建议认真阅读下方答案解析！';
+      document.getElementById('resultTitle').textContent = titleText;
+
+      document.getElementById('countAll').textContent = total;
+      document.getElementById('countWrong').textContent = wrongCount;
+      document.getElementById('countCorrect').textContent = correctCount;
+
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      if (wrongCount === 0) {
+        retryWrongBtn.classList.add('hidden');
+      } else {
+        retryWrongBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      // 默认展示全部解析
+      const allTab = document.querySelector('.filter-tab[data-filter="all"]');
+      setReviewFilter('all', allTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 切换解析列表过滤条件
+    function setReviewFilter(filter, tabEl) {
+      currentReviewFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(btn => btn.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+      renderReviewList();
+    }
+
+    // 渲染每道题的作答结果与答案解析
+    function renderReviewList() {
+      const container = document.getElementById('reviewList');
+      container.innerHTML = '';
+
+      let shownCount = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx] || null;
+        const isCorrect = userAns === q.answer;
+
+        if (currentReviewFilter === 'wrong' && isCorrect) return;
+        if (currentReviewFilter === 'correct' && !isCorrect) return;
+
+        shownCount++;
+
+        const card = document.createElement('div');
+        card.className = 'review-card ' + (isCorrect ? 'is-correct' : 'is-wrong');
+
+        // 头部信息
+        const header = document.createElement('div');
+        header.className = 'review-header';
+
+        const leftBadges = document.createElement('div');
+        leftBadges.className = 'q-badges';
+        leftBadges.innerHTML = `
+          <span class="badge badge-num">第 ${idx + 1} 题</span>
+          <span class="badge badge-type">${q.type}</span>
+          <span class="badge badge-orig">原题号 #${q.id}</span>
+        `;
+
+        const pill = document.createElement('span');
+        if (isCorrect) {
+          pill.className = 'status-pill correct';
+          pill.textContent = '✔ 回答正确';
+        } else if (!userAns) {
+          pill.className = 'status-pill wrong';
+          pill.textContent = '⚠ 未作答';
+        } else {
+          pill.className = 'status-pill wrong';
+          pill.textContent = '✘ 回答错误';
+        }
+
+        header.appendChild(leftBadges);
+        header.appendChild(pill);
+        card.appendChild(header);
+
+        // 题干
+        const stem = document.createElement('div');
+        stem.className = 'review-stem';
+        stem.textContent = q.question;
+        card.appendChild(stem);
+
+        // 选项对比
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'review-options';
+
+        q.options.forEach(opt => {
+          const row = document.createElement('div');
+          let cls = 'review-opt';
+          let tagText = '';
+
+          if (opt.key === q.answer) {
+            cls += ' opt-correct';
+            tagText = userAns === opt.key ? '✔ 你的选择（正确答案）' : '✔ 正确答案';
+          } else if (userAns === opt.key) {
+            cls += ' opt-user-wrong';
+            tagText = '✘ 你的选择';
+          }
+
+          row.className = cls;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.style.fontWeight = '700';
+          labelSpan.textContent = `${opt.key}.`;
+
+          const textSpan = document.createElement('span');
+          textSpan.style.flex = '1';
+          textSpan.textContent = opt.text;
+
+          row.appendChild(labelSpan);
+          row.appendChild(textSpan);
+
+          if (tagText) {
+            const tagSpan = document.createElement('span');
+            tagSpan.className = 'review-opt-tag';
+            tagSpan.textContent = tagText;
+            row.appendChild(tagSpan);
+          }
+
+          optsWrap.appendChild(row);
+        });
+        card.appendChild(optsWrap);
+
+        // 答案对照栏
+        const ansBar = document.createElement('div');
+        ansBar.className = 'review-ans-bar';
+        const userAnsHtml = userAns
+          ? `<strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${userAns}</strong>`
+          : `<strong style="color:var(--danger)">未作答</strong>`;
+        ansBar.innerHTML = `
+          <span>你的答案：${userAnsHtml}</span>
+          <span>正确答案：<strong style="color:var(--success)">${q.answer}</strong></span>
+        `;
+        card.appendChild(ansBar);
+
+        // 答案解析框
+        const expBox = document.createElement('div');
+        expBox.className = 'explanation-box';
+
+        const expTitle = document.createElement('div');
+        expTitle.className = 'explanation-title';
+        expTitle.textContent = '💡 答案解析';
+
+        const expContent = document.createElement('div');
+        expContent.textContent = q.explanation || '暂无解析';
+
+        expBox.appendChild(expTitle);
+        expBox.appendChild(expContent);
+        card.appendChild(expBox);
+
+        container.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        const empty = document.createElement('div');
+        empty.style.textAlign = 'center';
+        empty.style.padding = '40px 20px';
+        empty.style.color = 'var(--text-secondary)';
+        empty.style.background = '#fff';
+        empty.style.borderRadius = '14px';
+        empty.style.border = '1px solid var(--border)';
+        empty.textContent = '当前分类下没有题目';
+        container.appendChild(empty);
+      }
+    }
+
+    // 键盘快捷键支持
+    document.addEventListener('keydown', (e) => {
+      if (isSubmitted) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      const key = e.key.toUpperCase();
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+
+      if (['A', 'B', 'C', 'D'].includes(key)) {
+        const exists = q.options.some(o => o.key === key);
+        if (exists) {
+          e.preventDefault();
+          selectOption(key);
+        }
+      } else if (['1', '2', '3', '4'].includes(key)) {
+        const idx = parseInt(key, 10) - 1;
+        if (q.options[idx]) {
+          e.preventDefault();
+          selectOption(q.options[idx].key);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goQuestion(currentIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        goQuestion(currentIndex + 1);
+      }
+    });
+
+    // 每次打开页面自动随机打乱题干顺序
+    window.addEventListener('DOMContentLoaded', () => {
+      initQuiz();
+    });
+  </script>
+</body>
+</html>
