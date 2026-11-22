@@ -1,0 +1,4836 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>150题 - 在线随机练习系统</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --primary-border: #bfdbfe;
+      --multi: #7c3aed;
+      --multi-light: #f5f3ff;
+      --multi-border: #ddd6fe;
+      --success: #16a34a;
+      --success-light: #f0fdf4;
+      --success-border: #bbf7d0;
+      --danger: #dc2626;
+      --danger-light: #fef2f2;
+      --danger-border: #fecaca;
+      --warning: #d97706;
+      --warning-light: #fffbeb;
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #94a3b8;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--card-bg);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #4f46e5);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .brand-subtitle {
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-badge {
+      font-variant-numeric: tabular-nums;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      border: 1px solid transparent;
+      user-select: none;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(22, 163, 74, 0.25);
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #15803d;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--text-secondary);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      color: var(--text-main);
+      border-color: #cbd5e1;
+    }
+
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--danger);
+      border-color: var(--danger-border);
+    }
+
+    .btn-danger-outline:hover:not(:disabled) {
+      background: var(--danger-light);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      width: 100%;
+      margin: 24px auto;
+      padding: 0 20px 48px;
+      flex: 1;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      margin-bottom: 20px;
+      background: var(--card-bg);
+      padding: 16px 20px;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .progress-stats strong {
+      color: var(--primary);
+      font-size: 16px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #3b82f6, #2563eb);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+      width: 0%;
+    }
+
+    /* Quiz Layout */
+    .quiz-layout {
+      display: grid;
+      grid-template-columns: 1fr 290px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .quiz-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Question Card */
+    .question-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      min-height: 400px;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .q-badges {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-num {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .badge-type {
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .badge-type.multi {
+      background: var(--multi-light);
+      color: var(--multi);
+      border: 1px solid var(--multi-border);
+    }
+
+    .badge-orig {
+      background: #f1f5f9;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .q-stem {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.65;
+      margin-bottom: 14px;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .multi-tip {
+      font-size: 13px;
+      color: var(--multi);
+      background: var(--multi-light);
+      border: 1px solid var(--multi-border);
+      padding: 8px 12px;
+      border-radius: 8px;
+      margin-bottom: 18px;
+      font-weight: 500;
+    }
+
+    /* Options List */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: #fff;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .option-item:hover {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+    }
+
+    .option-key {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      background: #f1f5f9;
+      color: var(--text-secondary);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.16s ease;
+      margin-top: 1px;
+    }
+
+    .option-item:hover .option-key {
+      background: #dbeafe;
+      color: var(--primary);
+    }
+
+    .option-item.selected .option-key {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-text {
+      font-size: 16px;
+      color: var(--text-main);
+      line-height: 1.55;
+      flex: 1;
+      word-break: break-word;
+    }
+
+    .option-item.selected .option-text {
+      font-weight: 600;
+      color: #1e3a8a;
+    }
+
+    /* Question Footer Controls */
+    .q-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .auto-next-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .auto-next-label input {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    .nav-btns {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Side Answer Sheet Card */
+    .sheet-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 18px;
+      position: sticky;
+      top: 76px;
+    }
+
+    .sheet-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .sheet-legend {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 12px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 6px;
+      margin-bottom: 16px;
+      max-height: 340px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .sheet-cell {
+      height: 32px;
+      border-radius: 7px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      user-select: none;
+    }
+
+    .sheet-cell:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .sheet-cell.answered {
+      background: var(--primary-light);
+      border-color: var(--primary-border);
+      color: var(--primary);
+    }
+
+    .sheet-cell.current {
+      border: 2px solid var(--primary);
+      font-weight: 700;
+    }
+
+    .sheet-submit-btn {
+      width: 100%;
+      padding: 11px;
+      font-size: 15px;
+    }
+
+    .kb-hint {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Results View */
+    .hidden {
+      display: none !important;
+    }
+
+    .result-hero {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 28px;
+      margin-bottom: 24px;
+      text-align: center;
+    }
+
+    .score-circle {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eff6ff, #dbeafe);
+      border: 4px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .score-num {
+      font-size: 36px;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .score-unit {
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0.85;
+    }
+
+    .result-title {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .result-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      max-width: 640px;
+      margin: 0 auto 24px;
+    }
+
+    @media (max-width: 560px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .stat-box {
+      padding: 12px;
+      border-radius: 10px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+    }
+
+    .stat-val {
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Filter Bar */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .filter-tab {
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .filter-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Review List */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .review-card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      padding: 24px;
+      border-left: 5px solid var(--border);
+    }
+
+    .review-card.is-correct {
+      border-left-color: var(--success);
+    }
+
+    .review-card.is-wrong {
+      border-left-color: var(--danger);
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .status-pill.correct {
+      background: var(--success-light);
+      color: var(--success);
+      border: 1px solid var(--success-border);
+    }
+
+    .status-pill.wrong {
+      background: var(--danger-light);
+      color: var(--danger);
+      border: 1px solid var(--danger-border);
+    }
+
+    .review-stem {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      white-space: pre-line;
+    }
+
+    .review-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .review-opt {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .review-opt.opt-correct {
+      background: var(--success-light);
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 600;
+    }
+
+    .review-opt.opt-missed {
+      background: #f0fdf4;
+      border: 1px dashed var(--success);
+      color: #166534;
+      font-weight: 600;
+    }
+
+    .review-opt.opt-user-wrong {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .review-opt-tag {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .review-ans-bar {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 10px 14px;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .explanation-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 14px;
+      color: #78350f;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .explanation-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #b45309;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Toast notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #1e293b;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-icon">150</div>
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="brand-title">150题 · 在线随机练习</span>
+            <span class="brand-subtitle" id="modeBadge">随机乱序模式</span>
+          </div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div class="timer-badge" title="本次练习用时">
+          <span>⏱</span>
+          <span id="timerText">00:00</span>
+        </div>
+        <button class="btn btn-danger-outline" onclick="clearCacheAndRestart()" title="清理本地缓存并重新随机打乱题干顺序">
+          🧹 清理缓存并重抽
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- QUIZ VIEW -->
+    <section id="quizView">
+      <!-- Progress Bar -->
+      <div class="progress-wrap">
+        <div class="progress-header">
+          <div class="progress-stats">
+            当前第 <strong id="currIndexText">1</strong> / <span id="totalCountText">150</span> 题
+          </div>
+          <div>
+            已作答 <strong id="answeredCountText" style="color:var(--primary)">0</strong> 题 ·
+            剩余 <span id="unansweredCountText">150</span> 题
+          </div>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="quiz-layout">
+        <!-- Single Question Card -->
+        <div class="question-card">
+          <div class="q-meta">
+            <div class="q-badges">
+              <span class="badge badge-num" id="qNumBadge">第 1 题</span>
+              <span class="badge badge-type" id="qTypeBadge">单选题</span>
+            </div>
+            <span class="badge badge-orig" id="qOrigBadge">题库原序号 #1</span>
+          </div>
+
+          <div class="q-stem" id="qStem">加载中...</div>
+          <div class="multi-tip hidden" id="multiTip">
+            💡 本题为【多选题】，可点击选择多个选项（再次点击可取消），选好后请点击右下角「下一题」或按回车键继续。
+          </div>
+
+          <div class="options-list" id="optionsList"></div>
+
+          <div class="q-footer">
+            <label class="auto-next-label">
+              <input type="checkbox" id="autoNextToggle" checked />
+              单选/判断题选择后自动跳到下一题
+            </label>
+            <div class="nav-btns">
+              <button class="btn btn-outline" id="prevBtn" onclick="goQuestion(currentIndex - 1)">
+                ⬅ 上一题
+              </button>
+              <button class="btn btn-primary" id="nextBtn" onclick="goQuestion(currentIndex + 1)">
+                下一题 ➡
+              </button>
+              <button class="btn btn-success hidden" id="finishInlineBtn" onclick="confirmSubmit()">
+                ✅ 提交试卷
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Answer Sheet Navigation -->
+        <aside class="sheet-card">
+          <div class="sheet-title">
+            <span>📋 答题卡 (150题)</span>
+            <span style="font-size:12px;color:var(--text-muted);font-weight:500;">点击题号跳转</span>
+          </div>
+          <div class="sheet-legend">
+            <div class="legend-item">
+              <span class="legend-dot" style="background:var(--primary-light);border:1px solid var(--primary);"></span>已答
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:#f8fafc;border:1px solid var(--border);"></span>未答
+            </div>
+          </div>
+          <div class="sheet-grid" id="sheetGrid"></div>
+          <button class="btn btn-success sheet-submit-btn" onclick="confirmSubmit()">
+            ✅ 交卷并查看解析
+          </button>
+          <div class="kb-hint">
+            快捷键：A-E 或 1-5 选择，← → 或 Enter 切题
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- RESULT & EXPLANATION VIEW -->
+    <section id="resultView" class="hidden">
+      <div class="result-hero">
+        <div class="score-circle" id="scoreCircle">
+          <div class="score-num" id="scoreValue">0</div>
+          <div class="score-unit">总分 (满分100)</div>
+        </div>
+        <h2 class="result-title" id="resultTitle">练习完成！</h2>
+        <p class="result-subtitle" id="resultSubtitle">以下是本次作答的成绩统计与每道题的详细答案解析</p>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--primary)" id="statAccuracy">0%</div>
+            <div class="stat-label">正确率</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--success)" id="statCorrect">0</div>
+            <div class="stat-label">答对题数</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--danger)" id="statWrong">0</div>
+            <div class="stat-label">答错 / 未答</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val" style="color:var(--text-main)" id="statTime">00:00</div>
+            <div class="stat-label">答题用时</div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn btn-primary" onclick="clearCacheAndRestart()">
+            🔄 清理缓存并重新随机练习（全部150题）
+          </button>
+          <button class="btn btn-outline" id="retryWrongBtn" onclick="retryWrongQuestions()">
+            🎯 仅针对本次错题/未答题重练
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-bar">
+        <div class="filter-tabs">
+          <button class="filter-tab active" data-filter="all" onclick="setReviewFilter('all', this)">
+            全部题目 (<span id="countAll">0</span>)
+          </button>
+          <button class="filter-tab" data-filter="wrong" onclick="setReviewFilter('wrong', this)">
+            ❌ 仅看错题与未答 (<span id="countWrong">0</span>)
+          </button>
+          <button class="filter-tab" data-filter="correct" onclick="setReviewFilter('correct', this)">
+            ✅ 仅看答对 (<span id="countCorrect">0</span>)
+          </button>
+        </div>
+      </div>
+
+      <!-- Detailed Question Review List -->
+      <div class="review-list" id="reviewList"></div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // 题库数据（来自 150题.xlsx）
+    const QUESTION_BANK = [
+  {
+    "id": 1,
+    "type": "判断题",
+    "question": "保险销售宣传材料必须包含：“可使用“存款”“储蓄”等字样，便于客户理解。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 2,
+    "type": "判断题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》，销售人员在代销保险产品前，应当对客户直接推荐高收益产品。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 3,
+    "type": "判断题",
+    "question": "总行结合保险客群特征因素，对代销保险产品进行风险评级。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 4,
+    "type": "多选题",
+    "question": "集团公司开展代理保险业务，坚持的经营理念包括（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "了解产品"
+      },
+      {
+        "key": "B",
+        "text": "了解客户"
+      },
+      {
+        "key": "C",
+        "text": "加强适当性管理"
+      },
+      {
+        "key": "D",
+        "text": "充分揭示代理保险产品风险"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 了解产品；B. 了解客户；C. 加强适当性管理；D. 充分揭示代理保险产品风险）"
+  },
+  {
+    "id": 5,
+    "type": "多选题",
+    "question": "代金委会议可以采用的开会方式（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "现场会议"
+      },
+      {
+        "key": "B",
+        "text": "线上远程会议"
+      },
+      {
+        "key": "C",
+        "text": "私下单独沟通替代会议"
+      },
+      {
+        "key": "D",
+        "text": "口头传话，不留存材料"
+      }
+    ],
+    "answer": "AB",
+    "explanation": "正确答案：AB（A. 现场会议；B. 线上远程会议）"
+  },
+  {
+    "id": 6,
+    "type": "判断题",
+    "question": "代理营业机构若通过虚假合作套取费用，会被给予限期整改并暂停代理保险业务4至6个月的处理。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 7,
+    "type": "多选题",
+    "question": "集团公司开展代理保险业务需要符合国务院金融监督管理机构关于代销保险产品的资质要求，应具备（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "基本条件"
+      },
+      {
+        "key": "B",
+        "text": "管理制度"
+      },
+      {
+        "key": "C",
+        "text": "信息系统"
+      },
+      {
+        "key": "D",
+        "text": "内部管控能力"
+      },
+      {
+        "key": "E",
+        "text": "专业销售人员"
+      }
+    ],
+    "answer": "ABCDE",
+    "explanation": "正确答案：ABCDE（A. 基本条件；B. 管理制度；C. 信息系统；D. 内部管控能力；E. 专业销售人员）"
+  },
+  {
+    "id": 8,
+    "type": "判断题",
+    "question": "补充医疗保险包括商业医疗保险、社会互助和社区医疗保险等多种形式。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 9,
+    "type": "判断题",
+    "question": "当日撤单、犹豫期撤单属于代理保险授权交易类别。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 10,
+    "type": "单选题",
+    "question": "出现以下哪些情形，录音录像资料保管期限应延长至纠纷结束后3年（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "客户投诉"
+      },
+      {
+        "key": "B",
+        "text": "内部纠纷"
+      },
+      {
+        "key": "C",
+        "text": "监管检查"
+      },
+      {
+        "key": "D",
+        "text": "内部审计"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 客户投诉）"
+  },
+  {
+    "id": 11,
+    "type": "多选题",
+    "question": "稳健型投资者不可购买（  ）等级产品。",
+    "options": [
+      {
+        "key": "A",
+        "text": "低风险"
+      },
+      {
+        "key": "B",
+        "text": "中低风险"
+      },
+      {
+        "key": "C",
+        "text": "中等风险"
+      },
+      {
+        "key": "D",
+        "text": "中高风险"
+      },
+      {
+        "key": "E",
+        "text": "高风险"
+      }
+    ],
+    "answer": "DE",
+    "explanation": "正确答案：DE（D. 中高风险；E. 高风险）"
+  },
+  {
+    "id": 12,
+    "type": "多选题",
+    "question": "保险业务双录的关键环节包括（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "征求投保人意见，是否同意对销售过程关键环节录音录像"
+      },
+      {
+        "key": "B",
+        "text": "销售人员出示工作证和理财经理岗位资格证书及执业登记信息"
+      },
+      {
+        "key": "C",
+        "text": "确认投保人风险承受能力，进行适当性匹配"
+      },
+      {
+        "key": "D",
+        "text": "投保人签署投保单、投保提示书等文件"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 征求投保人意见，是否同意对销售过程关键环节录音录像；B. 销售人员出示工作证和理财经理岗位资格证书及执业登记信息；C. 确认投保人风险承受能力，进行适当性匹配；D. 投保人签署投保单、投保提示书等文件）"
+  },
+  {
+    "id": 13,
+    "type": "多选题",
+    "question": "团体客户代理保险业务销售人员应当满足的要求有（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "具备与所销售产品对应的销售资质"
+      },
+      {
+        "key": "B",
+        "text": "定期接受代理保险相关业务培训"
+      },
+      {
+        "key": "C",
+        "text": "达到监管机构规定从业资格条件"
+      },
+      {
+        "key": "D",
+        "text": "相关资质在营业网点公示"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 具备与所销售产品对应的销售资质；B. 定期接受代理保险相关业务培训；C. 达到监管机构规定从业资格条件；D. 相关资质在营业网点公示）"
+  },
+  {
+    "id": 14,
+    "type": "单选题",
+    "question": "下列哪些情形下，可由代理保险销售人员代填投保单？（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "投保人填写有困难并进行了书面授权"
+      },
+      {
+        "key": "B",
+        "text": "销售人员为提高业务办理效率主动代填"
+      },
+      {
+        "key": "C",
+        "text": "投保人赶时间要求代填但未做任何授权"
+      },
+      {
+        "key": "D",
+        "text": "投保人为未成年人且监护人不在场"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 投保人填写有困难并进行了书面授权）"
+  },
+  {
+    "id": 15,
+    "type": "多选题",
+    "question": "团体客户代理保险业务范围包括以下哪些主要险种？（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "企业财产保险、家庭财产保险"
+      },
+      {
+        "key": "B",
+        "text": "机动车辆保险、工程保险"
+      },
+      {
+        "key": "C",
+        "text": "人寿保险、年金保险、健康保险"
+      },
+      {
+        "key": "D",
+        "text": "特殊风险保险、农业保险"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 企业财产保险、家庭财产保险；B. 机动车辆保险、工程保险；C. 人寿保险、年金保险、健康保险；D. 特殊风险保险、农业保险）"
+  },
+  {
+    "id": 16,
+    "type": "多选题",
+    "question": "集团公司金融业务部应从代销角度收集保险公司相关材料，并进行准入合作评价，需获取的材料包括（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "保险公司成立时间、注册资本金及股东情况"
+      },
+      {
+        "key": "B",
+        "text": "偿付能力报告"
+      },
+      {
+        "key": "C",
+        "text": "风险管控能力说明材料"
+      },
+      {
+        "key": "D",
+        "text": "业务和财务管理信息系统状况"
+      },
+      {
+        "key": "E",
+        "text": "近两年违法违规情况"
+      }
+    ],
+    "answer": "ABCDE",
+    "explanation": "正确答案：ABCDE（A. 保险公司成立时间、注册资本金及股东情况；B. 偿付能力报告；C. 风险管控能力说明材料；D. 业务和财务管理信息系统状况；E. 近两年违法违规情况）"
+  },
+  {
+    "id": 17,
+    "type": "单选题",
+    "question": "在人身保险合同，保险人在哪些情况下不可以解除合同？（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "投保人故意不履行如实告知义务，足以影响保险人是否决定承保的"
+      },
+      {
+        "key": "B",
+        "text": "投保人、被保险人故意制造保险事故"
+      },
+      {
+        "key": "C",
+        "text": "合同效力中止超过二年"
+      },
+      {
+        "key": "D",
+        "text": "未指定受益人"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 未指定受益人）"
+  },
+  {
+    "id": 18,
+    "type": "多选题",
+    "question": "团体客户代理保险业务范围包括（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "企业财产保险、机动车辆保险"
+      },
+      {
+        "key": "B",
+        "text": "责任保险、信用保险、保证保险"
+      },
+      {
+        "key": "C",
+        "text": "人寿保险、年金保险"
+      },
+      {
+        "key": "D",
+        "text": "健康保险、意外伤害保险"
+      },
+      {
+        "key": "E",
+        "text": "农业保险、工程保险"
+      }
+    ],
+    "answer": "ABCDE",
+    "explanation": "正确答案：ABCDE（A. 企业财产保险、机动车辆保险；B. 责任保险、信用保险、保证保险；C. 人寿保险、年金保险；D. 健康保险、意外伤害保险；E. 农业保险、工程保险）"
+  },
+  {
+    "id": 19,
+    "type": "多选题",
+    "question": "根据《中国邮政集团有限公司代理金融代理保险合作公司预审及代销产品准入工作规则》，关于评估小组的描述正确的有（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "评估小组负责对首次合作的保险公司进行预审。"
+      },
+      {
+        "key": "B",
+        "text": "评估小组负责审议已准入合作公司的代销保险产品。"
+      },
+      {
+        "key": "C",
+        "text": "评估小组组长由集团公司金融业务部负责人担任。"
+      },
+      {
+        "key": "D",
+        "text": "评估小组会议必须有组长出席，组员可以缺席。"
+      },
+      {
+        "key": "E",
+        "text": "评估小组的决议意见是最终的准入决定。"
+      }
+    ],
+    "answer": "ABC",
+    "explanation": "正确答案：ABC（A. 评估小组负责对首次合作的保险公司进行预审。；B. 评估小组负责审议已准入合作公司的代销保险产品。；C. 评估小组组长由集团公司金融业务部负责人担任。）"
+  },
+  {
+    "id": 20,
+    "type": "单选题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》，以下哪项不是集团公司金融业务部在代理保险业务中的主要职责？",
+    "options": [
+      {
+        "key": "A",
+        "text": "负责申请代理保险业务资质"
+      },
+      {
+        "key": "B",
+        "text": "负责与合作保险公司总公司签订合作协议"
+      },
+      {
+        "key": "C",
+        "text": "负责代理保险业务系统的具体开发、测试及优化"
+      },
+      {
+        "key": "D",
+        "text": "负责代理保险业务的宣传策划"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 负责代理保险业务系统的具体开发、测试及优化）"
+  },
+  {
+    "id": 21,
+    "type": "单选题",
+    "question": "为规范中国邮政集团有限公司代理保险业务准入退出管理机制，加强对代理保险业务的规划和管理，促进代理保险业务高质量发展，制定本工作规则，本规则适用范围是（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "中国邮政集团有限公司总部"
+      },
+      {
+        "key": "B",
+        "text": "全国各省邮政分公司"
+      },
+      {
+        "key": "C",
+        "text": "全部邮政代理保险网点"
+      },
+      {
+        "key": "D",
+        "text": "邮储银行各分支机构"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 中国邮政集团有限公司总部）"
+  },
+  {
+    "id": 22,
+    "type": "单选题",
+    "question": "代理保险销售人员在销售过程中，应确保客户了解保险合同的哪些内容（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "保险公司的名称"
+      },
+      {
+        "key": "B",
+        "text": "保险责任、责任免除、退保费用、保单现金价值、缴费期限、犹豫期、观察期"
+      },
+      {
+        "key": "C",
+        "text": "保险产品的投资收益"
+      },
+      {
+        "key": "D",
+        "text": "保险公司的财务状况"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 保险责任、责任免除、退保费用、保单现金价值、缴费期限、犹豫期、观察期）"
+  },
+  {
+    "id": 23,
+    "type": "单选题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》，销售人员取得理财经理初级及以上岗位资格证书，且半年内未有不合规销售记录，可授权销售以下哪类保险产品？",
+    "options": [
+      {
+        "key": "A",
+        "text": "所有保险产品"
+      },
+      {
+        "key": "B",
+        "text": "普通型人身保险、分红型人身保险、万能型人身保险等"
+      },
+      {
+        "key": "C",
+        "text": "仅普通型人身保险"
+      },
+      {
+        "key": "D",
+        "text": "仅财产保险"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 普通型人身保险、分红型人身保险、万能型人身保险等）"
+  },
+  {
+    "id": 24,
+    "type": "单选题",
+    "question": "根据《中国邮政集团有限公司代理金融代理保险公司及产品准入管理委员会工作规则（2026版）》，代金委成员部门不包括以下哪个部门？",
+    "options": [
+      {
+        "key": "A",
+        "text": "战略规划部（法律与风控合规部）"
+      },
+      {
+        "key": "B",
+        "text": "市场部"
+      },
+      {
+        "key": "C",
+        "text": "人力资源部"
+      },
+      {
+        "key": "D",
+        "text": "财务部"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 人力资源部）"
+  },
+  {
+    "id": 25,
+    "type": "单选题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法》，对于客户在办理代理保险业务中存在异常交易行为的，各级机构应如何处理？",
+    "options": [
+      {
+        "key": "A",
+        "text": "立即终止业务"
+      },
+      {
+        "key": "B",
+        "text": "加强监控、记录和报告，并按反洗钱相关制度规定履行可疑线索报送职责"
+      },
+      {
+        "key": "C",
+        "text": "仅记录异常行为"
+      },
+      {
+        "key": "D",
+        "text": "不做任何处理"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 加强监控、记录和报告，并按反洗钱相关制度规定履行可疑线索报送职责）"
+  },
+  {
+    "id": 26,
+    "type": "单选题",
+    "question": "代理营业机构销售保险产品须在（ ）内进行。",
+    "options": [
+      {
+        "key": "A",
+        "text": "营业大厅任意位置"
+      },
+      {
+        "key": "B",
+        "text": "销售专区（或专柜）"
+      },
+      {
+        "key": "C",
+        "text": "客户休息区"
+      },
+      {
+        "key": "D",
+        "text": "理财室"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 销售专区（或专柜））"
+  },
+  {
+    "id": 27,
+    "type": "单选题",
+    "question": "集团公司金融业务部成立代理保险合作公司预审及产品准入评估小组出席会议的成员每次为（）人，其中组长必须出席，组员采取抽签的方式从专家库内抽取。",
+    "options": [
+      {
+        "key": "A",
+        "text": "4"
+      },
+      {
+        "key": "B",
+        "text": "6"
+      },
+      {
+        "key": "C",
+        "text": "8"
+      },
+      {
+        "key": "D",
+        "text": "10"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 10）"
+  },
+  {
+    "id": 28,
+    "type": "单选题",
+    "question": "各级机构开展团体客户代理保险业务，应当坚持的经营理念是（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "重规模、重业绩"
+      },
+      {
+        "key": "B",
+        "text": "“了解产品” 和 “了解客户”"
+      },
+      {
+        "key": "C",
+        "text": "优先完成考核指标"
+      },
+      {
+        "key": "D",
+        "text": "以佣金收益为导向"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. “了解产品” 和 “了解客户”）"
+  },
+  {
+    "id": 29,
+    "type": "单选题",
+    "question": "对于未设有销售专区（或专柜），未配备录音录像设备的代理营业机构，应如何处理？",
+    "options": [
+      {
+        "key": "A",
+        "text": "给予警告"
+      },
+      {
+        "key": "B",
+        "text": "给予罚款"
+      },
+      {
+        "key": "C",
+        "text": "给予关停代理保险业务的处理"
+      },
+      {
+        "key": "D",
+        "text": "给予限期整改"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 给予关停代理保险业务的处理）"
+  },
+  {
+    "id": 30,
+    "type": "单选题",
+    "question": "根据细则规定，总行财富管理部对代销保险产品进行风险评级，分红型保险、万能型保险评定为（）等级。",
+    "options": [
+      {
+        "key": "A",
+        "text": "低风险"
+      },
+      {
+        "key": "B",
+        "text": "中低风险"
+      },
+      {
+        "key": "C",
+        "text": "中风险"
+      },
+      {
+        "key": "D",
+        "text": "中高风险"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 中低风险）"
+  },
+  {
+    "id": 31,
+    "type": "单选题",
+    "question": "代金委成员部门不包括以下哪个部门？（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "集团公司战略规划部（法律与风控合规部）"
+      },
+      {
+        "key": "B",
+        "text": "集团公司市场部"
+      },
+      {
+        "key": "C",
+        "text": "集团公司金融业务部"
+      },
+      {
+        "key": "D",
+        "text": "集团公司审计部"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 集团公司审计部）"
+  },
+  {
+    "id": 32,
+    "type": "单选题",
+    "question": "各级机构（）向未进行执业登记的人员支付或者变相支付佣金及劳动报酬。",
+    "options": [
+      {
+        "key": "A",
+        "text": "可以酌情"
+      },
+      {
+        "key": "B",
+        "text": "经审批后可以"
+      },
+      {
+        "key": "C",
+        "text": "不得"
+      },
+      {
+        "key": "D",
+        "text": "旺季可以"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 不得）"
+  },
+  {
+    "id": 33,
+    "type": "单选题",
+    "question": "单个代理营业机构与每家保险公司的连续合作期限不得少于（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "半年"
+      },
+      {
+        "key": "B",
+        "text": "1年"
+      },
+      {
+        "key": "C",
+        "text": "2年"
+      },
+      {
+        "key": "D",
+        "text": "3年"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 1年）"
+  },
+  {
+    "id": 34,
+    "type": "单选题",
+    "question": "根据《中国邮政集团有限公司团体客户代理保险业务管理办法（2026年版）》，团体客户代理保险产品的准入审批，最终需经哪个部门的负责人签批？",
+    "options": [
+      {
+        "key": "A",
+        "text": "集团公司市场部负责人"
+      },
+      {
+        "key": "B",
+        "text": "集团公司法务部负责人"
+      },
+      {
+        "key": "C",
+        "text": "集团公司金融业务部负责人"
+      },
+      {
+        "key": "D",
+        "text": "集团公司财务部负责人"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 集团公司金融业务部负责人）"
+  },
+  {
+    "id": 35,
+    "type": "单选题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法》，代理营业机构应至少配备几名持有有效理财经理岗位资格证书的销售人员？",
+    "options": [
+      {
+        "key": "A",
+        "text": "1名"
+      },
+      {
+        "key": "B",
+        "text": "2名"
+      },
+      {
+        "key": "C",
+        "text": "3名"
+      },
+      {
+        "key": "D",
+        "text": "5名"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 1名）"
+  },
+  {
+    "id": 36,
+    "type": "单选题",
+    "question": "《中国邮政集团有限公司个人客户代理保险业务管理办法》规定，对于趸缴保费超过投保人家庭年收入几倍的情况，应当在取得投保人签名确认的投保声明后方可承保？",
+    "options": [
+      {
+        "key": "A",
+        "text": "2倍"
+      },
+      {
+        "key": "B",
+        "text": "3倍"
+      },
+      {
+        "key": "C",
+        "text": "4倍"
+      },
+      {
+        "key": "D",
+        "text": "5倍"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 4倍）"
+  },
+  {
+    "id": 37,
+    "type": "判断题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》，代理保险销售人员须持有理财经理岗位资格证书。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 38,
+    "type": "判断题",
+    "question": "互联网保险渠道可未经客户同意设置自动续保，简化客户操作流程。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 39,
+    "type": "判断题",
+    "question": "代填投保单后，必须经投保人确认是真实意思表示再签字盖章。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 40,
+    "type": "判断题",
+    "question": "《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则》规定，任何分支机构都可以与未经集团公司准入的保险公司开展业务合作。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 41,
+    "type": "判断题",
+    "question": "代理保险业务处、代理金融业务处、风险合规处、各省分公司每年1月份报送专家库名单，由集团公司金融业务部成立代理保险合作公司预审及产品准入评估小组组长确认后成立本年专家库，专家库成员应保密，当年专家库人员退出或更换需评估小组组长确认。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 42,
+    "type": "判断题",
+    "question": "特定团体属于其他不以购买保险为目的而组成的团体的，投保人可以是特定团体中的自然人。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 43,
+    "type": "判断题",
+    "question": "代理保险销售人员应当遵循风险匹配原则，禁止个人客户购买与其风险承受能力不相匹配的代理保险产品。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 44,
+    "type": "判断题",
+    "question": "代理保险合作公司预审及产品准入工作评估小组的专家库成员每年1月份报送，专家库成员名单应当保密。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 45,
+    "type": "判断题",
+    "question": "客户填写的风险承受能力评估问卷的有效期通常为一年，超过一年再次购买代销金融产品时需重新进行评估。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 46,
+    "type": "判断题",
+    "question": "代金委会议坚持民主集中制原则，对需审议的事项，与会人员应充分发表意见，会议最后应形成明确一致的意见和结论。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 47,
+    "type": "判断题",
+    "question": "推介保险产品时，必须主动告知客户该产品属于保险，并非银行存款、理财。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 48,
+    "type": "判断题",
+    "question": "代理保险业务应对不同保险公司的代收保费、佣金进行独立核算，不得以保费收入抵扣佣金。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 49,
+    "type": "判断题",
+    "question": "代理营业机构销售保险产品可以在销售专区（或专柜）外进行产品销售活动。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 50,
+    "type": "判断题",
+    "question": "根据《中国邮政集团有限公司个人客户代理保险业务管理办法》，代理保险产品单据和宣传材料上可以印刷中国邮政的形象标识，以增加可信度。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 51,
+    "type": "单选题",
+    "question": "2010年6月3日，第64届联合国大会第90次会议决定设立“世界统计日”，首个庆祝活动于（）举办，弘扬“服务、诚信、专业”的核心价值。国家统计局同中国邮政联合发行了22500套纪念邮票、信封。",
+    "options": [
+      {
+        "key": "A",
+        "text": "二零一零年九月二十日"
+      },
+      {
+        "key": "B",
+        "text": "二零一零年十月二十日"
+      },
+      {
+        "key": "C",
+        "text": "二零一一年九月二十日"
+      },
+      {
+        "key": "D",
+        "text": "二零一一年十月二十日"
+      },
+      {
+        "key": "E",
+        "text": "二零一零年九月二十一日"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 二零一零年十月二十日）"
+  },
+  {
+    "id": 52,
+    "type": "单选题",
+    "question": "根据《金融统计管理规定》，下列表述错误的是（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "对外公布有密级的金融统计资料的审批，实行统一管理制度。"
+      },
+      {
+        "key": "B",
+        "text": "对外公布绝密级金融统计资料，必须报经国务院审批后，由中国人民银行总行公布"
+      },
+      {
+        "key": "C",
+        "text": "对外公布机密级金融统计资料，须经中国人民银行总行批准；"
+      },
+      {
+        "key": "D",
+        "text": "对外公布秘密级金融统计资料，全国性数字由中国人民银行总行批准，金融机构本系统的数字由其总行(总公司、总局)批准。"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 对外公布有密级的金融统计资料的审批，实行统一管理制度。）"
+  },
+  {
+    "id": 53,
+    "type": "单选题",
+    "question": "统计监督是党和国家监督体系的（）组成部分，是政府统计工作的一项（）职能。",
+    "options": [
+      {
+        "key": "A",
+        "text": "重点；关键"
+      },
+      {
+        "key": "B",
+        "text": "重要；基本"
+      },
+      {
+        "key": "C",
+        "text": "基本；重点"
+      },
+      {
+        "key": "D",
+        "text": "核心；关键"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 重要；基本）"
+  },
+  {
+    "id": 54,
+    "type": "单选题",
+    "question": "根据《中共中央办公厅 国务院办公厅（印发）统计违纪违法责任人处分处理建议办法》，对于防范和惩治统计造假、弄虚作假，地方各级党委和政府主要负责人负（），分管负责人负（）；各级统计机构主要负责人负（），领导班子成员负（），纪检监察机关负监督责任。",
+    "options": [
+      {
+        "key": "A",
+        "text": "第一责任；主体责任；主要领导责任；直接领导责任"
+      },
+      {
+        "key": "B",
+        "text": "主要领导责任；直接领导责任；第一责任；主体责任"
+      },
+      {
+        "key": "C",
+        "text": "主要责任；直接责任；第一责任；主体责任"
+      },
+      {
+        "key": "D",
+        "text": "第一责任；主体责任；主要责任；直接责任"
+      },
+      {
+        "key": "E",
+        "text": "主要领导责任；直接领导责任；第一责任；主要责任"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 主要领导责任；直接领导责任；第一责任；主体责任）"
+  },
+  {
+    "id": 55,
+    "type": "单选题",
+    "question": "（）年3月，“大数据”首次写入政府工作报告，标志着中央正式将大数据纳入国家战略体系。",
+    "options": [
+      {
+        "key": "A",
+        "text": "二零一五"
+      },
+      {
+        "key": "B",
+        "text": "二零一六"
+      },
+      {
+        "key": "C",
+        "text": "二零一七"
+      },
+      {
+        "key": "D",
+        "text": "二零一四"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 二零一四）"
+  },
+  {
+    "id": 56,
+    "type": "单选题",
+    "question": "根据《中华人民共和国统计法》的修改，统计机构和统计人员对哪些信息应当予以保密？",
+    "options": [
+      {
+        "key": "A",
+        "text": "国家秘密、工作秘密"
+      },
+      {
+        "key": "B",
+        "text": "商业秘密"
+      },
+      {
+        "key": "C",
+        "text": "个人隐私和个人信息"
+      },
+      {
+        "key": "D",
+        "text": "以上都是"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 以上都是）"
+  },
+  {
+    "id": 57,
+    "type": "判断题",
+    "question": "2024年修改的《中华人民共和国统计法》将“职务晋升”修改为“职务职级等晋升”，体现了对统计人员权益的更全面保障。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 58,
+    "type": "判断题",
+    "question": "《中华人民共和国统计法实施条例》规定，统计调查对象应当依照统计法和国家有关规定，真实、准确、完整、及时、详尽地提供统计资料。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 59,
+    "type": "单选题",
+    "question": "根据《金融统计管理规定》，金融统计工作的基本任务不包括以下哪项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "及时、准确、全面地完成各项金融业务统计"
+      },
+      {
+        "key": "B",
+        "text": "开展统计调查、统计分析和统计预测"
+      },
+      {
+        "key": "C",
+        "text": "直接参与金融机构的信贷审批决策"
+      },
+      {
+        "key": "D",
+        "text": "为社会公众提供统计信息"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 直接参与金融机构的信贷审批决策）"
+  },
+  {
+    "id": 60,
+    "type": "判断题",
+    "question": "根据《中国邮政储蓄银行监管统计报送实施细则》规定，监管统计报送应当遵循客观、准确、及时、完整的原则。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 61,
+    "type": "多选题",
+    "question": "根据《中华人民共和国统计法》规定，统计调查对象有权（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "拒绝填报与统计无关的资料"
+      },
+      {
+        "key": "B",
+        "text": "检举统计调查中弄虚作假的行为"
+      },
+      {
+        "key": "C",
+        "text": "要求统计机构保密其商业秘密"
+      },
+      {
+        "key": "D",
+        "text": "自行修改统计资料"
+      }
+    ],
+    "answer": "ABC",
+    "explanation": "正确答案：ABC（A. 拒绝填报与统计无关的资料；B. 检举统计调查中弄虚作假的行为；C. 要求统计机构保密其商业秘密）"
+  },
+  {
+    "id": 62,
+    "type": "单选题",
+    "question": "负责人有统计造假弄虚作假行为的，处理方式不正确的有（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "任免机关、监察机关依法处分"
+      },
+      {
+        "key": "B",
+        "text": "统计机构予以通报"
+      },
+      {
+        "key": "C",
+        "text": "打击报复抵制统计违法人员，同样处分通报"
+      },
+      {
+        "key": "D",
+        "text": "仅批评教育不做处分"
+      },
+      {
+        "key": "E",
+        "text": "构成犯罪追究刑事责任"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 仅批评教育不做处分）"
+  },
+  {
+    "id": 63,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》规定，县级以上人民政府统计机构可以组织实施营利性统计调查。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 64,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》规定，任何单位和个人有权举报统计违法行为，受理机构应当为举报人保密。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 65,
+    "type": "判断题",
+    "question": "2024年修改后的《统计法》规定，国家实施统一的国民经济核算制度，国家统计局统一组织和实施地区生产总值核算工作。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 66,
+    "type": "判断题",
+    "question": "根据2024年修改后的《统计法》，统计机构和统计人员对在统计工作中知悉的国家秘密、商业秘密、个人信息，应当予以保密，但工作秘密可以对外提供。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 67,
+    "type": "判断题",
+    "question": "根据《银行保险监管统计管理办法》规定，监管统计调查按照统计方式和期限，分为常规统计调查、临时统计调查、专项统计调查。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 68,
+    "type": "判断题",
+    "question": "根据《统计法》，任何单位和个人不得利用虚假统计资料骗取荣誉称号、物质利益或者职务晋升。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 69,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》，统计调查对象按照国家有关规定设置的原始记录和统计台账，应当至少保存3年。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 70,
+    "type": "判断题",
+    "question": "2024年修改后的《统计法》规定，统计工作保障统计资料的真实性、准确性、完整性、及时性和安全性。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 71,
+    "type": "判断题",
+    "question": "根据《金融统计管理规定》规定，凡设置统计部门的机构，其统计部门分管领导为统计责任人；不设统计部门的，其法定代表人或主要负责人为统计责任人。统计责任人要对本机构统计数据的真实性负责。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 72,
+    "type": "多选题",
+    "question": "根据《中国邮政储蓄银行统计管理办法（2024年修订版）》，有以下哪些违法违规行为的机构或个人，应当进行处理？（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "未按照制度要求真实、准确、完整、及时、安全提供统计资料"
+      },
+      {
+        "key": "B",
+        "text": "基础数据录入不规范、未按要求设立统计台账"
+      },
+      {
+        "key": "C",
+        "text": "拒绝、阻碍统计调查、统计检查"
+      },
+      {
+        "key": "D",
+        "text": "统计资料管理违反保密管理、数据安全、个人信息保护等法律法规和规章制度"
+      },
+      {
+        "key": "E",
+        "text": "未按制度要求配备统计人员和设备"
+      }
+    ],
+    "answer": "ABCDE",
+    "explanation": "正确答案：ABCDE（A. 未按照制度要求真实、准确、完整、及时、安全提供统计资料；B. 基础数据录入不规范、未按要求设立统计台账；C. 拒绝、阻碍统计调查、统计检查；D. 统计资料管理违反保密管理、数据安全、个人信息保护等法律法规和规章制度；E. 未按制度要求配备统计人员和设备）"
+  },
+  {
+    "id": 73,
+    "type": "单选题",
+    "question": "根据《中华人民共和国统计法实施条例》，国家机关、企业事业单位和其他组织应当加强统计基础工作，为履行法定的统计资料报送义务提供（）保障。",
+    "options": [
+      {
+        "key": "A",
+        "text": "组织、人员和工作条件"
+      },
+      {
+        "key": "B",
+        "text": "经费、设备和技术"
+      },
+      {
+        "key": "C",
+        "text": "制度、流程和标准"
+      },
+      {
+        "key": "D",
+        "text": "数据、系统和平台"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 组织、人员和工作条件）"
+  },
+  {
+    "id": 74,
+    "type": "单选题",
+    "question": "统计调查对象应当提供统计资料，不得提供不真实或者不完整的统计资料，不得（）统计资料。",
+    "options": [
+      {
+        "key": "A",
+        "text": "汇总"
+      },
+      {
+        "key": "B",
+        "text": "分析"
+      },
+      {
+        "key": "C",
+        "text": "迟报、拒报"
+      },
+      {
+        "key": "D",
+        "text": "共享"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 迟报、拒报）"
+  },
+  {
+    "id": 75,
+    "type": "多选题",
+    "question": "根据《金融违法行为处罚办法》，金融机构未经中国人民银行批准，擅自变更下列事项中应当给予处罚的有（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "变更名称"
+      },
+      {
+        "key": "B",
+        "text": "变更注册资本"
+      },
+      {
+        "key": "C",
+        "text": "变更机构所在地"
+      },
+      {
+        "key": "D",
+        "text": "变更经营场所"
+      },
+      {
+        "key": "E",
+        "text": "更换高级管理人员"
+      }
+    ],
+    "answer": "ABCE",
+    "explanation": "正确答案：ABCE（A. 变更名称；B. 变更注册资本；C. 变更机构所在地；E. 更换高级管理人员）"
+  },
+  {
+    "id": 76,
+    "type": "单选题",
+    "question": "根据《统计法》规定，转移、隐匿、篡改、毁弃或者拒绝提供原始记录和凭证、统计台账、统计调查表及其他相关证明和资料的。企业事业单位或者其他组织有前款所列行为之一的，可以并处（）的罚款；情节严重的，并处（）的罚款",
+    "options": [
+      {
+        "key": "A",
+        "text": "五万元以下；五万元以上十万元以下"
+      },
+      {
+        "key": "B",
+        "text": "十万元以下；十万元以上二十万元以下"
+      },
+      {
+        "key": "C",
+        "text": "五万元以下；五万元以上二十万元以下"
+      },
+      {
+        "key": "D",
+        "text": "十万元以下；十万元以上五十万元以下"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 十万元以下；十万元以上五十万元以下）"
+  },
+  {
+    "id": 77,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》规定，统计调查中获得的能够识别或者推断单个统计调查对象身份的资料，除作为统计执法依据外，不得作为对统计调查对象实施行政许可、行政处罚等具体行政行为的依据。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 78,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》第三十二条规定，乡、镇统计人员的调动，应当征得县级人民政府统计机构的同意。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 79,
+    "type": "判断题",
+    "question": "根据《金融统计管理规定》第十二条规定，金融机构省分行以下分支机构在征得上级部门同意后，可根据实际需要制定地区临时性统计报表，临时性报表的期限一般不超过一年。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 80,
+    "type": "单选题",
+    "question": "根据《中华人民共和国统计法实施条例》规定，统计调查对象按照国家有关规定设置的原始记录和统计台账，应当至少保存（）年。",
+    "options": [
+      {
+        "key": "A",
+        "text": "1"
+      },
+      {
+        "key": "B",
+        "text": "2"
+      },
+      {
+        "key": "C",
+        "text": "3"
+      },
+      {
+        "key": "D",
+        "text": "4"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 2）"
+  },
+  {
+    "id": 81,
+    "type": "多选题",
+    "question": "根据《中华人民共和国统计法》规定，县级以上人民政府统计机构在调查统计违法行为或者核查统计数据时，有权采取下列哪些措施？（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "发出统计检查查询书，向检查对象查询有关事项"
+      },
+      {
+        "key": "B",
+        "text": "要求检查对象提供有关原始记录和凭证、统计台账、统计调查表、会计资料及其他相关证明和资料"
+      },
+      {
+        "key": "C",
+        "text": "进入检查对象的业务场所和统计数据处理信息系统进行检查、核对"
+      },
+      {
+        "key": "D",
+        "text": "经本机构负责人批准，登记保存检查对象的有关原始记录、凭证、台账等资料"
+      },
+      {
+        "key": "E",
+        "text": "对与检查事项有关的情况和资料进行记录、录音、录像、照相和复制"
+      }
+    ],
+    "answer": "ABCDE",
+    "explanation": "正确答案：ABCDE（A. 发出统计检查查询书，向检查对象查询有关事项；B. 要求检查对象提供有关原始记录和凭证、统计台账、统计调查表、会计资料及其他相关证明和资料；C. 进入检查对象的业务场所和统计数据处理信息系统进行检查、核对；D. 经本机构负责人批准，登记保存检查对象的有关原始记录、凭证、台账等资料；E. 对与检查事项有关的情况和资料进行记录、录音、录像、照相和复制）"
+  },
+  {
+    "id": 82,
+    "type": "单选题",
+    "question": "国家实施统一的国民经济核算制度，统一组织和实施地区生产总值核算工作的是（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "国务院"
+      },
+      {
+        "key": "B",
+        "text": "国家统计局"
+      },
+      {
+        "key": "C",
+        "text": "国家发展和改革委员会"
+      },
+      {
+        "key": "D",
+        "text": "财政部"
+      },
+      {
+        "key": "E",
+        "text": "中国人民银行"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 国家统计局）"
+  },
+  {
+    "id": 83,
+    "type": "单选题",
+    "question": "金融机构的工作人员依照《金融违法行为处罚办法》受到开除的纪律处分的，（　　）不得在金融机构工作。",
+    "options": [
+      {
+        "key": "A",
+        "text": "五年内"
+      },
+      {
+        "key": "B",
+        "text": "十年内"
+      },
+      {
+        "key": "C",
+        "text": "终身"
+      },
+      {
+        "key": "D",
+        "text": "三年内"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 终身）"
+  },
+  {
+    "id": 84,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》，汇总性统计资料应当至少保存20年，重要的汇总性统计资料应当永久保存。法律法规另有规定的，从其规定。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 85,
+    "type": "判断题",
+    "question": "根据《中华人民共和国统计法实施条例》，国家统计标准是推荐性标准。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 86,
+    "type": "单选题",
+    "question": "根据2024年修改的《中华人民共和国统计法》，统计工作坚持的领导体制是什么？",
+    "options": [
+      {
+        "key": "A",
+        "text": "中国共产党的领导"
+      },
+      {
+        "key": "B",
+        "text": "国务院的统一领导"
+      },
+      {
+        "key": "C",
+        "text": "国家统计局的独立领导"
+      },
+      {
+        "key": "D",
+        "text": "地方人民政府的分级领导"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 中国共产党的领导）"
+  },
+  {
+    "id": 87,
+    "type": "单选题",
+    "question": "根据2024年修改的《中华人民共和国统计法》，企业事业单位或者其他组织提供不真实、不完整的统计资料，情节严重的，并处多少罚款？",
+    "options": [
+      {
+        "key": "A",
+        "text": "五万元以上二十万元以下"
+      },
+      {
+        "key": "B",
+        "text": "十万元以上五十万元以下"
+      },
+      {
+        "key": "C",
+        "text": "五十万元以上一百万元以下"
+      },
+      {
+        "key": "D",
+        "text": "一万元以上五万元以下"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 十万元以上五十万元以下）"
+  },
+  {
+    "id": 88,
+    "type": "判断题",
+    "question": "《防范和惩治统计造假、弄虚作假督察工作规定》指出，统计督察工作应坚持发现问题、严明纪律的原则。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 89,
+    "type": "判断题",
+    "question": "根据《银行业金融机构数据治理指引》规定，银行业金融机构应当建立数据应急预案，定期开展应急响应培训和应急演练，完善处置流程，保证在系统服务异常以及危机等情景下数据的完整、准确和连续。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 90,
+    "type": "判断题",
+    "question": "根据《金融统计管理规定》，银行金融机构省分行（分公司、分局）可以制定本系统地区性统计报表，但须报中国人民银行总行备案。（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 91,
+    "type": "多选题",
+    "question": "《中华人民共和国统计法》的修改强调了哪些方面的统计监督内容？",
+    "options": [
+      {
+        "key": "A",
+        "text": "统计机构根据统计调查制度和经批准的计划安排进行统计监督"
+      },
+      {
+        "key": "B",
+        "text": "对各地区、各部门贯彻落实国家重大经济社会政策措施情况进行监督"
+      },
+      {
+        "key": "C",
+        "text": "对统计违法行为进行查处"
+      },
+      {
+        "key": "D",
+        "text": "对统计工作中的职务职级等晋升进行监督"
+      }
+    ],
+    "answer": "ABC",
+    "explanation": "正确答案：ABC（A. 统计机构根据统计调查制度和经批准的计划安排进行统计监督；B. 对各地区、各部门贯彻落实国家重大经济社会政策措施情况进行监督；C. 对统计违法行为进行查处）"
+  },
+  {
+    "id": 92,
+    "type": "单选题",
+    "question": "《防范和惩治统计造假、弄虚作假督察工作规定》明确统计督察的对象是：",
+    "options": [
+      {
+        "key": "A",
+        "text": "仅限于地方政府"
+      },
+      {
+        "key": "B",
+        "text": "仅限于中央政府部门"
+      },
+      {
+        "key": "C",
+        "text": "与统计工作相关的各地区、各有关部门"
+      },
+      {
+        "key": "D",
+        "text": "所有私营企业"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 与统计工作相关的各地区、各有关部门）"
+  },
+  {
+    "id": 93,
+    "type": "判断题",
+    "question": "2024年修订后的《中华人民共和国统计法》增加规定，国家构建系统完整、客观公正、协同高效、权威可靠的统计监督体系。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 94,
+    "type": "单选题",
+    "question": "2003年12月，中共中央印发《中国共产党纪律处分条例》，在第（）次修订后将“统计造假”纳入处分范畴。",
+    "options": [
+      {
+        "key": "A",
+        "text": "一"
+      },
+      {
+        "key": "B",
+        "text": "二"
+      },
+      {
+        "key": "C",
+        "text": "四"
+      },
+      {
+        "key": "D",
+        "text": "三"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 三）"
+  },
+  {
+    "id": 95,
+    "type": "多选题",
+    "question": "根据《中华人民共和国统计法》规定，地方各级人民政府统计机构有（）（）（）（）行为的将由任免机关、单位或者监察机关依法给予处分，并由县级以上人民政府统计机构予以通报",
+    "options": [
+      {
+        "key": "A",
+        "text": "自行修改统计资料、编造虚假统计数据的"
+      },
+      {
+        "key": "B",
+        "text": "要求统计机构、统计人员或者其他机构、人员伪造、篡改统计资料的"
+      },
+      {
+        "key": "C",
+        "text": "明示、暗示下级单位及其人员或者统计调查对象填报虚假统计数据的"
+      },
+      {
+        "key": "D",
+        "text": "对本地方、本部门、本单位发生的统计数据严重失实情况和严重统计违法行为失察的"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 自行修改统计资料、编造虚假统计数据的；B. 要求统计机构、统计人员或者其他机构、人员伪造、篡改统计资料的；C. 明示、暗示下级单位及其人员或者统计调查对象填报虚假统计数据的；D. 对本地方、本部门、本单位发生的统计数据严重失实情况和严重统计违法行为失察的）"
+  },
+  {
+    "id": 96,
+    "type": "单选题",
+    "question": "根据《银行业监督管理法》，银行业监督管理机构应当对银行业金融机构的业务活动及其风险状况进行（　），建立银行业金融机构监督管理信息系统。",
+    "options": [
+      {
+        "key": "A",
+        "text": "现场检查"
+      },
+      {
+        "key": "B",
+        "text": "窗口指导"
+      },
+      {
+        "key": "C",
+        "text": "市场准入管理"
+      },
+      {
+        "key": "D",
+        "text": "非现场监管"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 非现场监管）"
+  },
+  {
+    "id": 97,
+    "type": "多选题",
+    "question": "根据《中华人民共和国统计法》规定，统计调查对象的法定义务包括（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "真实、准确、完整、及时提供统计资料"
+      },
+      {
+        "key": "B",
+        "text": "按照规定设置原始记录、统计台账"
+      },
+      {
+        "key": "C",
+        "text": "配合统计机构监督检查"
+      },
+      {
+        "key": "D",
+        "text": "拒绝提供一切统计数据"
+      }
+    ],
+    "answer": "ABC",
+    "explanation": "正确答案：ABC（A. 真实、准确、完整、及时提供统计资料；B. 按照规定设置原始记录、统计台账；C. 配合统计机构监督检查）"
+  },
+  {
+    "id": 98,
+    "type": "多选题",
+    "question": "统计机构、统计人员的法定职责有（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "依法履行统计调查、统计报告、统计监督"
+      },
+      {
+        "key": "B",
+        "text": "如实搜集、报送统计资料"
+      },
+      {
+        "key": "C",
+        "text": "不得伪造、篡改统计资料"
+      },
+      {
+        "key": "D",
+        "text": "对单个调查对象身份资料予以保密"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 依法履行统计调查、统计报告、统计监督；B. 如实搜集、报送统计资料；C. 不得伪造、篡改统计资料；D. 对单个调查对象身份资料予以保密）"
+  },
+  {
+    "id": 99,
+    "type": "多选题",
+    "question": "下列哪些属于领导干部违反统计纪律行为（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "自行修改统计机构搜集整理的统计资料"
+      },
+      {
+        "key": "B",
+        "text": "以会议、批示、口头授意等方式要求造假调数"
+      },
+      {
+        "key": "C",
+        "text": "对统计造假行为不制止、不查处、包庇纵容"
+      },
+      {
+        "key": "D",
+        "text": "对抵制统计造假人员打击报复"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 自行修改统计机构搜集整理的统计资料；B. 以会议、批示、口头授意等方式要求造假调数；C. 对统计造假行为不制止、不查处、包庇纵容；D. 对抵制统计造假人员打击报复）"
+  },
+  {
+    "id": 100,
+    "type": "多选题",
+    "question": "根据《银行业金融机构数据治理指引》规定，以下哪些是不是数据治理的基本原则（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "全覆盖原则"
+      },
+      {
+        "key": "B",
+        "text": "匹配性原则"
+      },
+      {
+        "key": "C",
+        "text": "持续性原则"
+      },
+      {
+        "key": "D",
+        "text": "创新性原则"
+      },
+      {
+        "key": "E",
+        "text": "有效性原则"
+      }
+    ],
+    "answer": "ABCE",
+    "explanation": "正确答案：ABCE（A. 全覆盖原则；B. 匹配性原则；C. 持续性原则；E. 有效性原则）"
+  },
+  {
+    "id": 101,
+    "type": "判断题",
+    "question": "根据金融“五篇大文章”专项贷款信息采集规范，绿色贷款的种类仅包括单位贷款和个人贷款，不包括票据融资。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 102,
+    "type": "单选题",
+    "question": "根据《银行业金融机构数据治理指引》，银行业金融机构数据治理应当遵循的基本原则不包括以下哪一项？",
+    "options": [
+      {
+        "key": "A",
+        "text": "全覆盖原则"
+      },
+      {
+        "key": "B",
+        "text": "盈利最大化原则"
+      },
+      {
+        "key": "C",
+        "text": "匹配性原则"
+      },
+      {
+        "key": "D",
+        "text": "有效性原则"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 盈利最大化原则）"
+  },
+  {
+    "id": 103,
+    "type": "单选题",
+    "question": "EAST5.0数据“总账会计全科目表”的报送层级要求是什么（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "只报总行"
+      },
+      {
+        "key": "B",
+        "text": "只报境内银行（不报子公司），包括总行、一级分行、二级分行、一级支行（最多报4级）"
+      },
+      {
+        "key": "C",
+        "text": "包括所有境内外分支机构"
+      },
+      {
+        "key": "D",
+        "text": "包括所有子公司"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 只报境内银行（不报子公司），包括总行、一级分行、二级分行、一级支行（最多报4级））"
+  },
+  {
+    "id": 104,
+    "type": "单选题",
+    "question": "EAST5.0数据报送中，个体工商户开立的存款账户应如何（）填报。",
+    "options": [
+      {
+        "key": "A",
+        "text": "一律计入对公存款分户账"
+      },
+      {
+        "key": "B",
+        "text": "以个人名义开立的计入本表，以营业执照等证件开立的计入对公表"
+      },
+      {
+        "key": "C",
+        "text": "全部计入个人存款分户账"
+      },
+      {
+        "key": "D",
+        "text": "全部不计入任何分户账"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 以个人名义开立的计入本表，以营业执照等证件开立的计入对公表）"
+  },
+  {
+    "id": 105,
+    "type": "单选题",
+    "question": "根据人民银行金融统计制度，A3302 大中小企业贷款报表不包括（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "农民专业合作社"
+      },
+      {
+        "key": "B",
+        "text": "企业"
+      },
+      {
+        "key": "C",
+        "text": "机关团体"
+      },
+      {
+        "key": "D",
+        "text": "民办非法人"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 机关团体）"
+  },
+  {
+    "id": 106,
+    "type": "判断题",
+    "question": "1104 报表填报可以根据业务营销需要，人为调整分类口径，优化专项指标数据。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 107,
+    "type": "判断题",
+    "question": "一笔借据，可以同时属于多项金融\"五篇大文章\"贷款。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 108,
+    "type": "多选题",
+    "question": "EAST数据内容包含哪些业务主题？",
+    "options": [
+      {
+        "key": "A",
+        "text": "公共信息"
+      },
+      {
+        "key": "B",
+        "text": "卡片信息"
+      },
+      {
+        "key": "C",
+        "text": "各项贷款"
+      },
+      {
+        "key": "D",
+        "text": "理财业务"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 公共信息；B. 卡片信息；C. 各项贷款；D. 理财业务）"
+  },
+  {
+    "id": 109,
+    "type": "单选题",
+    "question": "以下关于金融“五篇大文章”统计制度描述正确的是",
+    "options": [
+      {
+        "key": "A",
+        "text": "农村集体经济组织、农民专业合作组织、农民专业合作社的国民经济部门均归为非金融企业"
+      },
+      {
+        "key": "B",
+        "text": "金融“五篇大文章”统计中贷款投向的判定一般不执行穿透原则，因此发放给融资租赁公司的贷款不能纳入绿色贷款"
+      },
+      {
+        "key": "C",
+        "text": "平台公司贷款建园区或厂房，租给制造业企业用于生产高端装备，可纳入科技相关产业贷款"
+      },
+      {
+        "key": "D",
+        "text": "对于供应链融资、保理、票据贴现、并购贷款、二级福费廷、置换贷款等业务，不能认定为绿色贷款"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 农村集体经济组织、农民专业合作组织、农民专业合作社的国民经济部门均归为非金融企业）"
+  },
+  {
+    "id": 110,
+    "type": "判断题",
+    "question": "做好金融“五篇大文章”的指导思想中，要完整、准确、全面贯彻创新、协调、绿色、开放、共享的新发展理念。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 111,
+    "type": "多选题",
+    "question": "关于金融“五篇大文章”专项贷款统计，下列说法正确的有（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "一笔贷款借据同时属于多项“五篇大文章”贷款的，应在相应汇总指标和逐笔信息中均纳入"
+      },
+      {
+        "key": "B",
+        "text": "无相关业务的不需要报送"
+      },
+      {
+        "key": "C",
+        "text": "科技产业贷款、数字经济产业贷款目前仅包含单位贷款"
+      },
+      {
+        "key": "D",
+        "text": "2024年9月及以后的历史数据包含垫款"
+      }
+    ],
+    "answer": "ACD",
+    "explanation": "正确答案：ACD（A. 一笔贷款借据同时属于多项“五篇大文章”贷款的，应在相应汇总指标和逐笔信息中均纳入；C. 科技产业贷款、数字经济产业贷款目前仅包含单位贷款；D. 2024年9月及以后的历史数据包含垫款）"
+  },
+  {
+    "id": 112,
+    "type": "多选题",
+    "question": "《养老产业统计分类（2020）》编制原则包括（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "以国家相关法律和政策文件为指导"
+      },
+      {
+        "key": "B",
+        "text": "以《国民经济行业分类》为基础"
+      },
+      {
+        "key": "C",
+        "text": "突出养老服务和养老产品供给状况"
+      },
+      {
+        "key": "D",
+        "text": "完全照搬国外养老统计标准"
+      }
+    ],
+    "answer": "ABC",
+    "explanation": "正确答案：ABC（A. 以国家相关法律和政策文件为指导；B. 以《国民经济行业分类》为基础；C. 突出养老服务和养老产品供给状况）"
+  },
+  {
+    "id": 113,
+    "type": "多选题",
+    "question": "GF12《贷款质量迁徙情况表》统计了以下哪几部分内容（  ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "贷款质量迁徙情况"
+      },
+      {
+        "key": "B",
+        "text": "年初正常贷款转不良贷款情况和年初不良贷款转正常贷款情况"
+      },
+      {
+        "key": "C",
+        "text": "年初不良贷款减少情况"
+      },
+      {
+        "key": "D",
+        "text": "本年不良贷款处置情况"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 贷款质量迁徙情况；B. 年初正常贷款转不良贷款情况和年初不良贷款转正常贷款情况；C. 年初不良贷款减少情况；D. 本年不良贷款处置情况）"
+  },
+  {
+    "id": 114,
+    "type": "单选题",
+    "question": "一笔贷款借据同时属于多项金融“五篇大文章”贷款的，应如何报送？",
+    "options": [
+      {
+        "key": "A",
+        "text": "汇总指标应在其中一种分类下统计。"
+      },
+      {
+        "key": "B",
+        "text": "应在报送相应汇总指标和逐笔信息时均将其纳入。"
+      },
+      {
+        "key": "C",
+        "text": "明细信息应按照其主要分类选择报送一笔逐笔信息，其他不再报送，避免重复。"
+      },
+      {
+        "key": "D",
+        "text": "以上说法均不对"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 应在报送相应汇总指标和逐笔信息时均将其纳入。）"
+  },
+  {
+    "id": 115,
+    "type": "判断题",
+    "question": "根据《银行业金融机构数据治理指引》第十五条规定，银行业金融机构应当建立一支满足数据治理工作需要的专业队伍，至少按年度对人员进行系统培训。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 116,
+    "type": "单选题",
+    "question": "根据《金融统计管理规定》第二十一条，中国人民银行总行定期公布全国性金融统计资料，月度金融统计资料通过新闻媒体和人行网站向全社会公布的时限为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "月后10日内"
+      },
+      {
+        "key": "B",
+        "text": "月后15日内"
+      },
+      {
+        "key": "C",
+        "text": "月后20日内"
+      },
+      {
+        "key": "D",
+        "text": "月后30日内"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 月后20日内）"
+  },
+  {
+    "id": 117,
+    "type": "单选题",
+    "question": "G01《资产负债项目统计表》的报送口径、频度及时间要求中，境内分支机构汇总数据（月报）的报送时间为？",
+    "options": [
+      {
+        "key": "A",
+        "text": "月后3日"
+      },
+      {
+        "key": "B",
+        "text": "月后6日"
+      },
+      {
+        "key": "C",
+        "text": "季后13日"
+      },
+      {
+        "key": "D",
+        "text": "季后40日"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 月后6日）"
+  },
+  {
+    "id": 118,
+    "type": "判断题",
+    "question": "督察中发现统计违纪违法问题和线索的，按照《统计违纪违法责任人处分处理建议办法》有关规定办理。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 119,
+    "type": "判断题",
+    "question": "科技、数字经济产业贷款统计范围包含个体工商户经营性贷款。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 120,
+    "type": "判断题",
+    "question": "银团贷款仅由牵头行全额报送整笔贷款数据。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 121,
+    "type": "多选题",
+    "question": "金融\"五篇大文章\"统计中，关于贷款统计范围的说法正确的有（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "科技、数字经济产业贷款仅统计单位贷款"
+      },
+      {
+        "key": "B",
+        "text": "个人消费贷款不纳入科技、数字经济产业贷款统计"
+      },
+      {
+        "key": "C",
+        "text": "个体工商户经营贷投向数字产业的应纳入数字经济产业贷款统计"
+      },
+      {
+        "key": "D",
+        "text": "制造业单位固定资产贷款投向数字化改造的应纳入数字经济产业贷款统计"
+      }
+    ],
+    "answer": "ABD",
+    "explanation": "正确答案：ABD（A. 科技、数字经济产业贷款仅统计单位贷款；B. 个人消费贷款不纳入科技、数字经济产业贷款统计；D. 制造业单位固定资产贷款投向数字化改造的应纳入数字经济产业贷款统计）"
+  },
+  {
+    "id": 122,
+    "type": "判断题",
+    "question": "统计人员有权拒报不符合规定的统计报表，检举和揭发违反统计法律、规定、制度的行为。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 123,
+    "type": "判断题",
+    "question": "G01《资产负债项目统计表》中，银行业金融机构将外币折算为人民币时，权益类项目应按照报告期末最后一天国家外汇管理局公布的基准汇价进行折算。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 124,
+    "type": "判断题",
+    "question": "EAST5.0《交易背景信息表》是全量表报送。（）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  },
+  {
+    "id": 125,
+    "type": "多选题",
+    "question": "EAST5.0《员工表》中报送的员工包括有（）？",
+    "options": [
+      {
+        "key": "A",
+        "text": "自营员工"
+      },
+      {
+        "key": "B",
+        "text": "代理员工"
+      },
+      {
+        "key": "C",
+        "text": "中邮理财员工"
+      },
+      {
+        "key": "D",
+        "text": "邮惠万家员工"
+      }
+    ],
+    "answer": "ABC",
+    "explanation": "正确答案：ABC（A. 自营员工；B. 代理员工；C. 中邮理财员工）"
+  },
+  {
+    "id": 126,
+    "type": "多选题",
+    "question": "根据监管数据治理要求，当EAST系统与1104系统数据出现不一致时，银行应采取的措施包括（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "以1104数据为准强制修改EAST明细"
+      },
+      {
+        "key": "B",
+        "text": "查明差异原因（如会计科目映射错误）"
+      },
+      {
+        "key": "C",
+        "text": "保留差异台账，在监管检查时提供解释"
+      },
+      {
+        "key": "D",
+        "text": "调整核心业务系统源头数据"
+      }
+    ],
+    "answer": "BCD",
+    "explanation": "正确答案：BCD（B. 查明差异原因（如会计科目映射错误）；C. 保留差异台账，在监管检查时提供解释；D. 调整核心业务系统源头数据）"
+  },
+  {
+    "id": 127,
+    "type": "判断题",
+    "question": "根据2026年重点工作安排，凡涉及金融“五篇大文章”相关贷款数据调入、调出的，无论金额大小，需提前向总行发起金融统计事项报备。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 128,
+    "type": "多选题",
+    "question": "根据人民银行金融\"五篇大文章\"统计制度，下列哪些属于普惠金融统计范围？",
+    "options": [
+      {
+        "key": "A",
+        "text": "单户授信小于1000万元（含）的小微企业贷款"
+      },
+      {
+        "key": "B",
+        "text": "单户授信小于1000万元（含）的个体工商户经营性贷款"
+      },
+      {
+        "key": "C",
+        "text": "单户授信小于1000万元（含）的小微企业主经营性贷款"
+      },
+      {
+        "key": "D",
+        "text": "单户授信小于500万元（含）的农户经营性贷款"
+      },
+      {
+        "key": "E",
+        "text": "创业担保贷款和助学贷款"
+      }
+    ],
+    "answer": "ABCDE",
+    "explanation": "正确答案：ABCDE（A. 单户授信小于1000万元（含）的小微企业贷款；B. 单户授信小于1000万元（含）的个体工商户经营性贷款；C. 单户授信小于1000万元（含）的小微企业主经营性贷款；D. 单户授信小于500万元（含）的农户经营性贷款；E. 创业担保贷款和助学贷款）"
+  },
+  {
+    "id": 129,
+    "type": "单选题",
+    "question": "根据人民银行金融\"五篇大文章\"统计制度，金融基础数据中涉及\"五篇大文章\"的报文共计多少张？",
+    "options": [
+      {
+        "key": "A",
+        "text": "6张"
+      },
+      {
+        "key": "B",
+        "text": "8张"
+      },
+      {
+        "key": "C",
+        "text": "10张"
+      },
+      {
+        "key": "D",
+        "text": "12张"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 10张）"
+  },
+  {
+    "id": 130,
+    "type": "单选题",
+    "question": "EAST5.0共报送（）张数据表，其中由银行机构报送（）张数据表。",
+    "options": [
+      {
+        "key": "A",
+        "text": "70；60"
+      },
+      {
+        "key": "B",
+        "text": "70；62"
+      },
+      {
+        "key": "C",
+        "text": "62；62"
+      },
+      {
+        "key": "D",
+        "text": "60；60"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 70；62）"
+  },
+  {
+    "id": 131,
+    "type": "判断题",
+    "question": "2026年1104制度中，S63_I表当年累放贷款金额指标以业务发生当日企业划型为准，客户划型变更后，变更前发生额保留原分类。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 132,
+    "type": "单选题",
+    "question": "一笔贷款借据同时属于多项金融“五篇大文章”贷款的，应如何报送？",
+    "options": [
+      {
+        "key": "A",
+        "text": "只选择其中一项报送"
+      },
+      {
+        "key": "B",
+        "text": "在报送相应汇总指标和逐笔信息时均将其纳入"
+      },
+      {
+        "key": "C",
+        "text": "按金额最大的一项报送"
+      },
+      {
+        "key": "D",
+        "text": "由金融机构自行决定"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 在报送相应汇总指标和逐笔信息时均将其纳入）"
+  },
+  {
+    "id": 133,
+    "type": "单选题",
+    "question": "1104报表中，逾期90天以上贷款与不良贷款的统计口径关系是（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "两者完全等同"
+      },
+      {
+        "key": "B",
+        "text": "逾期90天以上贷款属于不良贷款的一部分"
+      },
+      {
+        "key": "C",
+        "text": "不良贷款属于逾期90天以上贷款的一部分"
+      },
+      {
+        "key": "D",
+        "text": "两者为并列互斥关系"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 逾期90天以上贷款属于不良贷款的一部分）"
+  },
+  {
+    "id": 134,
+    "type": "判断题",
+    "question": "金融机构在二级市场买入其他金融机构的福费廷业务，暂不统计为金融“五篇大文章”相关领域贷款。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 135,
+    "type": "多选题",
+    "question": "根据《中国邮政储蓄银行监管综合性统计共享数据实施细则（2025年修订版）》，以下关于共享统计数据申请流程的说法，正确的有？",
+    "options": [
+      {
+        "key": "A",
+        "text": "数据申请部门需填写《中国邮政储蓄银行监管综合性统计共享数据申请单》并将纸质签字版提交至统计部门"
+      },
+      {
+        "key": "B",
+        "text": "总行统计部门审核通过后，为数据申请部门开通统一监管报送系统共享统计数据的访问权限"
+      },
+      {
+        "key": "C",
+        "text": "系统访问账号可以多人共用，以提高工作效率"
+      },
+      {
+        "key": "D",
+        "text": "数据申请部门负责人发生变更时，应重新填写提交《监管综合性统计共享数据使用承诺》"
+      },
+      {
+        "key": "E",
+        "text": "申请部门需明确数据的使用范围和授权访问人员，对数据进行保密"
+      }
+    ],
+    "answer": "ABDE",
+    "explanation": "正确答案：ABDE（A. 数据申请部门需填写《中国邮政储蓄银行监管综合性统计共享数据申请单》并将纸质签字版提交至统计部门；B. 总行统计部门审核通过后，为数据申请部门开通统一监管报送系统共享统计数据的访问权限；D. 数据申请部门负责人发生变更时，应重新填写提交《监管综合性统计共享数据使用承诺》；E. 申请部门需明确数据的使用范围和授权访问人员，对数据进行保密）"
+  },
+  {
+    "id": 136,
+    "type": "单选题",
+    "question": "按照《绿色金融支持项目目录（2025年版）》，既有建筑节能改造项目满足哪项条件可认定绿色项目？",
+    "options": [
+      {
+        "key": "A",
+        "text": "仅更换室内装修材料"
+      },
+      {
+        "key": "B",
+        "text": "围护结构、暖通系统节能改造，节能率达标"
+      },
+      {
+        "key": "C",
+        "text": "外立面刷漆翻新"
+      },
+      {
+        "key": "D",
+        "text": "更换室内家电"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 围护结构、暖通系统节能改造，节能率达标）"
+  },
+  {
+    "id": 137,
+    "type": "单选题",
+    "question": "根据《SF70科技金融情况表》填报说明，科技贷款中\"科技型企业\"的认定不包括以下哪类企业（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "高新技术企业"
+      },
+      {
+        "key": "B",
+        "text": "科技型中小企业"
+      },
+      {
+        "key": "C",
+        "text": "创新型中小企业"
+      },
+      {
+        "key": "D",
+        "text": "绿色工厂企业"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 绿色工厂企业）"
+  },
+  {
+    "id": 138,
+    "type": "单选题",
+    "question": "根据《SF74数字金融情况表》填报说明，数字经济核心产业贷款不包括以下哪个类别（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "数字产品制造业"
+      },
+      {
+        "key": "B",
+        "text": "数字产品服务业"
+      },
+      {
+        "key": "C",
+        "text": "数字技术应用业"
+      },
+      {
+        "key": "D",
+        "text": "数字化效率提升业"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 数字化效率提升业）"
+  },
+  {
+    "id": 139,
+    "type": "单选题",
+    "question": "《高技术产业（服务业）分类（2018）》在编码结构上，大类、中类、小类的数量分别为（ ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "9个大类、25个中类、97个小类"
+      },
+      {
+        "key": "B",
+        "text": "6个大类、25个中类、97个小类"
+      },
+      {
+        "key": "C",
+        "text": "9个大类、20个中类、100个小类"
+      },
+      {
+        "key": "D",
+        "text": "10个大类、25个中类、96个小类"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 9个大类、25个中类、97个小类）"
+  },
+  {
+    "id": 140,
+    "type": "单选题",
+    "question": "（  ）被置于金融“五篇大文章”之首，是国家创新驱动发展战略的关键支撑，旨在通过金融赋能科技创新，打通科技成果转化的“最后一公里”",
+    "options": [
+      {
+        "key": "A",
+        "text": "养老金融"
+      },
+      {
+        "key": "B",
+        "text": "绿色金融"
+      },
+      {
+        "key": "C",
+        "text": "普惠金融"
+      },
+      {
+        "key": "D",
+        "text": "科技金融"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 科技金融）"
+  },
+  {
+    "id": 141,
+    "type": "判断题",
+    "question": "金融“五篇大文章”总体统计制度中，科技贷款包括科技型企业贷款和科技相关产业贷款。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 142,
+    "type": "判断题",
+    "question": "根据金融基础数据统计制度，贷款展期不视为新发放，不需报送贷款发生额信息。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 143,
+    "type": "判断题",
+    "question": "典当行不属于《金融统计管理规定》适用范围。",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 144,
+    "type": "单选题",
+    "question": "2025年3月，A银行向XX酒店管理有限公司发放1笔用于置换建造XX大厦（商业商铺）时在B银行的贷款，关于该笔贷款统计，正确的是（  ）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "应统计在商业用房开发贷款中"
+      },
+      {
+        "key": "B",
+        "text": "不应统计在房地产开发贷款中"
+      },
+      {
+        "key": "C",
+        "text": "应统计在企业购房贷款-商业用房贷款中"
+      },
+      {
+        "key": "D",
+        "text": "应统计在其他房产开发贷款"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 应统计在商业用房开发贷款中）"
+  },
+  {
+    "id": 145,
+    "type": "单选题",
+    "question": "小林的微信、支付宝绑定其工行借记卡，3月份共发生支付6笔。请问，根据金融基础数据统计制度，对于这些通过微信、支付宝渠道发起的支付交易，商业银行在报送“存款发生额信息”时，交易渠道应选择（）。",
+    "options": [
+      {
+        "key": "A",
+        "text": "手机银行"
+      },
+      {
+        "key": "B",
+        "text": "电话交易"
+      },
+      {
+        "key": "C",
+        "text": "其他"
+      },
+      {
+        "key": "D",
+        "text": "网银"
+      }
+    ],
+    "answer": "D",
+    "explanation": "正确答案：D（D. 网银）"
+  },
+  {
+    "id": 146,
+    "type": "单选题",
+    "question": "陈某承包了村里后山的树林，同时设置了几十个蜂箱养蜂采蜜卖蜂蜜等产品，并向当地农商行贷款20万用于安置蜂箱养蜂采蜜。根据绿色贷款统计制度，该农商行应如何报送这笔贷款？（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "统计为“绿色农业生产”"
+      },
+      {
+        "key": "B",
+        "text": "统计为“绿色畜牧业”"
+      },
+      {
+        "key": "C",
+        "text": "统计为“林下种养殖和林下采集”"
+      },
+      {
+        "key": "D",
+        "text": "不属于绿色贷款"
+      }
+    ],
+    "answer": "C",
+    "explanation": "正确答案：C（C. 统计为“林下种养殖和林下采集”）"
+  },
+  {
+    "id": 147,
+    "type": "多选题",
+    "question": "保障性安居工程主要包括以下哪些",
+    "options": [
+      {
+        "key": "A",
+        "text": "保障性住房建设，包括廉租住房、经济适用住房、公共租赁住房、限价商品住房"
+      },
+      {
+        "key": "B",
+        "text": "棚户区改造，包括城市棚户区、国有工矿棚户区、林区棚户区、垦区棚户区和煤矿棚户区"
+      },
+      {
+        "key": "C",
+        "text": "农村危房改造和游牧民定居工程"
+      },
+      {
+        "key": "D",
+        "text": "城镇老旧小区改造工程"
+      }
+    ],
+    "answer": "ABCD",
+    "explanation": "正确答案：ABCD（A. 保障性住房建设，包括廉租住房、经济适用住房、公共租赁住房、限价商品住房；B. 棚户区改造，包括城市棚户区、国有工矿棚户区、林区棚户区、垦区棚户区和煤矿棚户区；C. 农村危房改造和游牧民定居工程；D. 城镇老旧小区改造工程）"
+  },
+  {
+    "id": 148,
+    "type": "判断题",
+    "question": "贷款五级分类包括正常类、关注类、次级类、可疑类和损失类。（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 149,
+    "type": "判断题",
+    "question": "SF70科技金融情况表中，科技型企业包括高新技术企业、科技型中小企业、“专精特新”中小企业和制造业单项冠军企业。（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "A",
+    "explanation": "正确答案：A（A. 正确）"
+  },
+  {
+    "id": 150,
+    "type": "判断题",
+    "question": "一笔贷款借据同时属于多项金融“五篇大文章”贷款的，应按照其主要分类选择报送一笔逐笔信息，其他不再报送，以避免重复。（ ）",
+    "options": [
+      {
+        "key": "A",
+        "text": "正确"
+      },
+      {
+        "key": "B",
+        "text": "错误"
+      }
+    ],
+    "answer": "B",
+    "explanation": "正确答案：B（B. 错误）"
+  }
+];
+
+    // 状态变量
+    let quizQuestions = [];
+    let userAnswers = {}; // { index: 'A' | 'AB' | 'ABCDE' }
+    let currentIndex = 0;
+    let isSubmitted = false;
+    let elapsedSeconds = 0;
+    let timerInterval = null;
+    let currentReviewFilter = 'all';
+    let autoNextTimer = null;
+
+    // Fisher-Yates 洗牌算法，确保每次打开题干顺序彻底随机
+    function shuffleArray(arr) {
+      const copy = arr.map(item => ({
+        ...item,
+        options: item.options.map(o => ({ ...o }))
+      }));
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const temp = copy[i];
+        copy[i] = copy[j];
+        copy[j] = temp;
+      }
+      return copy;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // 启动计时器
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        updateTimerDisplay();
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function updateTimerDisplay() {
+      document.getElementById('timerText').textContent = formatTime(elapsedSeconds);
+    }
+
+    // 初始化或重新开始练习（每次调用均随机打乱题干顺序）
+    function initQuiz(customPool = null, isRetryWrong = false) {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+      const sourcePool = customPool || QUESTION_BANK;
+      quizQuestions = shuffleArray(sourcePool);
+      userAnswers = {};
+      currentIndex = 0;
+      isSubmitted = false;
+
+      document.getElementById('modeBadge').textContent = isRetryWrong
+        ? `错题重练 (${quizQuestions.length}题·随机顺序)`
+        : `随机乱序模式 (共${quizQuestions.length}题)`;
+
+      document.getElementById('quizView').classList.remove('hidden');
+      document.getElementById('resultView').classList.add('hidden');
+
+      startTimer();
+      renderQuestion();
+      renderSheet();
+      updateProgress();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 清理缓存并重新随机开始
+    function clearCacheAndRestart() {
+      try {
+        localStorage.clear();
+        sessionStorage.clear();
+      } catch (e) {}
+      initQuiz(null, false);
+      showToast('已清理缓存并重新随机打乱 150 道题干顺序！');
+    }
+
+    // 仅重练错题/未答题
+    function retryWrongQuestions() {
+      const wrongPool = quizQuestions.filter((q, idx) => userAnswers[idx] !== q.answer);
+      if (wrongPool.length === 0) {
+        showToast('太棒了，没有错题需要重练！');
+        return;
+      }
+      initQuiz(wrongPool, true);
+      showToast(`已为您随机排列 ${wrongPool.length} 道错题/未答题！`);
+    }
+
+    // 渲染当前题目
+    function renderQuestion() {
+      const q = quizQuestions[currentIndex];
+      const total = quizQuestions.length;
+      const isMulti = q.type === '多选题';
+
+      document.getElementById('qNumBadge').textContent = `第 ${currentIndex + 1} 题`;
+      const typeBadge = document.getElementById('qTypeBadge');
+      typeBadge.textContent = isMulti ? '多选题（可多选）' : q.type;
+      typeBadge.className = 'badge badge-type' + (isMulti ? ' multi' : '');
+
+      document.getElementById('qOrigBadge').textContent = `题库原序号 #${q.id}`;
+      document.getElementById('qStem').textContent = q.question;
+
+      const multiTip = document.getElementById('multiTip');
+      if (isMulti) {
+        multiTip.classList.remove('hidden');
+      } else {
+        multiTip.classList.add('hidden');
+      }
+
+      const optionsList = document.getElementById('optionsList');
+      optionsList.innerHTML = '';
+
+      const selectedAns = userAnswers[currentIndex] || '';
+
+      q.options.forEach(opt => {
+        const isSelected = selectedAns.includes(opt.key);
+        const item = document.createElement('div');
+        item.className = 'option-item' + (isSelected ? ' selected' : '');
+        item.onclick = () => selectOption(opt.key);
+
+        const keyBox = document.createElement('div');
+        keyBox.className = 'option-key';
+        keyBox.textContent = opt.key;
+
+        const textBox = document.createElement('div');
+        textBox.className = 'option-text';
+        textBox.textContent = opt.text;
+
+        item.appendChild(keyBox);
+        item.appendChild(textBox);
+        optionsList.appendChild(item);
+      });
+
+      // 按钮状态
+      document.getElementById('prevBtn').disabled = currentIndex === 0;
+      const nextBtn = document.getElementById('nextBtn');
+      const finishInlineBtn = document.getElementById('finishInlineBtn');
+
+      if (currentIndex === total - 1) {
+        nextBtn.classList.add('hidden');
+        finishInlineBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        finishInlineBtn.classList.add('hidden');
+      }
+    }
+
+    // 选择某个选项（支持单选题/判断题单选 & 多选题多选切换）
+    function selectOption(key) {
+      if (isSubmitted) return;
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+
+      const q = quizQuestions[currentIndex];
+      const isMulti = q.type === '多选题';
+
+      if (isMulti) {
+        const curr = userAnswers[currentIndex] || '';
+        let chars = curr.split('').filter(Boolean);
+        if (chars.includes(key)) {
+          chars = chars.filter(c => c !== key);
+        } else {
+          chars.push(key);
+        }
+        chars.sort();
+        if (chars.length > 0) {
+          userAnswers[currentIndex] = chars.join('');
+        } else {
+          delete userAnswers[currentIndex];
+        }
+        renderQuestion();
+        renderSheet();
+        updateProgress();
+      } else {
+        userAnswers[currentIndex] = key;
+        renderQuestion();
+        renderSheet();
+        updateProgress();
+
+        const autoNext = document.getElementById('autoNextToggle').checked;
+        if (autoNext && currentIndex < quizQuestions.length - 1) {
+          autoNextTimer = setTimeout(() => {
+            goQuestion(currentIndex + 1);
+          }, 240);
+        }
+      }
+    }
+
+    // 切换题目
+    function goQuestion(index) {
+      if (autoNextTimer) {
+        clearTimeout(autoNextTimer);
+        autoNextTimer = null;
+      }
+      if (index < 0 || index >= quizQuestions.length) return;
+      currentIndex = index;
+      renderQuestion();
+      renderSheet();
+      updateProgress();
+    }
+
+    // 更新顶部进度条
+    function updateProgress() {
+      const total = quizQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+      const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
+
+      document.getElementById('currIndexText').textContent = currentIndex + 1;
+      document.getElementById('totalCountText').textContent = total;
+      document.getElementById('answeredCountText').textContent = answered;
+      document.getElementById('unansweredCountText').textContent = unanswered;
+      document.getElementById('progressFill').style.width = `${pct}%`;
+    }
+
+    // 渲染右侧答题卡
+    function renderSheet() {
+      const grid = document.getElementById('sheetGrid');
+      grid.innerHTML = '';
+
+      quizQuestions.forEach((q, idx) => {
+        const cell = document.createElement('div');
+        let cls = 'sheet-cell';
+        if (userAnswers[idx]) cls += ' answered';
+        if (idx === currentIndex) cls += ' current';
+        cell.className = cls;
+        cell.textContent = idx + 1;
+        cell.title = userAnswers[idx]
+          ? `第 ${idx + 1} 题（${q.type}）：已选 ${userAnswers[idx]}`
+          : `第 ${idx + 1} 题（${q.type}）：未作答`;
+        cell.onclick = () => goQuestion(idx);
+        grid.appendChild(cell);
+      });
+    }
+
+    // 确认交卷
+    function confirmSubmit() {
+      const total = quizQuestions.length;
+      const answered = Object.keys(userAnswers).length;
+      const unanswered = total - answered;
+
+      if (unanswered > 0) {
+        const firstUnanswered = quizQuestions.findIndex((_, idx) => !userAnswers[idx]);
+        const ok = confirm(`您还有 ${unanswered} 道题未作答（例如第 ${firstUnanswered + 1} 题）。\n确定现在直接交卷吗？`);
+        if (!ok) {
+          goQuestion(firstUnanswered);
+          return;
+        }
+      }
+      submitQuiz();
+    }
+
+    // 交卷计算成绩并展示解析
+    function submitQuiz() {
+      isSubmitted = true;
+      stopTimer();
+
+      const total = quizQuestions.length;
+      let correctCount = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        if (userAnswers[idx] === q.answer) {
+          correctCount++;
+        }
+      });
+
+      const wrongCount = total - correctCount;
+      const score = total > 0 ? Math.round((correctCount / total) * 1000) / 10 : 0;
+      const accuracyPct = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById('scoreValue').textContent = score;
+      document.getElementById('statAccuracy').textContent = `${accuracyPct}%`;
+      document.getElementById('statCorrect').textContent = `${correctCount} 题`;
+      document.getElementById('statWrong').textContent = `${wrongCount} 题`;
+      document.getElementById('statTime').textContent = formatTime(elapsedSeconds);
+
+      let titleText = '练习完成！';
+      if (accuracyPct === 100) titleText = '🏆 满分通关！全部回答正确！';
+      else if (accuracyPct >= 85) titleText = '🎉 成绩优秀！继续保持！';
+      else if (accuracyPct >= 60) titleText = '👍 已及格，查看解析巩固一下错题吧！';
+      else titleText = '💪 继续加油，建议认真核对下方答案解析！';
+      document.getElementById('resultTitle').textContent = titleText;
+
+      document.getElementById('countAll').textContent = total;
+      document.getElementById('countWrong').textContent = wrongCount;
+      document.getElementById('countCorrect').textContent = correctCount;
+
+      const retryWrongBtn = document.getElementById('retryWrongBtn');
+      if (wrongCount === 0) {
+        retryWrongBtn.classList.add('hidden');
+      } else {
+        retryWrongBtn.classList.remove('hidden');
+      }
+
+      document.getElementById('quizView').classList.add('hidden');
+      document.getElementById('resultView').classList.remove('hidden');
+
+      // 默认展示全部解析
+      const allTab = document.querySelector('.filter-tab[data-filter="all"]');
+      setReviewFilter('all', allTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 切换解析列表过滤条件
+    function setReviewFilter(filter, tabEl) {
+      currentReviewFilter = filter;
+      document.querySelectorAll('.filter-tab').forEach(btn => btn.classList.remove('active'));
+      if (tabEl) tabEl.classList.add('active');
+      renderReviewList();
+    }
+
+    // 渲染每道题的作答结果与答案解析
+    function renderReviewList() {
+      const container = document.getElementById('reviewList');
+      container.innerHTML = '';
+
+      let shownCount = 0;
+
+      quizQuestions.forEach((q, idx) => {
+        const userAns = userAnswers[idx] || '';
+        const isCorrect = userAns === q.answer;
+        const isMulti = q.type === '多选题';
+
+        if (currentReviewFilter === 'wrong' && isCorrect) return;
+        if (currentReviewFilter === 'correct' && !isCorrect) return;
+
+        shownCount++;
+
+        const card = document.createElement('div');
+        card.className = 'review-card ' + (isCorrect ? 'is-correct' : 'is-wrong');
+
+        // 头部信息
+        const header = document.createElement('div');
+        header.className = 'review-header';
+
+        const leftBadges = document.createElement('div');
+        leftBadges.className = 'q-badges';
+        leftBadges.innerHTML = `
+          <span class="badge badge-num">第 ${idx + 1} 题</span>
+          <span class="badge badge-type ${isMulti ? 'multi' : ''}">${q.type}</span>
+          <span class="badge badge-orig">原题号 #${q.id}</span>
+        `;
+
+        const pill = document.createElement('span');
+        if (isCorrect) {
+          pill.className = 'status-pill correct';
+          pill.textContent = '✔ 回答正确';
+        } else if (!userAns) {
+          pill.className = 'status-pill wrong';
+          pill.textContent = '⚠ 未作答';
+        } else {
+          pill.className = 'status-pill wrong';
+          pill.textContent = '✘ 回答错误';
+        }
+
+        header.appendChild(leftBadges);
+        header.appendChild(pill);
+        card.appendChild(header);
+
+        // 题干
+        const stem = document.createElement('div');
+        stem.className = 'review-stem';
+        stem.textContent = q.question;
+        card.appendChild(stem);
+
+        // 选项对比
+        const optsWrap = document.createElement('div');
+        optsWrap.className = 'review-options';
+
+        q.options.forEach(opt => {
+          const row = document.createElement('div');
+          let cls = 'review-opt';
+          let tagText = '';
+
+          const inCorrect = q.answer.includes(opt.key);
+          const inUser = userAns.includes(opt.key);
+
+          if (inCorrect && inUser) {
+            cls += ' opt-correct';
+            tagText = '✔ 你的选择（正确选项）';
+          } else if (inCorrect && !inUser) {
+            cls += isMulti ? ' opt-missed' : ' opt-correct';
+            tagText = isMulti && userAns ? '✔ 正确选项（漏选）' : '✔ 正确答案';
+          } else if (!inCorrect && inUser) {
+            cls += ' opt-user-wrong';
+            tagText = '✘ 你的选择（错选）';
+          }
+
+          row.className = cls;
+
+          const labelSpan = document.createElement('span');
+          labelSpan.style.fontWeight = '700';
+          labelSpan.textContent = `${opt.key}.`;
+
+          const textSpan = document.createElement('span');
+          textSpan.style.flex = '1';
+          textSpan.textContent = opt.text;
+
+          row.appendChild(labelSpan);
+          row.appendChild(textSpan);
+
+          if (tagText) {
+            const tagSpan = document.createElement('span');
+            tagSpan.className = 'review-opt-tag';
+            tagSpan.textContent = tagText;
+            row.appendChild(tagSpan);
+          }
+
+          optsWrap.appendChild(row);
+        });
+        card.appendChild(optsWrap);
+
+        // 答案对照栏
+        const ansBar = document.createElement('div');
+        ansBar.className = 'review-ans-bar';
+        const userAnsHtml = userAns
+          ? `<strong style="color:${isCorrect ? 'var(--success)' : 'var(--danger)'}">${userAns}</strong>`
+          : `<strong style="color:var(--danger)">未作答</strong>`;
+        ansBar.innerHTML = `
+          <span>你的答案：${userAnsHtml}</span>
+          <span>正确答案：<strong style="color:var(--success)">${q.answer}</strong></span>
+        `;
+        card.appendChild(ansBar);
+
+        // 答案解析框
+        const expBox = document.createElement('div');
+        expBox.className = 'explanation-box';
+
+        const expTitle = document.createElement('div');
+        expTitle.className = 'explanation-title';
+        expTitle.textContent = '💡 答案解析';
+
+        const expContent = document.createElement('div');
+        expContent.textContent = q.explanation || '暂无解析';
+
+        expBox.appendChild(expTitle);
+        expBox.appendChild(expContent);
+        card.appendChild(expBox);
+
+        container.appendChild(card);
+      });
+
+      if (shownCount === 0) {
+        const empty = document.createElement('div');
+        empty.style.textAlign = 'center';
+        empty.style.padding = '40px 20px';
+        empty.style.color = 'var(--text-secondary)';
+        empty.style.background = '#fff';
+        empty.style.borderRadius = '14px';
+        empty.style.border = '1px solid var(--border)';
+        empty.textContent = '当前分类下没有题目';
+        container.appendChild(empty);
+      }
+    }
+
+    // 键盘快捷键支持
+    document.addEventListener('keydown', (e) => {
+      if (isSubmitted) return;
+      if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
+
+      const key = e.key.toUpperCase();
+      const q = quizQuestions[currentIndex];
+      if (!q) return;
+
+      if (['A', 'B', 'C', 'D', 'E'].includes(key)) {
+        const exists = q.options.some(o => o.key === key);
+        if (exists) {
+          e.preventDefault();
+          selectOption(key);
+        }
+      } else if (['1', '2', '3', '4', '5'].includes(key)) {
+        const idx = parseInt(key, 10) - 1;
+        if (q.options[idx]) {
+          e.preventDefault();
+          selectOption(q.options[idx].key);
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        goQuestion(currentIndex - 1);
+      } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
+        e.preventDefault();
+        if (currentIndex < quizQuestions.length - 1) {
+          goQuestion(currentIndex + 1);
+        }
+      }
+    });
+
+    // 每次打开页面自动随机打乱题干顺序
+    window.addEventListener('DOMContentLoaded', () => {
+      initQuiz();
+    });
+  </script>
+</body>
+</html>
