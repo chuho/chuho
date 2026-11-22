@@ -6,7 +6,7 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <title>150题 - 在线随机练习系统</title>
+  <title>150题 - 在线随机抽题练习系统</title>
   <style>
     :root {
       --primary: #2563eb;
@@ -87,7 +87,7 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-      font-size: 16px;
+      font-size: 15px;
       box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
     }
 
@@ -99,11 +99,12 @@
 
     .brand-subtitle {
       font-size: 12px;
-      color: var(--text-secondary);
-      background: #f1f5f9;
+      color: var(--primary);
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
       padding: 2px 8px;
       border-radius: 999px;
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .topbar-actions {
@@ -111,6 +112,67 @@
       align-items: center;
       gap: 10px;
       flex-wrap: wrap;
+    }
+
+    /* Draw Count Selector Box */
+    .draw-config {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 9px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .draw-input {
+      width: 62px;
+      padding: 4px 6px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      background: #fff;
+      outline: none;
+    }
+
+    .draw-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+
+    .preset-pills {
+      display: inline-flex;
+      gap: 4px;
+      margin-left: 2px;
+    }
+
+    .preset-pill {
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .preset-pill:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .preset-pill.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
     .timer-badge {
@@ -131,7 +193,7 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 8px 16px;
+      padding: 8px 14px;
       border-radius: 9px;
       font-size: 14px;
       font-weight: 600;
@@ -485,7 +547,7 @@
 
     .sheet-grid {
       display: grid;
-      grid-template-columns: repeat(6, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
       margin-bottom: 16px;
       max-height: 340px;
@@ -833,17 +895,40 @@
         <div class="brand-icon">150</div>
         <div>
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="brand-title">150题 · 在线随机练习</span>
-            <span class="brand-subtitle" id="modeBadge">随机乱序模式</span>
+            <span class="brand-title">150题库 · 随机抽题练习</span>
+            <span class="brand-subtitle" id="modeBadge">随机抽取 50 题</span>
           </div>
         </div>
       </div>
+
       <div class="topbar-actions">
+        <!-- Draw Count Config (50 - 150, default 50) -->
+        <div class="draw-config" title="设置每次从150题库中随机抽取的题目数量（范围：50~150题）">
+          <span>抽题数(50-150)：</span>
+          <input
+            type="number"
+            id="drawCountInput"
+            class="draw-input"
+            min="50"
+            max="150"
+            step="1"
+            value="50"
+            onchange="onDrawCountInputChange()"
+          />
+          <div class="preset-pills">
+            <button type="button" class="preset-pill active" data-cnt="50" onclick="selectPresetCount(50)">50</button>
+            <button type="button" class="preset-pill" data-cnt="80" onclick="selectPresetCount(80)">80</button>
+            <button type="button" class="preset-pill" data-cnt="100" onclick="selectPresetCount(100)">100</button>
+            <button type="button" class="preset-pill" data-cnt="150" onclick="selectPresetCount(150)">全部150</button>
+          </div>
+        </div>
+
         <div class="timer-badge" title="本次练习用时">
           <span>⏱</span>
           <span id="timerText">00:00</span>
         </div>
-        <button class="btn btn-danger-outline" onclick="clearCacheAndRestart()" title="清理本地缓存并重新随机打乱题干顺序">
+
+        <button class="btn btn-danger-outline" onclick="clearCacheAndRestart()" title="清理本地缓存并按设定的抽题数量重新随机抽题">
           🧹 清理缓存并重抽
         </button>
       </div>
@@ -857,11 +942,12 @@
       <div class="progress-wrap">
         <div class="progress-header">
           <div class="progress-stats">
-            当前第 <strong id="currIndexText">1</strong> / <span id="totalCountText">150</span> 题
+            当前第 <strong id="currIndexText">1</strong> / <span id="totalCountText">50</span> 题
+            <span style="font-size:12px;color:var(--text-muted);margin-left:6px;">（从 150 题库中随机抽取）</span>
           </div>
           <div>
             已作答 <strong id="answeredCountText" style="color:var(--primary)">0</strong> 题 ·
-            剩余 <span id="unansweredCountText">150</span> 题
+            剩余 <span id="unansweredCountText">50</span> 题
           </div>
         </div>
         <div class="progress-track">
@@ -909,7 +995,7 @@
         <!-- Answer Sheet Navigation -->
         <aside class="sheet-card">
           <div class="sheet-title">
-            <span>📋 答题卡 (150题)</span>
+            <span id="sheetTitleText">📋 答题卡 (50题)</span>
             <span style="font-size:12px;color:var(--text-muted);font-weight:500;">点击题号跳转</span>
           </div>
           <div class="sheet-legend">
@@ -962,7 +1048,7 @@
 
         <div class="result-actions">
           <button class="btn btn-primary" onclick="clearCacheAndRestart()">
-            🔄 清理缓存并重新随机练习（全部150题）
+            🔄 清理缓存并按当前设定题数重新随机抽题
           </button>
           <button class="btn btn-outline" id="retryWrongBtn" onclick="retryWrongQuestions()">
             🎯 仅针对本次错题/未答题重练
@@ -993,7 +1079,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    // 题库数据（来自 150题.xlsx）
+    // 题库数据（来自 150题.xlsx，共 150 题）
     const QUESTION_BANK = [
   {
     "id": 1,
@@ -4318,8 +4404,12 @@
     "explanation": "正确答案：B（B. 错误）"
   }
 ];
+    const MIN_DRAW = 50;
+    const MAX_DRAW = QUESTION_BANK.length; // 150
+    const DEFAULT_DRAW = 50;
 
     // 状态变量
+    let drawCount = DEFAULT_DRAW;
     let quizQuestions = [];
     let userAnswers = {}; // { index: 'A' | 'AB' | 'ABCDE' }
     let currentIndex = 0;
@@ -4348,7 +4438,50 @@
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
+      setTimeout(() => t.classList.remove('show'), 2300);
+    }
+
+    // 校验并获取合法的抽题数量（50 ~ 150）
+    function getValidDrawCount() {
+      const input = document.getElementById('drawCountInput');
+      let val = parseInt(input.value, 10);
+      if (isNaN(val)) val = DEFAULT_DRAW;
+      if (val < MIN_DRAW) {
+        val = MIN_DRAW;
+        showToast(`抽题数量最少为 ${MIN_DRAW} 题，已自动调整为 ${MIN_DRAW} 题`);
+      } else if (val > MAX_DRAW) {
+        val = MAX_DRAW;
+        showToast(`抽题数量最多为 ${MAX_DRAW} 题，已自动调整为 ${MAX_DRAW} 题`);
+      }
+      input.value = val;
+      drawCount = val;
+      updatePresetHighlight(val);
+      return val;
+    }
+
+    function updatePresetHighlight(val) {
+      document.querySelectorAll('.preset-pill').forEach(btn => {
+        const cnt = parseInt(btn.getAttribute('data-cnt'), 10);
+        if (cnt === val) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+    }
+
+    // 点击快捷预设按钮（50 / 80 / 100 / 150）
+    function selectPresetCount(cnt) {
+      const input = document.getElementById('drawCountInput');
+      input.value = cnt;
+      onDrawCountInputChange();
+    }
+
+    // 当输入框抽题数量改变时，重新随机抽取对应数量的试题
+    function onDrawCountInputChange() {
+      const count = getValidDrawCount();
+      initQuiz(null, false);
+      showToast(`已从 150 题库中随机抽取 ${count} 道题！`);
     }
 
     // 启动计时器
@@ -4379,21 +4512,30 @@
       document.getElementById('timerText').textContent = formatTime(elapsedSeconds);
     }
 
-    // 初始化或重新开始练习（每次调用均随机打乱题干顺序）
+    // 初始化或重新开始练习（每次调用均随机打乱并抽取指定数量）
     function initQuiz(customPool = null, isRetryWrong = false) {
       if (autoNextTimer) {
         clearTimeout(autoNextTimer);
         autoNextTimer = null;
       }
-      const sourcePool = customPool || QUESTION_BANK;
-      quizQuestions = shuffleArray(sourcePool);
+
+      if (isRetryWrong && customPool) {
+        quizQuestions = shuffleArray(customPool);
+      } else {
+        const count = getValidDrawCount();
+        const shuffledAll = shuffleArray(QUESTION_BANK);
+        quizQuestions = shuffledAll.slice(0, count);
+      }
+
       userAnswers = {};
       currentIndex = 0;
       isSubmitted = false;
 
       document.getElementById('modeBadge').textContent = isRetryWrong
         ? `错题重练 (${quizQuestions.length}题·随机顺序)`
-        : `随机乱序模式 (共${quizQuestions.length}题)`;
+        : `随机抽取 ${quizQuestions.length} / ${MAX_DRAW} 题`;
+
+      document.getElementById('sheetTitleText').textContent = `📋 答题卡 (${quizQuestions.length}题)`;
 
       document.getElementById('quizView').classList.remove('hidden');
       document.getElementById('resultView').classList.add('hidden');
@@ -4405,14 +4547,15 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    // 清理缓存并重新随机开始
+    // 清理缓存并按当前设定抽题数量重新随机开始
     function clearCacheAndRestart() {
       try {
         localStorage.clear();
         sessionStorage.clear();
       } catch (e) {}
+      const count = getValidDrawCount();
       initQuiz(null, false);
-      showToast('已清理缓存并重新随机打乱 150 道题干顺序！');
+      showToast(`已清理缓存并随机抽取 ${count} 道试题！`);
     }
 
     // 仅重练错题/未答题
@@ -4827,8 +4970,9 @@
       }
     });
 
-    // 每次打开页面自动随机打乱题干顺序
+    // 每次打开页面默认随机抽取 50 题
     window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('drawCountInput').value = DEFAULT_DRAW;
       initQuiz();
     });
   </script>
