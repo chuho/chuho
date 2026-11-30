@@ -21,10 +21,10 @@
       --cat-border: #99f6e4;
       --success: #16a34a;
       --success-light: #f0fdf4;
-      --success-border: #bbf7d0;
+      --success-border: #86efac;
       --danger: #dc2626;
       --danger-light: #fef2f2;
-      --danger-border: #fecaca;
+      --danger-border: #fca5a5;
       --warning: #d97706;
       --warning-light: #fffbeb;
       --bg: #f8fafc;
@@ -223,6 +223,17 @@
       transform: translateY(-1px);
     }
 
+    .btn-multi {
+      background: var(--multi);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(124, 58, 237, 0.25);
+    }
+
+    .btn-multi:hover:not(:disabled) {
+      background: #6d28d9;
+      transform: translateY(-1px);
+    }
+
     .btn-success {
       background: var(--success);
       color: #fff;
@@ -330,7 +341,7 @@
       padding: 28px;
       display: flex;
       flex-direction: column;
-      min-height: 400px;
+      min-height: 420px;
     }
 
     .q-meta {
@@ -404,7 +415,7 @@
       border: 1px solid var(--multi-border);
       padding: 8px 12px;
       border-radius: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
       font-weight: 500;
     }
 
@@ -413,7 +424,7 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      margin-bottom: 28px;
+      margin-bottom: 18px;
       flex: 1;
     }
 
@@ -439,6 +450,22 @@
       border-color: var(--primary);
       background: var(--primary-light);
       box-shadow: 0 2px 10px rgba(37, 99, 235, 0.08);
+    }
+
+    /* Instant feedback option states when checked */
+    .option-item.checked-correct {
+      border-color: var(--success);
+      background: var(--success-light);
+    }
+
+    .option-item.checked-missed {
+      border: 2px dashed var(--success);
+      background: #f0fdf4;
+    }
+
+    .option-item.checked-wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
     }
 
     .option-key {
@@ -467,6 +494,17 @@
       color: #fff;
     }
 
+    .option-item.checked-correct .option-key,
+    .option-item.checked-missed .option-key {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-item.checked-wrong .option-key {
+      background: var(--danger);
+      color: #fff;
+    }
+
     .option-text {
       font-size: 16px;
       color: var(--text-main);
@@ -480,12 +518,153 @@
       color: #1e3a8a;
     }
 
+    .option-item.checked-correct .option-text,
+    .option-item.checked-missed .option-text {
+      font-weight: 700;
+      color: #14532d;
+    }
+
+    .option-item.checked-wrong .option-text {
+      font-weight: 600;
+      color: #7f1d1d;
+    }
+
+    .option-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 6px;
+      flex-shrink: 0;
+      margin-top: 3px;
+    }
+
+    .option-tag.tag-correct {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .option-tag.tag-missed {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .option-tag.tag-wrong {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    /* Multi-choice confirm row */
+    .multi-confirm-row {
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    /* Instant Feedback Box */
+    .instant-feedback {
+      border-radius: 12px;
+      padding: 16px 18px;
+      margin-bottom: 18px;
+      border: 2px solid var(--border);
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .instant-feedback.fb-correct {
+      background: var(--success-light);
+      border-color: var(--success-border);
+    }
+
+    .instant-feedback.fb-wrong {
+      background: var(--danger-light);
+      border-color: var(--danger-border);
+    }
+
+    .fb-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fb-status {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .fb-correct .fb-status {
+      color: var(--success);
+    }
+
+    .fb-wrong .fb-status {
+      color: var(--danger);
+    }
+
+    .fb-detail-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.82);
+      padding: 12px 14px;
+      border-radius: 9px;
+      border: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .fb-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.55;
+    }
+
+    .fb-label {
+      font-weight: 700;
+      flex-shrink: 0;
+      color: var(--text-secondary);
+    }
+
+    .fb-val-user-ok {
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .fb-val-user-err {
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .fb-val-ans {
+      font-weight: 700;
+      color: var(--success);
+    }
+
+    .fb-exp {
+      margin-top: 4px;
+      padding-top: 8px;
+      border-top: 1px dashed #cbd5e1;
+      font-size: 14px;
+      color: #78350f;
+      white-space: pre-line;
+    }
+
     /* Question Footer Controls */
     .q-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding-top: 18px;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
       flex-wrap: wrap;
       gap: 12px;
@@ -536,10 +715,11 @@
 
     .sheet-legend {
       display: flex;
-      gap: 12px;
+      gap: 10px;
       font-size: 12px;
       color: var(--text-secondary);
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .legend-item {
@@ -591,9 +771,21 @@
       color: var(--primary);
     }
 
+    .sheet-cell.cell-correct {
+      background: var(--success-light);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .sheet-cell.cell-wrong {
+      background: var(--danger-light);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
     .sheet-cell.current {
       border: 2px solid var(--primary);
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .sheet-submit-btn {
@@ -952,10 +1144,12 @@
         <div class="progress-header">
           <div class="progress-stats">
             当前第 <strong id="currIndexText">1</strong> / <span id="totalCountText">100</span> 题
-            <span style="font-size:12px;color:var(--text-muted);margin-left:6px;">（从 314 道总题库中随机抽取，每次至少 100 题）</span>
+            <span style="font-size:12px;color:var(--text-muted);margin-left:6px;">（答题后立即显示对错与正确答案）</span>
           </div>
           <div>
-            已作答 <strong id="answeredCountText" style="color:var(--primary)">0</strong> 题 ·
+            已判题 <strong id="answeredCountText" style="color:var(--primary)">0</strong> 题
+            （<span style="color:var(--success);font-weight:700;">对 <span id="liveCorrectText">0</span></span> ·
+            <span style="color:var(--danger);font-weight:700;">错 <span id="liveWrongText">0</span></span>）·
             剩余 <span id="unansweredCountText">100</span> 题
           </div>
         </div>
@@ -978,15 +1172,25 @@
 
           <div class="q-stem" id="qStem">加载中...</div>
           <div class="multi-tip hidden" id="multiTip">
-            💡 本题有多个正确选项【多选】，可点击选择多个选项（再次点击可取消），选好后请点击右下角「下一题」或按回车键继续。
+            💡 本题有多个正确选项【多选】，请勾选所有你认为正确的选项后，点击下方「✔ 确认本题答案」立即查看对错与正确答案。
           </div>
 
           <div class="options-list" id="optionsList"></div>
 
+          <!-- Multi-choice confirm button row -->
+          <div class="multi-confirm-row hidden" id="multiConfirmRow">
+            <button type="button" class="btn btn-multi" id="confirmMultiBtn" onclick="confirmMultiAnswer()">
+              ✔ 确认本题答案（立即查看对错）
+            </button>
+          </div>
+
+          <!-- Instant Answer Feedback Box -->
+          <div class="instant-feedback hidden" id="instantFeedbackBox"></div>
+
           <div class="q-footer">
             <label class="auto-next-label">
-              <input type="checkbox" id="autoNextToggle" checked />
-              单选/判断题选择后自动跳到下一题
+              <input type="checkbox" id="autoNextToggle" />
+              答对后自动跳到下一题（答错始终停留看答案）
             </label>
             <div class="nav-btns">
               <button class="btn btn-outline" id="prevBtn" onclick="goQuestion(currentIndex - 1)">
@@ -1010,7 +1214,10 @@
           </div>
           <div class="sheet-legend">
             <div class="legend-item">
-              <span class="legend-dot" style="background:var(--primary-light);border:1px solid var(--primary);"></span>已答
+              <span class="legend-dot" style="background:var(--success-light);border:1px solid var(--success);"></span>答对
+            </div>
+            <div class="legend-item">
+              <span class="legend-dot" style="background:var(--danger-light);border:1px solid var(--danger);"></span>答错
             </div>
             <div class="legend-item">
               <span class="legend-dot" style="background:#f8fafc;border:1px solid var(--border);"></span>未答
@@ -1018,10 +1225,10 @@
           </div>
           <div class="sheet-grid" id="sheetGrid"></div>
           <button class="btn btn-success sheet-submit-btn" onclick="confirmSubmit()">
-            ✅ 交卷并查看解析
+            ✅ 交卷并查看总成绩
           </button>
           <div class="kb-hint">
-            快捷键：A-G 或 1-7 选择，← → 或 Enter 切题
+            快捷键：A-G 或 1-7 选择，空格确认多选，← → 切题
           </div>
         </aside>
       </div>
@@ -1118,6 +1325,7 @@
     "correct_texts": [
       "软件和信息技术服务业企业，用于自研数字化平台的单位流动资金贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 软件和信息技术服务业企业，用于自研数字化平台的单位流动资金贷款）"
   },
   {
@@ -1147,6 +1355,7 @@
     "correct_texts": [
       "9个大类、25个中类、97个小类"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 9个大类、25个中类、97个小类）"
   },
   {
@@ -1176,6 +1385,7 @@
     "correct_texts": [
       "单位以及相关责任人"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 单位以及相关责任人）"
   },
   {
@@ -1205,6 +1415,7 @@
     "correct_texts": [
       "数据总分一致校验"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 数据总分一致校验）"
   },
   {
@@ -1234,6 +1445,7 @@
     "correct_texts": [
       "绿色产业贷款、绿色贸易贷款、绿色消费贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 绿色产业贷款、绿色贸易贷款、绿色消费贷款）"
   },
   {
@@ -1263,6 +1475,7 @@
     "correct_texts": [
       "非居民存款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 非居民存款）"
   },
   {
@@ -1292,6 +1505,7 @@
     "correct_texts": [
       "企业类存款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 企业类存款）"
   },
   {
@@ -1321,6 +1535,7 @@
     "correct_texts": [
       "围护结构、暖通系统节能改造，节能率达标"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 围护结构、暖通系统节能改造，节能率达标）"
   },
   {
@@ -1350,6 +1565,7 @@
     "correct_texts": [
       "给予关停代理保险业务的处理"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 给予关停代理保险业务的处理）"
   },
   {
@@ -1379,6 +1595,7 @@
     "correct_texts": [
       "必填，且不可填中间过渡账户或清算账户"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 必填，且不可填中间过渡账户或清算账户）"
   },
   {
@@ -1408,6 +1625,7 @@
     "correct_texts": [
       "普惠贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 普惠贷款）"
   },
   {
@@ -1437,6 +1655,7 @@
     "correct_texts": [
       "按各领域分别报送，不得漏报其他普惠贷款类型"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 按各领域分别报送，不得漏报其他普惠贷款类型）"
   },
   {
@@ -1466,6 +1685,7 @@
     "correct_texts": [
       "月后20日内"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 月后20日内）"
   },
   {
@@ -1495,6 +1715,7 @@
     "correct_texts": [
       "单户授信小于1000万元的个体工商户经营性贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 单户授信小于1000万元的个体工商户经营性贷款）"
   },
   {
@@ -1524,6 +1745,7 @@
     "correct_texts": [
       "采用名录制，由人民银行根据行业主管部门提供的名单匹配生成"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 采用名录制，由人民银行根据行业主管部门提供的名单匹配生成）"
   },
   {
@@ -1553,6 +1775,7 @@
     "correct_texts": [
       "结合授信管理实际，按制度规定的授信口径合理认定，不能简单以单笔合同金额替代"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 结合授信管理实际，按制度规定的授信口径合理认定，不能简单以单笔合同金额替代）"
   },
   {
@@ -1582,6 +1805,7 @@
     "correct_texts": [
       "应根据贷款实际用途判定，用途不明的应先完善用途信息再确定统计归属"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 应根据贷款实际用途判定，用途不明的应先完善用途信息再确定统计归属）"
   },
   {
@@ -1611,6 +1835,7 @@
     "correct_texts": [
       "数字技术应用业"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 数字技术应用业）"
   },
   {
@@ -1640,6 +1865,7 @@
     "correct_texts": [
       "应核实其服务对象、业务范围与实际投向是否符合养老产业统计分类，不能简单认定"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 应核实其服务对象、业务范围与实际投向是否符合养老产业统计分类，不能简单认定）"
   },
   {
@@ -1669,6 +1895,7 @@
     "correct_texts": [
       "盈利最大化原则"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 盈利最大化原则）"
   },
   {
@@ -1698,6 +1925,7 @@
     "correct_texts": [
       "直接接管该金融机构日常运营系统"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 直接接管该金融机构日常运营系统）"
   },
   {
@@ -1727,6 +1955,7 @@
     "correct_texts": [
       "人力资源部"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 人力资源部）"
   },
   {
@@ -1756,6 +1985,7 @@
     "correct_texts": [
       "负责代理保险业务系统的具体开发、测试及优化"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 负责代理保险业务系统的具体开发、测试及优化）"
   },
   {
@@ -1785,6 +2015,7 @@
     "correct_texts": [
       "加强监控、记录和报告，并按反洗钱相关制度规定履行可疑线索报送职责"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 加强监控、记录和报告，并按反洗钱相关制度规定履行可疑线索报送职责）"
   },
   {
@@ -1814,6 +2045,7 @@
     "correct_texts": [
       "十万元以上五十万元以下"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 十万元以上五十万元以下）"
   },
   {
@@ -1843,6 +2075,7 @@
     "correct_texts": [
       "总行作为向金监局报送主体，一级、二级分行作为向金监局派出机构报送主体，执行“总对总、分对分”模式"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 总行作为向金监局报送主体，一级、二级分行作为向金监局派出机构报送主体，执行“总对总、分对分”模式）"
   },
   {
@@ -1872,6 +2105,7 @@
     "correct_texts": [
       "中低风险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 中低风险）"
   },
   {
@@ -1901,6 +2135,7 @@
     "correct_texts": [
       "抵押物为企业自有房产、抵押登记完备，可纳入"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 抵押物为企业自有房产、抵押登记完备，可纳入）"
   },
   {
@@ -1930,6 +2165,7 @@
     "correct_texts": [
       "可以填报“借贷并列”"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 可以填报“借贷并列”）"
   },
   {
@@ -1959,6 +2195,7 @@
     "correct_texts": [
       "柜员归属实际所属分行，拆分至对应分行报文报送柜员表"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 柜员归属实际所属分行，拆分至对应分行报文报送柜员表）"
   },
   {
@@ -1988,6 +2225,7 @@
     "correct_texts": [
       "无"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 无）"
   },
   {
@@ -2017,6 +2255,7 @@
     "correct_texts": [
       "0"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 0）"
   },
   {
@@ -2046,6 +2285,7 @@
     "correct_texts": [
       "资产业务"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 资产业务）"
   },
   {
@@ -2075,6 +2315,7 @@
     "correct_texts": [
       "留存书面说明备查"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 留存书面说明备查）"
   },
   {
@@ -2104,6 +2345,7 @@
     "correct_texts": [
       "单位存款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 单位存款）"
   },
   {
@@ -2133,6 +2375,7 @@
     "correct_texts": [
       "中国邮政集团有限公司总部"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 中国邮政集团有限公司总部）"
   },
   {
@@ -2162,6 +2405,7 @@
     "correct_texts": [
       "网银"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 网银）"
   },
   {
@@ -2191,6 +2435,7 @@
     "correct_texts": [
       "总局统一共享数据仅提供总行维度，分支行维度数据需向属地监管分局申请"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 总局统一共享数据仅提供总行维度，分支行维度数据需向属地监管分局申请）"
   },
   {
@@ -2220,6 +2465,7 @@
     "correct_texts": [
       "个人存款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 个人存款）"
   },
   {
@@ -2249,6 +2495,7 @@
     "correct_texts": [
       "《绿色金融支持项目目录（试行）》"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 《绿色金融支持项目目录（试行）》）"
   },
   {
@@ -2284,6 +2531,7 @@
       "系统校验和复核",
       "数据上报和归档"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ACD（A. 数据跑批与核验；C. 系统校验和复核；D. 数据上报和归档）"
   },
   {
@@ -2320,6 +2568,7 @@
       "代客理财项目",
       "资产证券化项目"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 证券投资基金；B. 资金信托计划；C. 代客理财项目；D. 资产证券化项目）"
   },
   {
@@ -2355,6 +2604,7 @@
       "抵押贷款",
       "质押贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：BCD（B. 保证贷款；C. 抵押贷款；D. 质押贷款）"
   },
   {
@@ -2391,6 +2641,7 @@
       "贸易企业采购装备销售，应按贸易类条目判断",
       "应结合企业实际生产产品判断"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCE（A. 应核实贷款资金是否实际用于目录所列装备的生产制造活动；B. 购买装备自用不属于装备制造；C. 贸易企业采购装备销售，应按贸易类条目判断；E. 应结合企业实际生产产品判断）"
   },
   {
@@ -2427,6 +2678,7 @@
       "单户授信额度",
       "贷款实际用途"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 承贷主体类型；B. 企业规模划型；C. 单户授信额度；D. 贷款实际用途）"
   },
   {
@@ -2462,6 +2714,7 @@
       "不能仅依据“提升效率”等字眼认定",
       "应核实是否属于分类中列明的具体活动"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 应基于审慎原则逐笔判定；B. 不能仅依据“提升效率”等字眼认定；C. 应核实是否属于分类中列明的具体活动）"
   },
   {
@@ -2497,6 +2750,7 @@
       "暂无法判断实际投向时，可参考借款人养老产业相关营收、利润占比等指标，达到50%（含）以上可认定",
       "即使参考指标达标，但有确凿证据证明实际投向养老产业不足50%的，不予认定"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 贷款实际投向养老产业占比达到50%（含）以上的，整笔贷款全额计入；B. 暂无法判断实际投向时，可参考借款人养老产业相关营收、利润占比等指标，达到50%（含）以上可认定；C. 即使参考指标达标，但有确凿证据证明实际投向养老产业不足50%的，不予认定）"
   },
   {
@@ -2533,6 +2787,7 @@
       "数据申请部门负责人发生变更时，应重新填写提交《监管综合性统计共享数据使用承诺》",
       "申请部门需明确数据的使用范围和授权访问人员，对数据进行保密"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABDE（A. 数据申请部门需填写《中国邮政储蓄银行监管综合性统计共享数据申请单》并将纸质签字版提交至统计部门；B. 总行统计部门审核通过后，为数据申请部门开通统一监管报送系统共享统计数据的访问权限；D. 数据申请部门负责人发生变更时，应重新填写提交《监管综合性统计共享数据使用承诺》；E. 申请部门需明确数据的使用范围和授权访问人员，对数据进行保密）"
   },
   {
@@ -2565,6 +2820,7 @@
       "明示、暗示下级单位及其人员或者统计调查对象填报虚假统计数据的",
       "对本地方、本部门、本单位发生的统计数据严重失实情况和严重统计违法行为失察的"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 自行修改统计资料、编造虚假统计数据的；B. 要求统计机构、统计人员或者其他机构、人员伪造、篡改统计资料的；C. 明示、暗示下级单位及其人员或者统计调查对象填报虚假统计数据的；D. 对本地方、本部门、本单位发生的统计数据严重失实情况和严重统计违法行为失察的）"
   },
   {
@@ -2602,6 +2858,7 @@
       "内部管控能力",
       "专业销售人员"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 基本条件；B. 管理制度；C. 信息系统；D. 内部管控能力；E. 专业销售人员）"
   },
   {
@@ -2634,6 +2891,7 @@
       "保理",
       "福费廷"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 打包贷款；B. 进出口押汇；C. 保理；D. 福费廷）"
   },
   {
@@ -2665,6 +2923,7 @@
       "个人定期存款",
       "同业拆入"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 单位活期存款；B. 个人定期存款；C. 同业拆入）"
   },
   {
@@ -2697,6 +2956,7 @@
       "不得伪造、篡改统计资料",
       "对单个调查对象身份资料予以保密"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 依法履行统计调查、统计报告、统计监督；B. 如实搜集、报送统计资料；C. 不得伪造、篡改统计资料；D. 对单个调查对象身份资料予以保密）"
   },
   {
@@ -2729,6 +2989,7 @@
       "达到监管机构规定从业资格条件",
       "相关资质在营业网点公示"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 具备与所销售产品对应的销售资质；B. 定期接受代理保险相关业务培训；C. 达到监管机构规定从业资格条件；D. 相关资质在营业网点公示）"
   },
   {
@@ -2763,6 +3024,7 @@
       "中高风险",
       "高风险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：DE（D. 中高风险；E. 高风险）"
   },
   {
@@ -2794,6 +3056,7 @@
       "台账应当妥善保存，满足档案保管期限",
       "台账不得随意涂改，修改留痕"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABD（A. 原始台账要和业务凭证保持一致；B. 台账应当妥善保存，满足档案保管期限；D. 台账不得随意涂改，修改留痕）"
   },
   {
@@ -2830,6 +3093,7 @@
       "个体工商户",
       "小微企业主"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABDE（A. 小型企业；B. 微型企业；D. 个体工商户；E. 小微企业主）"
   },
   {
@@ -2861,6 +3125,7 @@
       "被撤销未引起动账的交易无需在本表报送",
       "正常交易填报“正常”"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 冲正、补账、抹账交易统一填报“冲补抹”；B. 被撤销未引起动账的交易无需在本表报送；C. 正常交易填报“正常”）"
   },
   {
@@ -2896,6 +3161,7 @@
       "普惠金融",
       "绿色金融"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ACE（A. 数字金融；C. 普惠金融；E. 绿色金融）"
   },
   {
@@ -2927,6 +3193,7 @@
       "存款计付利息",
       "先存款后消费"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 不具备透支功能；B. 存款计付利息；C. 先存款后消费）"
   },
   {
@@ -2948,6 +3215,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -2969,6 +3237,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -2990,6 +3259,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3011,6 +3281,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3032,6 +3303,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3053,6 +3325,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3074,6 +3347,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3095,6 +3369,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3116,6 +3391,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3137,6 +3413,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3158,6 +3435,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3179,6 +3457,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3200,6 +3479,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3221,6 +3501,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3242,6 +3523,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3263,6 +3545,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3284,6 +3567,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3305,6 +3589,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3326,6 +3611,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3347,6 +3633,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3368,6 +3655,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3389,6 +3677,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3410,6 +3699,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3431,6 +3721,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3452,6 +3743,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3473,6 +3765,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3494,6 +3787,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3515,6 +3809,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3536,6 +3831,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3557,6 +3853,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3578,6 +3875,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3599,6 +3897,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3620,6 +3919,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3641,6 +3941,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3662,6 +3963,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3683,6 +3985,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3704,6 +4007,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3725,6 +4029,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3746,6 +4051,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -3767,6 +4073,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -3796,6 +4103,7 @@
     "correct_texts": [
       "《数字经济及其核心产业统计分类（2021）》"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 《数字经济及其核心产业统计分类（2021）》）"
   },
   {
@@ -3825,6 +4133,7 @@
     "correct_texts": [
       "《养老产业统计分类（2020）》"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 《养老产业统计分类（2020）》）"
   },
   {
@@ -3854,6 +4163,7 @@
     "correct_texts": [
       "不应在GF0101a中进行报送"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 不应在GF0101a中进行报送）"
   },
   {
@@ -3883,6 +4193,7 @@
     "correct_texts": [
       "转账形式"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 转账形式）"
   },
   {
@@ -3912,6 +4223,7 @@
     "correct_texts": [
       "50%"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 50%）"
   },
   {
@@ -3941,6 +4253,7 @@
     "correct_texts": [
       "暂停准入新合作产品"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 暂停准入新合作产品）"
   },
   {
@@ -3970,6 +4283,7 @@
     "correct_texts": [
       "向客户出示完整合同材料"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 向客户出示完整合同材料）"
   },
   {
@@ -3999,6 +4313,7 @@
     "correct_texts": [
       "该期批次数据报送的期末日期"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 该期批次数据报送的期末日期）"
   },
   {
@@ -4028,6 +4343,7 @@
     "correct_texts": [
       "理财经理岗位资格证书"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 理财经理岗位资格证书）"
   },
   {
@@ -4057,6 +4373,7 @@
     "correct_texts": [
       "1年"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 1年）"
   },
   {
@@ -4086,6 +4403,7 @@
     "correct_texts": [
       "18位"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 18位）"
   },
   {
@@ -4115,6 +4433,7 @@
     "correct_texts": [
       "********"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. ********）"
   },
   {
@@ -4144,6 +4463,7 @@
     "correct_texts": [
       "中低风险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 中低风险）"
   },
   {
@@ -4173,6 +4493,7 @@
     "correct_texts": [
       "较高风险等级"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 较高风险等级）"
   },
   {
@@ -4202,6 +4523,7 @@
     "correct_texts": [
       "一次"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 一次）"
   },
   {
@@ -4231,6 +4553,7 @@
     "correct_texts": [
       "创业担保贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 创业担保贷款）"
   },
   {
@@ -4260,6 +4583,7 @@
     "correct_texts": [
       "是否原建档立卡贫困人口消费贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 是否原建档立卡贫困人口消费贷款）"
   },
   {
@@ -4289,6 +4613,7 @@
     "correct_texts": [
       "绿色债券投资"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 绿色债券投资）"
   },
   {
@@ -4318,6 +4643,7 @@
     "correct_texts": [
       "全量表，报送有效数据+采集区间终态（结清/失效/终结）数据"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 全量表，报送有效数据+采集区间终态（结清/失效/终结）数据）"
   },
   {
@@ -4347,6 +4673,7 @@
     "correct_texts": [
       "40%"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 40%）"
   },
   {
@@ -4376,6 +4703,7 @@
     "correct_texts": [
       "限期整改并暂停业务1至3个月"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 限期整改并暂停业务1至3个月）"
   },
   {
@@ -4405,6 +4733,7 @@
     "correct_texts": [
       "1万元"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 1万元）"
   },
   {
@@ -4434,6 +4763,7 @@
     "correct_texts": [
       "10年"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 10年）"
   },
   {
@@ -4463,6 +4793,7 @@
     "correct_texts": [
       "只能调阅，不得下载"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 只能调阅，不得下载）"
   },
   {
@@ -4492,6 +4823,7 @@
     "correct_texts": [
       "抵质押贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 抵质押贷款）"
   },
   {
@@ -4521,6 +4853,7 @@
     "correct_texts": [
       "制造业"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 制造业）"
   },
   {
@@ -4550,6 +4883,7 @@
     "correct_texts": [
       "房地产业"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 房地产业）"
   },
   {
@@ -4579,6 +4913,7 @@
     "correct_texts": [
       "存款业务"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 存款业务）"
   },
   {
@@ -4608,6 +4943,7 @@
     "correct_texts": [
       "压降50%"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 压降50%）"
   },
   {
@@ -4637,6 +4973,7 @@
     "correct_texts": [
       "5个工作日"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 5个工作日）"
   },
   {
@@ -4666,6 +5003,7 @@
     "correct_texts": [
       "最多n个字节可变长度字符"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 最多n个字节可变长度字符）"
   },
   {
@@ -4695,6 +5033,7 @@
     "correct_texts": [
       "将非个体工商户、农户等身份的个人客户打上相应身份标识，纳入普惠贷款报送"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 将非个体工商户、农户等身份的个人客户打上相应身份标识，纳入普惠贷款报送）"
   },
   {
@@ -4724,6 +5063,7 @@
     "correct_texts": [
       "代销理财"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 代销理财）"
   },
   {
@@ -4753,6 +5093,7 @@
     "correct_texts": [
       "中邮消费有限责任公司"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 中邮消费有限责任公司）"
   },
   {
@@ -4782,6 +5123,7 @@
     "correct_texts": [
       "5万元"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 5万元）"
   },
   {
@@ -4811,6 +5153,7 @@
     "correct_texts": [
       "30日"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 30日）"
   },
   {
@@ -4840,6 +5183,7 @@
     "correct_texts": [
       "涉农贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 涉农贷款）"
   },
   {
@@ -4869,6 +5213,7 @@
     "correct_texts": [
       "投资收益率最高的产品"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 投资收益率最高的产品）"
   },
   {
@@ -4898,6 +5243,7 @@
     "correct_texts": [
       "人力资源信息"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 人力资源信息）"
   },
   {
@@ -4927,6 +5273,7 @@
     "correct_texts": [
       "提示客户转至销售专区购买"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 提示客户转至销售专区购买）"
   },
   {
@@ -4963,6 +5310,7 @@
       "标准统一、协同衔接",
       "科学有效、汇总共享"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 全面覆盖、综合统计；B. 整体推进、重点突破；C. 标准统一、协同衔接；D. 科学有效、汇总共享）"
   },
   {
@@ -4992,6 +5340,7 @@
     "correct_texts": [
       "6000元"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 6000元）"
   },
   {
@@ -5023,6 +5372,7 @@
       "中低风险",
       "中等风险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 低风险；B. 中低风险；C. 中等风险）"
   },
   {
@@ -5055,6 +5405,7 @@
       "确认投保人风险承受能力并进行适当性匹配",
       "告知产品为保险产品及重要事项"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 征求投保人是否同意录音录像；B. 出示销售人员信息及销售资格；C. 确认投保人风险承受能力并进行适当性匹配；D. 告知产品为保险产品及重要事项）"
   },
   {
@@ -5084,6 +5435,7 @@
     "correct_texts": [
       "11.2"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 11.2）"
   },
   {
@@ -5113,6 +5465,7 @@
     "correct_texts": [
       "1150；400；30"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 1150；400；30）"
   },
   {
@@ -5150,6 +5503,7 @@
       "推动建设满足监管统计报送工作需要的信息系统",
       "落实监管统计数据安全保护相关工作"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 组织制定满足监管统计要求的内部管理制度和统计业务制度；B. 组织收集、编制、报送和管理监管统计数据；C. 对不按规定提供或提供虚假监管统计数据的行为进行责任认定追溯；D. 推动建设满足监管统计报送工作需要的信息系统；E. 落实监管统计数据安全保护相关工作）"
   },
   {
@@ -5182,6 +5536,7 @@
       "杠杆情况、结构复杂性",
       "发行人信用状况"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 投资方向、范围、比例；B. 到期时限、申赎安排；C. 杠杆情况、结构复杂性；D. 发行人信用状况）"
   },
   {
@@ -5203,6 +5558,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -5232,6 +5588,7 @@
     "correct_texts": [
       "不是绿色贷款业务，不应在SF68中进行报送"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 不是绿色贷款业务，不应在SF68中进行报送）"
   },
   {
@@ -5264,6 +5621,7 @@
       "存放同业款项",
       "买入返售金融资产"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 各项贷款；B. 票据贴现；C. 存放同业款项；D. 买入返售金融资产）"
   },
   {
@@ -5295,6 +5653,7 @@
       "询问是否拥有投资经验",
       "询问是否充分认识产品风险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 提示客户年龄已超过65周岁；B. 询问是否拥有投资经验；C. 询问是否充分认识产品风险）"
   },
   {
@@ -5327,6 +5686,7 @@
       "违反如实告知义务的后果",
       "保险公司服务电话及投诉途径"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 双方订立的是保险合同；B. 保险合同基本内容；C. 违反如实告知义务的后果；D. 保险公司服务电话及投诉途径）"
   },
   {
@@ -5359,6 +5719,7 @@
       "法人团体的投保人为该法人或非法人组织",
       "其他团体的投保人可以是团体中的自然人"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 包括法人、非法人组织；B. 包括其他不以购买保险为目的而组成的团体；C. 法人团体的投保人为该法人或非法人组织；D. 其他团体的投保人可以是团体中的自然人）"
   },
   {
@@ -5389,6 +5750,7 @@
       "财产保险产品",
       "一年期以下人身保险产品"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：AB（A. 财产保险产品；B. 一年期以下人身保险产品）"
   },
   {
@@ -5410,6 +5772,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -5439,6 +5802,7 @@
     "correct_texts": [
       "35%（含35%）、10亿元（含10亿元）"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 35%（含35%）、10亿元（含10亿元））"
   },
   {
@@ -5468,6 +5832,7 @@
     "correct_texts": [
       "2026年12月15日"
     ],
+    "detail_exp": "通知明确三个时间节点：一是新版单证实物及系统数据于2026年11月15日前下发至各销售网点；二是2026年11月15日起启用新版单证，旧版单证通过系统控制不再使用；三是2026年11月15日至12月14日开展旧版单证回收清理，各市州中邮保险机构于12月15日前上缴至中邮保险湖北分公司运营管理部。题干表述与文件要求一致。",
     "explanation": "正确答案：B（B. 2026年12月15日）\n解析：通知明确三个时间节点：一是新版单证实物及系统数据于2026年11月15日前下发至各销售网点；二是2026年11月15日起启用新版单证，旧版单证通过系统控制不再使用；三是2026年11月15日至12月14日开展旧版单证回收清理，各市州中邮保险机构于12月15日前上缴至中邮保险湖北分公司运营管理部。题干表述与文件要求一致。"
   },
   {
@@ -5497,6 +5862,7 @@
     "correct_texts": [
       "28项"
     ],
+    "detail_exp": "考核指标由原来的21项变为28项，删除“功能型保障类产品新单保费年度目标达成率”等10项指标，新增“业务发展目标制定与分解”等17项指标，并增加了加分指标和扣分指标；同时《关于印发全省中邮保险代管机构和人员考核指导意见的通知》（鄂邮函〔2024〕156号）中关于中邮保险代管机构考核指标相关内容废止。",
     "explanation": "正确答案：C（C. 28项）\n解析：考核指标由原来的21项变为28项，删除“功能型保障类产品新单保费年度目标达成率”等10项指标，新增“业务发展目标制定与分解”等17项指标，并增加了加分指标和扣分指标；同时《关于印发全省中邮保险代管机构和人员考核指导意见的通知》（鄂邮函〔2024〕156号）中关于中邮保险代管机构考核指标相关内容废止。"
   },
   {
@@ -5526,6 +5892,7 @@
     "correct_texts": [
       "可销售普通型、分红型、万能型、专属商业养老保险、商业养老金及财产保险，但不得销售实行全部产品授权的保险产品"
     ],
+    "detail_exp": "其已满足初级岗位资格证书及半年内无不合规记录的条件，可授权销售普通型、分红型、万能型人身保险、专属商业养老保险、商业养老金和财产保险；但其一年内仍有不合规记录，不满足“一年内未有不合规销售记录”的全部产品授权条件。",
     "explanation": "正确答案：C（C. 可销售普通型、分红型、万能型、专属商业养老保险、商业养老金及财产保险，但不得销售实行全部产品授权的保险产品）\n解析：其已满足初级岗位资格证书及半年内无不合规记录的条件，可授权销售普通型、分红型、万能型人身保险、专属商业养老保险、商业养老金和财产保险；但其一年内仍有不合规记录，不满足“一年内未有不合规销售记录”的全部产品授权条件。"
   },
   {
@@ -5547,6 +5914,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "无法书面授权的，只有在录音录像的情况下取得符合要求的口头授权，销售人员才可代填投保单；填写后应由投保人本人确认并签字或盖章，销售人员不得代客户签字确认。",
     "explanation": "正确答案：B（B. 错误）\n解析：无法书面授权的，只有在录音录像的情况下取得符合要求的口头授权，销售人员才可代填投保单；填写后应由投保人本人确认并签字或盖章，销售人员不得代客户签字确认。"
   },
   {
@@ -5576,6 +5944,7 @@
     "correct_texts": [
       "票据转贴现表、对公信贷业务借据表"
     ],
+    "detail_exp": "凡表名含“明细记录”“交易明细”及财务信息、汇率等按笔/按日新增的数据表均为增量表：\n内部分户账明细记录（NBFHZMX）、信用卡分期业务（XYKFQYWB）、对公客户财务信息（DGKHCWXXB）、汇率信息（HLXXB）均为增量表，故A、B、C三组都不是答案。\nD组票据转贴现表、对公信贷业务借据表截至采集日有效数据，属全量表。易错点：同一业务“分户账”为全量、其“明细记录”为增量，不能混同。",
     "explanation": "正确答案：D（D. 票据转贴现表、对公信贷业务借据表）\n解析：凡表名含“明细记录”“交易明细”及财务信息、汇率等按笔/按日新增的数据表均为增量表：\n内部分户账明细记录（NBFHZMX）、信用卡分期业务（XYKFQYWB）、对公客户财务信息（DGKHCWXXB）、汇率信息（HLXXB）均为增量表，故A、B、C三组都不是答案。\nD组票据转贴现表、对公信贷业务借据表截至采集日有效数据，属全量表。易错点：同一业务“分户账”为全量、其“明细记录”为增量，不能混同。"
   },
   {
@@ -5605,6 +5974,7 @@
     "correct_texts": [
       "根据机构部门的统计分类，上海华信国际集团财务有限责任公司、华融金融租赁股份有限公司、海南天算私募基金管理有限公司、招商局金融控股有限公司等都属于金融机构交易对手"
     ],
+    "detail_exp": "A、《金融机构资产负债项目统计制度》\nB、海南天算私募基金管理有限公司属于企业，因此该项错误\nC、并购一般属于资本运作活动，并购贷款并非直接用于绿色领域，不能将标的物作为认定依据\nD、《保障性安居工程贷款专项统计制度》",
     "explanation": "正确答案：B（B. 根据机构部门的统计分类，上海华信国际集团财务有限责任公司、华融金融租赁股份有限公司、海南天算私募基金管理有限公司、招商局金融控股有限公司等都属于金融机构交易对手）\n解析：A、《金融机构资产负债项目统计制度》\nB、海南天算私募基金管理有限公司属于企业，因此该项错误\nC、并购一般属于资本运作活动，并购贷款并非直接用于绿色领域，不能将标的物作为认定依据\nD、《保障性安居工程贷款专项统计制度》"
   },
   {
@@ -5634,6 +6004,7 @@
     "correct_texts": [
       "P3"
     ],
+    "detail_exp": "P3包括分红型人身保险、万能型人身保险、专\n属商业养老保险、保本型商业养老金及\n其他符合本级特征描述的人身保险产品，包括人寿保险、年金保险等",
     "explanation": "正确答案：C（C. P3）\n解析：P3包括分红型人身保险、万能型人身保险、专\n属商业养老保险、保本型商业养老金及\n其他符合本级特征描述的人身保险产品，包括人寿保险、年金保险等"
   },
   {
@@ -5655,6 +6026,7 @@
     "correct_texts": [
       "错"
     ],
+    "detail_exp": "能力等级四级，授权销售P1、P2类保险产品",
     "explanation": "正确答案：B（B. 错）\n解析：能力等级四级，授权销售P1、P2类保险产品"
   },
   {
@@ -5684,6 +6056,7 @@
     "correct_texts": [
       "普惠型涉农贷款 = 普惠型农户经营性贷款（单户授信500万元以下）+ 普惠型涉农小微企业法人贷款（单户授信1000万元以下）"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 普惠型涉农贷款 = 普惠型农户经营性贷款（单户授信500万元以下）+ 普惠型涉农小微企业法人贷款（单户授信1000万元以下））"
   },
   {
@@ -5713,6 +6086,7 @@
     "correct_texts": [
       "《关于深化统计管理体制改革提高统计数据真实性的意见》"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 《关于深化统计管理体制改革提高统计数据真实性的意见》）"
   },
   {
@@ -5742,6 +6116,7 @@
     "correct_texts": [
       "主要责任"
     ],
+    "detail_exp": "根据《统计源头数据质量核查办法（试行）》，源头数据质量核查中，专业负责人对本专业统计源头数据质量负主要责任。",
     "explanation": "正确答案：B（B. 主要责任）\n解析：根据《统计源头数据质量核查办法（试行）》，源头数据质量核查中，专业负责人对本专业统计源头数据质量负主要责任。"
   },
   {
@@ -5771,6 +6146,7 @@
     "correct_texts": [
       "10%,50%,500"
     ],
+    "detail_exp": "根据《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则（2026年版）》，上年度在邮政代理保险业务渠道的新单保费占上述合作额度不足10%的保险公司，合作额度压降50%；上一年度在邮政代理保险业务渠道中，监管转办投诉率（保险公司投诉件数/该公司新单件数）低于全国平均水平、且件数大于10件的保险公司，监管转办投诉每件扣减年度合作额度500万元；监管转办投诉率高于全国平均水平的保险公司，监管转办投诉每件扣减年度合作额度1,000万元。",
     "explanation": "正确答案：D（D. 10%,50%,500）\n解析：根据《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则（2026年版）》，上年度在邮政代理保险业务渠道的新单保费占上述合作额度不足10%的保险公司，合作额度压降50%；上一年度在邮政代理保险业务渠道中，监管转办投诉率（保险公司投诉件数/该公司新单件数）低于全国平均水平、且件数大于10件的保险公司，监管转办投诉每件扣减年度合作额度500万元；监管转办投诉率高于全国平均水平的保险公司，监管转办投诉每件扣减年度合作额度1,000万元。"
   },
   {
@@ -5800,6 +6176,7 @@
     "correct_texts": [
       "3年"
     ],
+    "detail_exp": "根据《中国银保监会办公厅关于印发银行业金融机构监管数据标准化规范（2021版）的通知》，各银行机构及理财公司应在本机构建立专用监管数据存储平台，用于保留至少近3年的历史数据（TXT文本格式存储），并保证随时可恢复使用，以满足监管随时调用的需要。",
     "explanation": "正确答案：B（B. 3年）\n解析：根据《中国银保监会办公厅关于印发银行业金融机构监管数据标准化规范（2021版）的通知》，各银行机构及理财公司应在本机构建立专用监管数据存储平台，用于保留至少近3年的历史数据（TXT文本格式存储），并保证随时可恢复使用，以满足监管随时调用的需要。"
   },
   {
@@ -5829,6 +6206,7 @@
     "correct_texts": [
       "45%"
     ],
+    "detail_exp": "根据《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则（2026年版）》，对当年在邮政代理保险业务渠道满期金额超过合作额度的保险公司，合作额度比例可适当放宽至该保险公司上年度保险业务收入的45%。",
     "explanation": "正确答案：A（A. 45%）\n解析：根据《中国邮政集团有限公司个人客户代销保险业务机构与产品管理细则（2026年版）》，对当年在邮政代理保险业务渠道满期金额超过合作额度的保险公司，合作额度比例可适当放宽至该保险公司上年度保险业务收入的45%。"
   },
   {
@@ -5858,6 +6236,7 @@
     "correct_texts": [
       "违规代客户办理业务的"
     ],
+    "detail_exp": "《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》第一百二十六条 经营代理保险业务的代理营业机构出现包括但不限于下列情况之一的，给予限期整改并暂停保险业务4至6个月的处理：\n（一）欺骗保险公司、投保人、被保险人或者受益人的；\n（二）利用行政权力、职务或者职业便利以及其他不正当手段强迫、引诱或者限制投保人订立保险合同的；\n（三）通过挪用、截留、侵占等非法手段套取客户保费或保险金的；\n（四）与未获准入的保险公司开展合作或销售未准入的保险产品的；\n（五）应通过但未通过系统销售保险产品、计算手续费的；\n（六）伪造、擅自变更保险合同，擅自印制或套用重要单据，或者为保险合同当事人提供虚假证明材料的；\n（七）违规代客户办理业务的；\n（八）以任何方式向保险公司等外部机构及其人员收取、索要协议约定以外的任何利益的；\n（九）唆使投保人终止有效保险合同、转投新的保险产品的；\n（十）在保险销售过程中存在违规行为，引发客户重大上访及群体性事件、监管处罚或媒体负面报道等严重社会不良影响的；\n（十一）利用业务便利为其他机构或者个人牟取不正当利益的；\n（十二）串通投保人、被保险人或者受益人，骗取保险金的；\n（十三）泄露在业务活动中知悉的保险人、投保人、被保险人的商业秘密的。",
     "explanation": "正确答案：B（B. 违规代客户办理业务的）\n解析：《中国邮政集团有限公司个人客户代理保险业务管理办法（2026年版）》第一百二十六条 经营代理保险业务的代理营业机构出现包括但不限于下列情况之一的，给予限期整改并暂停保险业务4至6个月的处理：\n（一）欺骗保险公司、投保人、被保险人或者受益人的；\n（二）利用行政权力、职务或者职业便利以及其他不正当手段强迫、引诱或者限制投保人订立保险合同的；\n（三）通过挪用、截留、侵占等非法手段套取客户保费或保险金的；\n（四）与未获准入的保险公司开展合作或销售未准入的保险产品的；\n（五）应通过但未通过系统销售保险产品、计算手续费的；\n（六）伪造、擅自变更保险合同，擅自印制或套用重要单据，或者为保险合同当事人提供虚假证明材料的；\n（七）违规代客户办理业务的；\n（八）以任何方式向保险公司等外部机构及其人员收取、索要协议约定以外的任何利益的；\n（九）唆使投保人终止有效保险合同、转投新的保险产品的；\n（十）在保险销售过程中存在违规行为，引发客户重大上访及群体性事件、监管处罚或媒体负面报道等严重社会不良影响的；\n（十一）利用业务便利为其他机构或者个人牟取不正当利益的；\n（十二）串通投保人、被保险人或者受益人，骗取保险金的；\n（十三）泄露在业务活动中知悉的保险人、投保人、被保险人的商业秘密的。"
   },
   {
@@ -5887,6 +6266,7 @@
     "correct_texts": [
       "F表示任意长度浮点数"
     ],
+    "detail_exp": "采集规范定义中的数据类型说明如下：\n符号 说明\nCn 表示 n 个字节的固定长度，相应的字符长度由字符编码集确定。\nC..n 表示最多为 n 个字节的可变长度，相应的字符长度由字符编码集确定。\nI I 表示整数可计算形式。\nI..n 表示最多为 n 位的整数可计算形式。\nDw.d 表示十进制小数可计算形式，w 表示小数点前最多字符位数，d 表示小\n数点后的固定字符位数。\nF 表示任意长度浮点数。",
     "explanation": "正确答案：D（D. F表示任意长度浮点数）\n解析：采集规范定义中的数据类型说明如下：\n符号 说明\nCn 表示 n 个字节的固定长度，相应的字符长度由字符编码集确定。\nC..n 表示最多为 n 个字节的可变长度，相应的字符长度由字符编码集确定。\nI I 表示整数可计算形式。\nI..n 表示最多为 n 位的整数可计算形式。\nDw.d 表示十进制小数可计算形式，w 表示小数点前最多字符位数，d 表示小\n数点后的固定字符位数。\nF 表示任意长度浮点数。"
   },
   {
@@ -5908,6 +6288,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "根据企业贷款实际用途，属于“数字经济核心产业贷款”下“040702-安全系统监控服务”，应将该笔贷款纳入数字经济核心产业贷款项下，而非数字化效率提升业贷款。",
     "explanation": "正确答案：B（B. 错误）\n解析：根据企业贷款实际用途，属于“数字经济核心产业贷款”下“040702-安全系统监控服务”，应将该笔贷款纳入数字经济核心产业贷款项下，而非数字化效率提升业贷款。"
   },
   {
@@ -5937,6 +6318,7 @@
     "correct_texts": [
       "保险人订立合同时明知投保人未如实告知，后续不得以此解除合同"
     ],
+    "detail_exp": "第十六条 订立保险合同，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。投保人故意或者因重大过失未履行前款规定的如实告知义务，足以影响保险人决定是否同意承保或者提高保险费率的，保险人有权解除合同。前款规定的合同解除权，自保险人知道有解除事由之日起，超过三十日不行使而消灭。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任。投保人故意不履行如实告知义务的，保险人对于合同解除前发生的保险事故，不承担赔偿或者给付保险金的责任，并不退还保险费。投保人因重大过失未履行如实告知义务，对保险事故的发生有严重影响的，保险人对于合同解除前发生的保险事故，不承担赔偿或者给付保险金的责任，但应当退还保险费。保险人在合同订立时已经知道投保人未如实告知的情况的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任。保险事故是指保险合同约定的保险责任范围内的事故",
     "explanation": "正确答案：C（C. 保险人订立合同时明知投保人未如实告知，后续不得以此解除合同）\n解析：第十六条 订立保险合同，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。投保人故意或者因重大过失未履行前款规定的如实告知义务，足以影响保险人决定是否同意承保或者提高保险费率的，保险人有权解除合同。前款规定的合同解除权，自保险人知道有解除事由之日起，超过三十日不行使而消灭。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任。投保人故意不履行如实告知义务的，保险人对于合同解除前发生的保险事故，不承担赔偿或者给付保险金的责任，并不退还保险费。投保人因重大过失未履行如实告知义务，对保险事故的发生有严重影响的，保险人对于合同解除前发生的保险事故，不承担赔偿或者给付保险金的责任，但应当退还保险费。保险人在合同订立时已经知道投保人未如实告知的情况的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任。保险事故是指保险合同约定的保险责任范围内的事故"
   },
   {
@@ -5966,6 +6348,7 @@
     "correct_texts": [
       "3万元以下"
     ],
+    "detail_exp": "依据《金融统计管理规定》（中国人民银行令〔2002〕第 9 号）第三十八条，金融机构存在虚报、瞒报金融统计资料等一般违规行为，由中国人民银行地（市）级（含地、市）以上机构给予警告并处3万元以下罚款；若属于情节严重情形，则适用《金融违法行为处罚办法》，处罚为10万元以上50万元以下罚款。因此本题选 B。",
     "explanation": "正确答案：B（B. 3万元以下）\n解析：依据《金融统计管理规定》（中国人民银行令〔2002〕第 9 号）第三十八条，金融机构存在虚报、瞒报金融统计资料等一般违规行为，由中国人民银行地（市）级（含地、市）以上机构给予警告并处3万元以下罚款；若属于情节严重情形，则适用《金融违法行为处罚办法》，处罚为10万元以上50万元以下罚款。因此本题选 B。"
   },
   {
@@ -5987,6 +6370,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "第二十条 销售人员确认投保人风险承受能力，进行适当性匹配。销售人员须将产品风险等级和投保人风险承受能力匹配情况告知消费者，并只能向客户销售等于或低于其风险承受能力的保险产品。",
     "explanation": "正确答案：B（B. 错误）\n解析：第二十条 销售人员确认投保人风险承受能力，进行适当性匹配。销售人员须将产品风险等级和投保人风险承受能力匹配情况告知消费者，并只能向客户销售等于或低于其风险承受能力的保险产品。"
   },
   {
@@ -6016,6 +6400,7 @@
     "correct_texts": [
       "银保监发〔2018〕22号"
     ],
+    "detail_exp": "银行业金融机构数据治理指引》由原中国银保监会印发，文号为银保监发〔2018〕22 号，2018 年 5 月 21 日发布，因此本题选C。",
     "explanation": "正确答案：C（C. 银保监发〔2018〕22号）\n解析：银行业金融机构数据治理指引》由原中国银保监会印发，文号为银保监发〔2018〕22 号，2018 年 5 月 21 日发布，因此本题选C。"
   },
   {
@@ -6037,6 +6422,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "依据《保险销售行为可回溯管理暂行办法》，保险销售录音录像（双录）资料保管期限自保险合同终止之日起计算：保险期间 1 年以下的不少于 5 年，保险期间超过 1 年的不少于 10 年，并不是一律不得低于合同终止后 5 年。题干中 “一律” 表述错误，因此该说法错误。",
     "explanation": "正确答案：B（B. 错误）\n解析：依据《保险销售行为可回溯管理暂行办法》，保险销售录音录像（双录）资料保管期限自保险合同终止之日起计算：保险期间 1 年以下的不少于 5 年，保险期间超过 1 年的不少于 10 年，并不是一律不得低于合同终止后 5 年。题干中 “一律” 表述错误，因此该说法错误。"
   },
   {
@@ -6066,6 +6452,7 @@
     "correct_texts": [
       "控股类型"
     ],
+    "detail_exp": "不含控股类型",
     "explanation": "正确答案：C（C. 控股类型）\n解析：不含控股类型"
   },
   {
@@ -6095,6 +6482,7 @@
     "correct_texts": [
       "自2022年起，A3326“带动服务原建档立卡贫困人口的人数”相关指标的发生额应为0"
     ],
+    "detail_exp": "A、《金融“五篇大文章”统计报送问答(第二批)》第1问，科技相关产业贷款，对于被并购主体属于科技型企业的，可以认定为科技相关产业贷款。 因此A选项错误\nB、2022年制度修订内容，2022年起，主报及附报1-2，9.1及其子项各指标原则上不应填报发生额，如填报需同时提交说明。 因此B选项正确。\nC、对于符合《目录》“7.5.3绿色技术交易”中“知识产权服务”等要求的购买特许经营权的活动，方可认定为绿色贷款\nD、7个大类、30个中类、230个小类。",
     "explanation": "正确答案：B（B. 自2022年起，A3326“带动服务原建档立卡贫困人口的人数”相关指标的发生额应为0）\n解析：A、《金融“五篇大文章”统计报送问答(第二批)》第1问，科技相关产业贷款，对于被并购主体属于科技型企业的，可以认定为科技相关产业贷款。 因此A选项错误\nB、2022年制度修订内容，2022年起，主报及附报1-2，9.1及其子项各指标原则上不应填报发生额，如填报需同时提交说明。 因此B选项正确。\nC、对于符合《目录》“7.5.3绿色技术交易”中“知识产权服务”等要求的购买特许经营权的活动，方可认定为绿色贷款\nD、7个大类、30个中类、230个小类。"
   },
   {
@@ -6124,6 +6512,7 @@
     "correct_texts": [
       "自保险合同成立之日起超过二年，即使投保人故意未如实告知，发生保险事故，保险人仍应当承担赔付责任"
     ],
+    "detail_exp": "A.第十六条  订立保险合同，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任\nB.第四十二条 受益人与被保险人在同一事件中死亡，且不能确定死亡先后顺序的，推定受益人死亡在先。\nC.第一百一十八条 保险经纪人是基于投保人的利益，为投保人与保险人订立保险合同提供中介服务，并依法收取佣金的机构。\nD.第二十六条 人寿保险的被保险人或者受益人向保险人请求给付保险金的诉讼时效期间为五年，自其知道或者应当知道保险事故发生之日起计算。",
     "explanation": "正确答案：A（A. 自保险合同成立之日起超过二年，即使投保人故意未如实告知，发生保险事故，保险人仍应当承担赔付责任）\n解析：A.第十六条  订立保险合同，保险人就保险标的或者被保险人的有关情况提出询问的，投保人应当如实告知。自合同成立之日起超过二年的，保险人不得解除合同；发生保险事故的，保险人应当承担赔偿或者给付保险金的责任\nB.第四十二条 受益人与被保险人在同一事件中死亡，且不能确定死亡先后顺序的，推定受益人死亡在先。\nC.第一百一十八条 保险经纪人是基于投保人的利益，为投保人与保险人订立保险合同提供中介服务，并依法收取佣金的机构。\nD.第二十六条 人寿保险的被保险人或者受益人向保险人请求给付保险金的诉讼时效期间为五年，自其知道或者应当知道保险事故发生之日起计算。"
   },
   {
@@ -6153,6 +6542,7 @@
     "correct_texts": [
       "受益人先于被保人死亡，保险金直接归投保人"
     ],
+    "detail_exp": "A.第三十七条  自合同效力中止之日起满二年双方未达成协议的，保险人有权解除合同。\nB.第四十二条　被保险人死亡后，有下列情形之一的，保险金作为被保险人的遗产，由保险人依照《中华人民共和国继承法》的规定履行给付保险金的义务。\nC.第四十一条　被保险人或者投保人可以变更受益人并书面通知保险人。\nD.第十二条　人身保险的投保人在保险合同订立时，对被保险人应当具有保险利益。",
     "explanation": "正确答案：B（B. 受益人先于被保人死亡，保险金直接归投保人）\n解析：A.第三十七条  自合同效力中止之日起满二年双方未达成协议的，保险人有权解除合同。\nB.第四十二条　被保险人死亡后，有下列情形之一的，保险金作为被保险人的遗产，由保险人依照《中华人民共和国继承法》的规定履行给付保险金的义务。\nC.第四十一条　被保险人或者投保人可以变更受益人并书面通知保险人。\nD.第十二条　人身保险的投保人在保险合同订立时，对被保险人应当具有保险利益。"
   },
   {
@@ -6182,6 +6572,7 @@
     "correct_texts": [
       "2030年"
     ],
+    "detail_exp": "联合国大会决议，世界统计日每5年举办一次，固定日期为10月20日，下一届世界统计日为2030年10月20日。",
     "explanation": "正确答案：D（D. 2030年）\n解析：联合国大会决议，世界统计日每5年举办一次，固定日期为10月20日，下一届世界统计日为2030年10月20日。"
   },
   {
@@ -6203,6 +6594,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "冲正，补账，抹账交易统一填报“冲补抹”，被撤销的交易无需在本表报送。",
     "explanation": "正确答案：B（B. 错误）\n解析：冲正，补账，抹账交易统一填报“冲补抹”，被撤销的交易无需在本表报送。"
   },
   {
@@ -6232,6 +6624,7 @@
     "correct_texts": [
       "货物运输保险合同"
     ],
+    "detail_exp": "只有货物运输险、运输工具航程险在责任开始后当事人不得解除；交强险等并非绝对不可解除",
     "explanation": "正确答案：C（C. 货物运输保险合同）\n解析：只有货物运输险、运输工具航程险在责任开始后当事人不得解除；交强险等并非绝对不可解除"
   },
   {
@@ -6261,6 +6654,7 @@
     "correct_texts": [
       "不承担责任，按合同退还现金价值"
     ],
+    "detail_exp": "2年内自杀免责，但退现金价值而非保费；且不是“解除合同”，是直接按自杀规则处理。",
     "explanation": "正确答案：C（C. 不承担责任，按合同退还现金价值）\n解析：2年内自杀免责，但退现金价值而非保费；且不是“解除合同”，是直接按自杀规则处理。"
   },
   {
@@ -6290,6 +6684,7 @@
     "correct_texts": [
       "①③④"
     ],
+    "detail_exp": "②⑤属于保险公司合作范围管理；①③④属于保险公司存续期管理。",
     "explanation": "正确答案：B（B. ①③④）\n解析：②⑤属于保险公司合作范围管理；①③④属于保险公司存续期管理。"
   },
   {
@@ -6319,6 +6714,7 @@
     "correct_texts": [
       "2021年版"
     ],
+    "detail_exp": "中国邮政储蓄银行互联网保险业务操作规程（2021年版）是《中国邮政储蓄银行互联网保险业务操作规程（2017年修订版）》的补充规程。",
     "explanation": "正确答案：B（B. 2021年版）\n解析：中国邮政储蓄银行互联网保险业务操作规程（2021年版）是《中国邮政储蓄银行互联网保险业务操作规程（2017年修订版）》的补充规程。"
   },
   {
@@ -6348,6 +6744,7 @@
     "correct_texts": [
       "根据《中国邮政储蓄银行数据质量规则管理实施细则》，数据质量规则是对数据质量衡量标准的业务描述，主要用于数据的事前输入控制、事中审核调整、事后质量检核，反映数据质量现状、发现数据质量问题及督促数据质量提升。"
     ],
+    "detail_exp": "《中国邮政储蓄银行数据质量规则管理实施细则》，第三条所称数据质量规则是对数据质量衡量标准的业务描述，主要用于数据的事前输入控制与事后质量检核，反映数据质量现状、发现数据质量问题及督促数据质量提升。",
     "explanation": "正确答案：A（A. 根据《中国邮政储蓄银行数据质量规则管理实施细则》，数据质量规则是对数据质量衡量标准的业务描述，主要用于数据的事前输入控制、事中审核调整、事后质量检核，反映数据质量现状、发现数据质量问题及督促数据质量提升。）\n解析：《中国邮政储蓄银行数据质量规则管理实施细则》，第三条所称数据质量规则是对数据质量衡量标准的业务描述，主要用于数据的事前输入控制与事后质量检核，反映数据质量现状、发现数据质量问题及督促数据质量提升。"
   },
   {
@@ -6377,6 +6774,7 @@
     "correct_texts": [
       "各金融机构总行(总公司、总局)设立专职统计部门，管理本系统的统计工作；各金融机构分支机构的统计部门设置，由其总行(总公司、总局)自行决定"
     ],
+    "detail_exp": "A.金融统计实行统一领导、分级负责的管理体制；C的要求来自《银行保险监管统计管理办法》",
     "explanation": "正确答案：B（B. 各金融机构总行(总公司、总局)设立专职统计部门，管理本系统的统计工作；各金融机构分支机构的统计部门设置，由其总行(总公司、总局)自行决定）\n解析：A.金融统计实行统一领导、分级负责的管理体制；C的要求来自《银行保险监管统计管理办法》"
   },
   {
@@ -6398,6 +6796,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "该企业生产的断桥节能门窗仅满足常规节能指标，未能提供符合 GB/T 35608 标准的绿色产品认证、检测报告等佐证材料，无法证实产品达到绿色建材评价标准。按照绿色贷款统计审慎原则，该笔贷款不得纳入绿色贷款统计。",
     "explanation": "正确答案：B（B. 错误）\n解析：该企业生产的断桥节能门窗仅满足常规节能指标，未能提供符合 GB/T 35608 标准的绿色产品认证、检测报告等佐证材料，无法证实产品达到绿色建材评价标准。按照绿色贷款统计审慎原则，该笔贷款不得纳入绿色贷款统计。"
   },
   {
@@ -6419,6 +6818,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "剔除表外业务、委托贷款、理财投资、专项融资、债券投资。此题没有剔除债券投资。",
     "explanation": "正确答案：B（B. 错误）\n解析：剔除表外业务、委托贷款、理财投资、专项融资、债券投资。此题没有剔除债券投资。"
   },
   {
@@ -6448,6 +6848,7 @@
     "correct_texts": [
       "进取型投资者可对应低风险、中低风险、中等风险、中高风险等级产品"
     ],
+    "detail_exp": "1.保守型投资者可对应低风险等级产品；\n2.谨慎型投资者可对应低风险、中低风险等级产品；\n3.稳健型投资者可对应低风险、中低风险、中等风险等级产品；\n4.进取型投资者可对应低风险、中低风险、中等风险、中高风险等级产品；\n5.激进型投资者可对应低风险、中低风险、中等风险、中高风险、高风险等级产品。",
     "explanation": "正确答案：D（D. 进取型投资者可对应低风险、中低风险、中等风险、中高风险等级产品）\n解析：1.保守型投资者可对应低风险等级产品；\n2.谨慎型投资者可对应低风险、中低风险等级产品；\n3.稳健型投资者可对应低风险、中低风险、中等风险等级产品；\n4.进取型投资者可对应低风险、中低风险、中等风险、中高风险等级产品；\n5.激进型投资者可对应低风险、中低风险、中等风险、中高风险、高风险等级产品。"
   },
   {
@@ -6469,6 +6870,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "集团公司统一建立产品信息查询平台，并负责平台的信息录入及管理工作",
     "explanation": "正确答案：B（B. 错误）\n解析：集团公司统一建立产品信息查询平台，并负责平台的信息录入及管理工作"
   },
   {
@@ -6498,6 +6900,7 @@
     "correct_texts": [
       "1名"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 1名）"
   },
   {
@@ -6527,6 +6930,7 @@
     "correct_texts": [
       "对外公布有密级的金融统计资料的审批，实行统一管理制度。"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 对外公布有密级的金融统计资料的审批，实行统一管理制度。）"
   },
   {
@@ -6556,6 +6960,7 @@
     "correct_texts": [
       "客户投诉"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 客户投诉）"
   },
   {
@@ -6585,6 +6990,7 @@
     "correct_texts": [
       "农村集体经济组织、农民专业合作组织、农民专业合作社的国民经济部门均归为非金融企业"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 农村集体经济组织、农民专业合作组织、农民专业合作社的国民经济部门均归为非金融企业）"
   },
   {
@@ -6614,6 +7020,7 @@
     "correct_texts": [
       "投保人填写有困难并进行了书面授权"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 投保人填写有困难并进行了书面授权）"
   },
   {
@@ -6643,6 +7050,7 @@
     "correct_texts": [
       "应统计在商业用房开发贷款中"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 应统计在商业用房开发贷款中）"
   },
   {
@@ -6664,6 +7072,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6685,6 +7094,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6706,6 +7116,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6727,6 +7138,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6748,6 +7160,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6769,6 +7182,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6790,6 +7204,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6811,6 +7226,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6832,6 +7248,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6853,6 +7270,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6874,6 +7292,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6895,6 +7314,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6916,6 +7336,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6937,6 +7358,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6958,6 +7380,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -6979,6 +7402,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7000,6 +7424,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7021,6 +7446,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7042,6 +7468,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7063,6 +7490,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7084,6 +7512,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7105,6 +7534,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7126,6 +7556,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7147,6 +7578,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7168,6 +7600,7 @@
     "correct_texts": [
       "正确"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 正确）"
   },
   {
@@ -7197,6 +7630,7 @@
     "correct_texts": [
       "中国共产党的领导"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 中国共产党的领导）"
   },
   {
@@ -7226,6 +7660,7 @@
     "correct_texts": [
       "组织、人员和工作条件"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：A（A. 组织、人员和工作条件）"
   },
   {
@@ -7256,6 +7691,7 @@
       "现场会议",
       "线上远程会议"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：AB（A. 现场会议；B. 线上远程会议）"
   },
   {
@@ -7287,6 +7723,7 @@
       "检举统计调查中弄虚作假的行为",
       "要求统计机构保密其商业秘密"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 拒绝填报与统计无关的资料；B. 检举统计调查中弄虚作假的行为；C. 要求统计机构保密其商业秘密）"
   },
   {
@@ -7322,6 +7759,7 @@
       "评估小组负责审议已准入合作公司的代销保险产品。",
       "评估小组组长由集团公司金融业务部负责人担任。"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 评估小组负责对首次合作的保险公司进行预审。；B. 评估小组负责审议已准入合作公司的代销保险产品。；C. 评估小组组长由集团公司金融业务部负责人担任。）"
   },
   {
@@ -7353,6 +7791,7 @@
       "对各地区、各部门贯彻落实国家重大经济社会政策措施情况进行监督",
       "对统计违法行为进行查处"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 统计机构根据统计调查制度和经批准的计划安排进行统计监督；B. 对各地区、各部门贯彻落实国家重大经济社会政策措施情况进行监督；C. 对统计违法行为进行查处）"
   },
   {
@@ -7384,6 +7823,7 @@
       "以《国民经济行业分类》为基础",
       "突出养老服务和养老产品供给状况"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 以国家相关法律和政策文件为指导；B. 以《国民经济行业分类》为基础；C. 突出养老服务和养老产品供给状况）"
   },
   {
@@ -7415,6 +7855,7 @@
       "按照规定设置原始记录、统计台账",
       "配合统计机构监督检查"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 真实、准确、完整、及时提供统计资料；B. 按照规定设置原始记录、统计台账；C. 配合统计机构监督检查）"
   },
   {
@@ -7446,6 +7887,7 @@
       "代理员工",
       "中邮理财员工"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABC（A. 自营员工；B. 代理员工；C. 中邮理财员工）"
   },
   {
@@ -7478,6 +7920,7 @@
       "农村危房改造和游牧民定居工程",
       "城镇老旧小区改造工程"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 保障性住房建设，包括廉租住房、经济适用住房、公共租赁住房、限价商品住房；B. 棚户区改造，包括城市棚户区、国有工矿棚户区、林区棚户区、垦区棚户区和煤矿棚户区；C. 农村危房改造和游牧民定居工程；D. 城镇老旧小区改造工程）"
   },
   {
@@ -7510,6 +7953,7 @@
       "年初不良贷款减少情况",
       "本年不良贷款处置情况"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 贷款质量迁徙情况；B. 年初正常贷款转不良贷款情况和年初不良贷款转正常贷款情况；C. 年初不良贷款减少情况；D. 本年不良贷款处置情况）"
   },
   {
@@ -7542,6 +7986,7 @@
       "各项贷款",
       "理财业务"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 公共信息；B. 卡片信息；C. 各项贷款；D. 理财业务）"
   },
   {
@@ -7574,6 +8019,7 @@
       "加强适当性管理",
       "充分揭示代理保险产品风险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 了解产品；B. 了解客户；C. 加强适当性管理；D. 充分揭示代理保险产品风险）"
   },
   {
@@ -7606,6 +8052,7 @@
       "人寿保险、年金保险、健康保险",
       "特殊风险保险、农业保险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 企业财产保险、家庭财产保险；B. 机动车辆保险、工程保险；C. 人寿保险、年金保险、健康保险；D. 特殊风险保险、农业保险）"
   },
   {
@@ -7638,6 +8085,7 @@
       "确认投保人风险承受能力，进行适当性匹配",
       "投保人签署投保单、投保提示书等文件"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 征求投保人意见，是否同意对销售过程关键环节录音录像；B. 销售人员出示工作证和理财经理岗位资格证书及执业登记信息；C. 确认投保人风险承受能力，进行适当性匹配；D. 投保人签署投保单、投保提示书等文件）"
   },
   {
@@ -7670,6 +8118,7 @@
       "对统计造假行为不制止、不查处、包庇纵容",
       "对抵制统计造假人员打击报复"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCD（A. 自行修改统计机构搜集整理的统计资料；B. 以会议、批示、口头授意等方式要求造假调数；C. 对统计造假行为不制止、不查处、包庇纵容；D. 对抵制统计造假人员打击报复）"
   },
   {
@@ -7707,6 +8156,7 @@
       "业务和财务管理信息系统状况",
       "近两年违法违规情况"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 保险公司成立时间、注册资本金及股东情况；B. 偿付能力报告；C. 风险管控能力说明材料；D. 业务和财务管理信息系统状况；E. 近两年违法违规情况）"
   },
   {
@@ -7744,6 +8194,7 @@
       "单户授信小于500万元（含）的农户经营性贷款",
       "创业担保贷款和助学贷款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 单户授信小于1000万元（含）的小微企业贷款；B. 单户授信小于1000万元（含）的个体工商户经营性贷款；C. 单户授信小于1000万元（含）的小微企业主经营性贷款；D. 单户授信小于500万元（含）的农户经营性贷款；E. 创业担保贷款和助学贷款）"
   },
   {
@@ -7781,6 +8232,7 @@
       "经本机构负责人批准，登记保存检查对象的有关原始记录、凭证、台账等资料",
       "对与检查事项有关的情况和资料进行记录、录音、录像、照相和复制"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 发出统计检查查询书，向检查对象查询有关事项；B. 要求检查对象提供有关原始记录和凭证、统计台账、统计调查表、会计资料及其他相关证明和资料；C. 进入检查对象的业务场所和统计数据处理信息系统进行检查、核对；D. 经本机构负责人批准，登记保存检查对象的有关原始记录、凭证、台账等资料；E. 对与检查事项有关的情况和资料进行记录、录音、录像、照相和复制）"
   },
   {
@@ -7818,6 +8270,7 @@
       "健康保险、意外伤害保险",
       "农业保险、工程保险"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 企业财产保险、机动车辆保险；B. 责任保险、信用保险、保证保险；C. 人寿保险、年金保险；D. 健康保险、意外伤害保险；E. 农业保险、工程保险）"
   },
   {
@@ -7855,6 +8308,7 @@
       "统计资料管理违反保密管理、数据安全、个人信息保护等法律法规和规章制度",
       "未按制度要求配备统计人员和设备"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCDE（A. 未按照制度要求真实、准确、完整、及时、安全提供统计资料；B. 基础数据录入不规范、未按要求设立统计台账；C. 拒绝、阻碍统计调查、统计检查；D. 统计资料管理违反保密管理、数据安全、个人信息保护等法律法规和规章制度；E. 未按制度要求配备统计人员和设备）"
   },
   {
@@ -7891,6 +8345,7 @@
       "变更机构所在地",
       "更换高级管理人员"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCE（A. 变更名称；B. 变更注册资本；C. 变更机构所在地；E. 更换高级管理人员）"
   },
   {
@@ -7927,6 +8382,7 @@
       "持续性原则",
       "有效性原则"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABCE（A. 全覆盖原则；B. 匹配性原则；C. 持续性原则；E. 有效性原则）"
   },
   {
@@ -7958,6 +8414,7 @@
       "个人消费贷款不纳入科技、数字经济产业贷款统计",
       "制造业单位固定资产贷款投向数字化改造的应纳入数字经济产业贷款统计"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ABD（A. 科技、数字经济产业贷款仅统计单位贷款；B. 个人消费贷款不纳入科技、数字经济产业贷款统计；D. 制造业单位固定资产贷款投向数字化改造的应纳入数字经济产业贷款统计）"
   },
   {
@@ -7989,6 +8446,7 @@
       "科技产业贷款、数字经济产业贷款目前仅包含单位贷款",
       "2024年9月及以后的历史数据包含垫款"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：ACD（A. 一笔贷款借据同时属于多项“五篇大文章”贷款的，应在相应汇总指标和逐笔信息中均纳入；C. 科技产业贷款、数字经济产业贷款目前仅包含单位贷款；D. 2024年9月及以后的历史数据包含垫款）"
   },
   {
@@ -8018,6 +8476,7 @@
     "correct_texts": [
       "2"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 2）"
   },
   {
@@ -8047,6 +8506,7 @@
     "correct_texts": [
       "70；62"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 70；62）"
   },
   {
@@ -8076,6 +8536,7 @@
     "correct_texts": [
       "1年"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 1年）"
   },
   {
@@ -8105,6 +8566,7 @@
     "correct_texts": [
       "保险责任、责任免除、退保费用、保单现金价值、缴费期限、犹豫期、观察期"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 保险责任、责任免除、退保费用、保单现金价值、缴费期限、犹豫期、观察期）"
   },
   {
@@ -8138,6 +8600,7 @@
     "correct_texts": [
       "主要领导责任；直接领导责任；第一责任；主体责任"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 主要领导责任；直接领导责任；第一责任；主体责任）"
   },
   {
@@ -8171,6 +8634,7 @@
     "correct_texts": [
       "二零一零年十月二十日"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 二零一零年十月二十日）"
   },
   {
@@ -8204,6 +8668,7 @@
     "correct_texts": [
       "国家统计局"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 国家统计局）"
   },
   {
@@ -8233,6 +8698,7 @@
     "correct_texts": [
       "应在报送相应汇总指标和逐笔信息时均将其纳入。"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 应在报送相应汇总指标和逐笔信息时均将其纳入。）"
   },
   {
@@ -8262,6 +8728,7 @@
     "correct_texts": [
       "逾期90天以上贷款属于不良贷款的一部分"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 逾期90天以上贷款属于不良贷款的一部分）"
   },
   {
@@ -8291,6 +8758,7 @@
     "correct_texts": [
       "普通型人身保险、分红型人身保险、万能型人身保险等"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 普通型人身保险、分红型人身保险、万能型人身保险等）"
   },
   {
@@ -8320,6 +8788,7 @@
     "correct_texts": [
       "以个人名义开立的计入本表，以营业执照等证件开立的计入对公表"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 以个人名义开立的计入本表，以营业执照等证件开立的计入对公表）"
   },
   {
@@ -8349,6 +8818,7 @@
     "correct_texts": [
       "销售专区（或专柜）"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 销售专区（或专柜））"
   },
   {
@@ -8378,6 +8848,7 @@
     "correct_texts": [
       "月后6日"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 月后6日）"
   },
   {
@@ -8399,6 +8870,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8420,6 +8892,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8441,6 +8914,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8462,6 +8936,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8483,6 +8958,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8504,6 +8980,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8525,6 +9002,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8546,6 +9024,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8567,6 +9046,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8588,6 +9068,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8609,6 +9090,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8630,6 +9112,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8651,6 +9134,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8672,6 +9156,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8693,6 +9178,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8714,6 +9200,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8735,6 +9222,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8756,6 +9244,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8777,6 +9266,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8798,6 +9288,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8819,6 +9310,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8840,6 +9332,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8861,6 +9354,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8882,6 +9376,7 @@
     "correct_texts": [
       "错误"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 错误）"
   },
   {
@@ -8911,6 +9406,7 @@
     "correct_texts": [
       "只报境内银行（不报子公司），包括总行、一级分行、二级分行、一级支行（最多报4级）"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 只报境内银行（不报子公司），包括总行、一级分行、二级分行、一级支行（最多报4级））"
   },
   {
@@ -8940,6 +9436,7 @@
     "correct_texts": [
       "重要；基本"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. 重要；基本）"
   },
   {
@@ -8969,6 +9466,7 @@
     "correct_texts": [
       "“了解产品” 和 “了解客户”"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：B（B. “了解产品” 和 “了解客户”）"
   },
   {
@@ -9000,6 +9498,7 @@
       "保留差异台账，在监管检查时提供解释",
       "调整核心业务系统源头数据"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：BCD（B. 查明差异原因（如会计科目映射错误）；C. 保留差异台账，在监管检查时提供解释；D. 调整核心业务系统源头数据）"
   },
   {
@@ -9029,6 +9528,7 @@
     "correct_texts": [
       "4倍"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 4倍）"
   },
   {
@@ -9058,6 +9558,7 @@
     "correct_texts": [
       "10张"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 10张）"
   },
   {
@@ -9087,6 +9588,7 @@
     "correct_texts": [
       "迟报、拒报"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 迟报、拒报）"
   },
   {
@@ -9116,6 +9618,7 @@
     "correct_texts": [
       "直接参与金融机构的信贷审批决策"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 直接参与金融机构的信贷审批决策）"
   },
   {
@@ -9145,6 +9648,7 @@
     "correct_texts": [
       "集团公司金融业务部负责人"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 集团公司金融业务部负责人）"
   },
   {
@@ -9174,6 +9678,7 @@
     "correct_texts": [
       "与统计工作相关的各地区、各有关部门"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 与统计工作相关的各地区、各有关部门）"
   },
   {
@@ -9203,6 +9708,7 @@
     "correct_texts": [
       "不得"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 不得）"
   },
   {
@@ -9232,6 +9738,7 @@
     "correct_texts": [
       "机关团体"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 机关团体）"
   },
   {
@@ -9261,6 +9768,7 @@
     "correct_texts": [
       "统计为“林下种养殖和林下采集”"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 统计为“林下种养殖和林下采集”）"
   },
   {
@@ -9290,6 +9798,7 @@
     "correct_texts": [
       "终身"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：C（C. 终身）"
   },
   {
@@ -9319,6 +9828,7 @@
     "correct_texts": [
       "10"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 10）"
   },
   {
@@ -9348,6 +9858,7 @@
     "correct_texts": [
       "二零一四"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 二零一四）"
   },
   {
@@ -9377,6 +9888,7 @@
     "correct_texts": [
       "绿色工厂企业"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 绿色工厂企业）"
   },
   {
@@ -9406,6 +9918,7 @@
     "correct_texts": [
       "以上都是"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 以上都是）"
   },
   {
@@ -9435,6 +9948,7 @@
     "correct_texts": [
       "集团公司审计部"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 集团公司审计部）"
   },
   {
@@ -9468,6 +9982,7 @@
     "correct_texts": [
       "仅批评教育不做处分"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 仅批评教育不做处分）"
   },
   {
@@ -9497,6 +10012,7 @@
     "correct_texts": [
       "数字化效率提升业"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 数字化效率提升业）"
   },
   {
@@ -9526,6 +10042,7 @@
     "correct_texts": [
       "未指定受益人"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 未指定受益人）"
   },
   {
@@ -9555,6 +10072,7 @@
     "correct_texts": [
       "十万元以下；十万元以上五十万元以下"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 十万元以下；十万元以上五十万元以下）"
   },
   {
@@ -9584,6 +10102,7 @@
     "correct_texts": [
       "非现场监管"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 非现场监管）"
   },
   {
@@ -9613,6 +10132,7 @@
     "correct_texts": [
       "科技金融"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 科技金融）"
   },
   {
@@ -9642,6 +10162,7 @@
     "correct_texts": [
       "三"
     ],
+    "detail_exp": "",
     "explanation": "正确答案：D（D. 三）"
   }
 ];
@@ -9652,7 +10173,8 @@
     // 状态变量
     let drawCount = DEFAULT_DRAW;
     let quizQuestions = [];
-    let userAnswers = {};
+    let userAnswers = {};      // { index: 'A' | 'ACD' }
+    let checkedQuestions = {}; // { index: true } 记录该题是否已揭晓答案
     let currentIndex = 0;
     let isSubmitted = false;
     let elapsedSeconds = 0;
@@ -9769,6 +10291,7 @@
       }
 
       userAnswers = {};
+      checkedQuestions = {};
       currentIndex = 0;
       isSubmitted = false;
 
@@ -9810,11 +10333,28 @@
       showToast(`已为您随机排列 ${wrongPool.length} 道错题/未答题！`);
     }
 
-    // 渲染当前题目
+    // 根据字母序列（如 'AC'）格式化带选项内容的文本
+    function formatAnswerDetail(q, ansKeys) {
+      if (!ansKeys) return '未选择';
+      const parts = [];
+      for (const ch of ansKeys) {
+        const found = q.options.find(o => o.key === ch);
+        if (found) {
+          parts.push(`${found.key}. ${found.text}`);
+        } else {
+          parts.push(ch);
+        }
+      }
+      return `${ansKeys}（${parts.join(' ； ')}）`;
+    }
+
+    // 渲染当前题目及即时判题结果
     function renderQuestion() {
       const q = quizQuestions[currentIndex];
       const total = quizQuestions.length;
       const isMulti = q.type === '多选题';
+      const isChecked = !!checkedQuestions[currentIndex];
+      const selectedAns = userAnswers[currentIndex] || '';
 
       document.getElementById('qNumBadge').textContent = `第 ${currentIndex + 1} 题`;
       document.getElementById('qCatBadge').textContent = q.category;
@@ -9836,12 +10376,30 @@
       const optionsList = document.getElementById('optionsList');
       optionsList.innerHTML = '';
 
-      const selectedAns = userAnswers[currentIndex] || '';
-
       q.options.forEach(opt => {
         const isSelected = selectedAns.includes(opt.key);
+        const inCorrect = q.answer.includes(opt.key);
+
         const item = document.createElement('div');
-        item.className = 'option-item' + (isSelected ? ' selected' : '');
+        let itemCls = 'option-item';
+        let tagHtml = '';
+
+        if (isChecked) {
+          if (inCorrect && isSelected) {
+            itemCls += ' checked-correct';
+            tagHtml = `<span class="option-tag tag-correct">✔ 你的选择（正确）</span>`;
+          } else if (inCorrect && !isSelected) {
+            itemCls += isMulti ? ' checked-missed' : ' checked-correct';
+            tagHtml = `<span class="option-tag tag-missed">${isMulti ? '✔ 正确选项（漏选）' : '✔ 正确答案'}</span>`;
+          } else if (!inCorrect && isSelected) {
+            itemCls += ' checked-wrong';
+            tagHtml = `<span class="option-tag tag-wrong">✘ 你的选择（错误）</span>`;
+          }
+        } else if (isSelected) {
+          itemCls += ' selected';
+        }
+
+        item.className = itemCls;
         item.onclick = () => selectOption(opt.key);
 
         const keyBox = document.createElement('div');
@@ -9854,10 +10412,59 @@
 
         item.appendChild(keyBox);
         item.appendChild(textBox);
+
+        if (tagHtml) {
+          item.insertAdjacentHTML('beforeend', tagHtml);
+        }
+
         optionsList.appendChild(item);
       });
 
-      // 按钮状态
+      // 多选题确认按钮栏
+      const multiConfirmRow = document.getElementById('multiConfirmRow');
+      const confirmMultiBtn = document.getElementById('confirmMultiBtn');
+      if (isMulti && !isChecked) {
+        multiConfirmRow.classList.remove('hidden');
+        confirmMultiBtn.disabled = !selectedAns;
+      } else {
+        multiConfirmRow.classList.add('hidden');
+      }
+
+      // 即时答案反馈区
+      const fbBox = document.getElementById('instantFeedbackBox');
+      if (isChecked) {
+        const isCorrect = selectedAns === q.answer;
+        fbBox.className = 'instant-feedback ' + (isCorrect ? 'fb-correct' : 'fb-wrong');
+        const statusTitle = isCorrect ? '✔ 回答正确！' : '✘ 回答错误！';
+        const userDetail = formatAnswerDetail(q, selectedAns);
+        const correctDetail = formatAnswerDetail(q, q.answer);
+        const expHtml = q.detail_exp
+          ? `<div class="fb-exp"><strong>💡 答案解析：</strong>${q.detail_exp}</div>`
+          : '';
+
+        fbBox.innerHTML = `
+          <div class="fb-header">
+            <div class="fb-status">${statusTitle}</div>
+          </div>
+          <div class="fb-detail-grid">
+            <div class="fb-row">
+              <span class="fb-label">你的选择：</span>
+              <span class="${isCorrect ? 'fb-val-user-ok' : 'fb-val-user-err'}">${userDetail}</span>
+            </div>
+            <div class="fb-row">
+              <span class="fb-label">正确答案：</span>
+              <span class="fb-val-ans">${correctDetail}</span>
+            </div>
+            ${expHtml}
+          </div>
+        `;
+        fbBox.classList.remove('hidden');
+      } else {
+        fbBox.classList.add('hidden');
+        fbBox.innerHTML = '';
+      }
+
+      // 底部切题按钮状态
       document.getElementById('prevBtn').disabled = currentIndex === 0;
       const nextBtn = document.getElementById('nextBtn');
       const finishInlineBtn = document.getElementById('finishInlineBtn');
@@ -9871,7 +10478,7 @@
       }
     }
 
-    // 选择某个选项（支持单选题/判断题单选 & 多选题多选切换）
+    // 选择某个选项
     function selectOption(key) {
       if (isSubmitted) return;
       if (autoNextTimer) {
@@ -9883,6 +10490,10 @@
       const isMulti = q.type === '多选题';
 
       if (isMulti) {
+        // 如果多选题已经确认过答案，再次点击选项时允许重新修改并重新待确认
+        if (checkedQuestions[currentIndex]) {
+          delete checkedQuestions[currentIndex];
+        }
         const curr = userAnswers[currentIndex] || '';
         let chars = curr.split('').filter(Boolean);
         if (chars.includes(key)) {
@@ -9900,17 +10511,42 @@
         renderSheet();
         updateProgress();
       } else {
+        // 单选题 / 判断题：点击立即判题并显示“对不对、我选的是什么、正确答案是什么”
         userAnswers[currentIndex] = key;
+        checkedQuestions[currentIndex] = true;
         renderQuestion();
         renderSheet();
         updateProgress();
 
+        const isCorrect = key === q.answer;
         const autoNext = document.getElementById('autoNextToggle').checked;
-        if (autoNext && currentIndex < quizQuestions.length - 1) {
+        if (autoNext && isCorrect && currentIndex < quizQuestions.length - 1) {
           autoNextTimer = setTimeout(() => {
             goQuestion(currentIndex + 1);
-          }, 240);
+          }, 550);
         }
+      }
+    }
+
+    // 多选题点击“确认本题答案”立即判题
+    function confirmMultiAnswer() {
+      const selectedAns = userAnswers[currentIndex] || '';
+      if (!selectedAns) {
+        showToast('请先至少选择一个选项！');
+        return;
+      }
+      checkedQuestions[currentIndex] = true;
+      renderQuestion();
+      renderSheet();
+      updateProgress();
+
+      const q = quizQuestions[currentIndex];
+      const isCorrect = selectedAns === q.answer;
+      const autoNext = document.getElementById('autoNextToggle').checked;
+      if (autoNext && isCorrect && currentIndex < quizQuestions.length - 1) {
+        autoNextTimer = setTimeout(() => {
+          goQuestion(currentIndex + 1);
+        }, 650);
       }
     }
 
@@ -9927,21 +10563,37 @@
       updateProgress();
     }
 
-    // 更新顶部进度条
+    // 更新顶部进度条与实时对错统计
     function updateProgress() {
       const total = quizQuestions.length;
-      const answered = Object.keys(userAnswers).length;
+      const answeredIndices = Object.keys(userAnswers);
+      const answered = answeredIndices.length;
       const unanswered = total - answered;
       const pct = total > 0 ? Math.round((answered / total) * 100) : 0;
 
+      let liveCorrect = 0;
+      let liveWrong = 0;
+      Object.keys(checkedQuestions).forEach(idxStr => {
+        const idx = parseInt(idxStr, 10);
+        const q = quizQuestions[idx];
+        if (!q) return;
+        if (userAnswers[idx] === q.answer) {
+          liveCorrect++;
+        } else {
+          liveWrong++;
+        }
+      });
+
       document.getElementById('currIndexText').textContent = currentIndex + 1;
       document.getElementById('totalCountText').textContent = total;
-      document.getElementById('answeredCountText').textContent = answered;
+      document.getElementById('answeredCountText').textContent = liveCorrect + liveWrong;
+      document.getElementById('liveCorrectText').textContent = liveCorrect;
+      document.getElementById('liveWrongText').textContent = liveWrong;
       document.getElementById('unansweredCountText').textContent = unanswered;
       document.getElementById('progressFill').style.width = `${pct}%`;
     }
 
-    // 渲染右侧答题卡
+    // 渲染右侧答题卡（实时区分答对绿色、答错红色、已选待确认蓝色）
     function renderSheet() {
       const grid = document.getElementById('sheetGrid');
       grid.innerHTML = '';
@@ -9949,13 +10601,28 @@
       quizQuestions.forEach((q, idx) => {
         const cell = document.createElement('div');
         let cls = 'sheet-cell';
-        if (userAnswers[idx]) cls += ' answered';
+        const uAns = userAnswers[idx];
+        const isChk = !!checkedQuestions[idx];
+
+        if (isChk && uAns) {
+          cls += (uAns === q.answer) ? ' cell-correct' : ' cell-wrong';
+        } else if (uAns) {
+          cls += ' answered';
+        }
+
         if (idx === currentIndex) cls += ' current';
         cell.className = cls;
         cell.textContent = idx + 1;
-        cell.title = userAnswers[idx]
-          ? `第 ${idx + 1} 题 [${q.category}]：已选 ${userAnswers[idx]}`
-          : `第 ${idx + 1} 题 [${q.category}]：未作答`;
+
+        if (isChk && uAns) {
+          const okStr = uAns === q.answer ? '✔ 答对' : `✘ 答错(正解:${q.answer})`;
+          cell.title = `第 ${idx + 1} 题 [${q.category}]：已选 ${uAns} · ${okStr}`;
+        } else if (uAns) {
+          cell.title = `第 ${idx + 1} 题 [${q.category}]：已选 ${uAns}（待确认）`;
+        } else {
+          cell.title = `第 ${idx + 1} 题 [${q.category}]：未作答`;
+        }
+
         cell.onclick = () => goQuestion(idx);
         grid.appendChild(cell);
       });
@@ -10202,12 +10869,19 @@
           e.preventDefault();
           selectOption(q.options[idx].key);
         }
+      } else if (e.key === ' ') {
+        if (q.type === '多选题' && !checkedQuestions[currentIndex] && userAnswers[currentIndex]) {
+          e.preventDefault();
+          confirmMultiAnswer();
+        }
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
         goQuestion(currentIndex - 1);
       } else if (e.key === 'ArrowRight' || e.key === 'Enter') {
         e.preventDefault();
-        if (currentIndex < quizQuestions.length - 1) {
+        if (q.type === '多选题' && !checkedQuestions[currentIndex] && userAnswers[currentIndex]) {
+          confirmMultiAnswer();
+        } else if (currentIndex < quizQuestions.length - 1) {
           goQuestion(currentIndex + 1);
         }
       }
